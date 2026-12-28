@@ -73,7 +73,7 @@ AGGR = ("conservative", "default", "aggressive")
 
 # What `on` turns each mechanism to, and the words read as on / off.
 ON_VALUE = {"microskills": "envfacts+distiller", "toolprune": "auto", "loopguard": "nudge",
-            "repomap": "on", "orch": "on"}
+            "repomap": "on", "orch": "on", "domain": "on"}
 _ON = ("on", "true", "yes", "1", "enable", "enabled")
 _OFF = ("off", "false", "no", "0", "disable", "disabled")
 # Values renamed with their mechanism.
@@ -166,11 +166,13 @@ class LiveConfig:
     shadow: bool = False
     vocabulary: str = "auto"
     orch: str = "on"
+    domain: str = "on"
     warnings: list = field(default_factory=list)
 
     _CHOICES = {"mode": MODES, "microskills": MICROSKILLS, "toolprune": TOOLPRUNE,
                 "loopguard": LOOPGUARD, "repomap": REPOMAP, "loopguard_aggr": AGGR,
                 "orch": ("off", "on"),
+                "domain": ("off", "on"),
                 "vocabulary": ("auto", "generic", "python-git", "node-web")}
     # The smallest value a number setting takes, where it is not 1.
     _MIN = {"toolprune_quiet_minutes": 0, "context_warn_tokens": 0, "context_spike_tokens": 0}

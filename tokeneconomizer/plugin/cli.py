@@ -946,7 +946,68 @@ def build_parser():
     p = add("orch")
     p.add_argument("orch_args", nargs=argparse.REMAINDER)
     p.set_defaults(fn=cmd_orch)
+    p = add("domain")
+    p.add_argument("action", nargs="?", default="list",
+                   choices=("list", "show", "add", "remove", "scan", "query"))
+    p.add_argument("target", nargs="?", default="")
+    p.add_argument("--kind", default="rule", choices=("preference", "rule", "glossary", "entity"))
+    p.add_argument("--title", default="")
+    p.add_argument("--content", default="")
+    p.add_argument("--tags", default="")
+    p.add_argument("--files", default="")
+    p.add_argument("--pin", action="store_true")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_domain)
     return ap
+
+
+def cmd_domain(args):
+    from . import domain as dom
+    ctx = _ctx(args)
+    root = ctx.repo.root
+    if args.action in ("list", "show"):
+        data = dom.load_domain(root)
+        if args.json:
+            print(json.dumps(data, indent=2))
+            return 0
+        entries = data.get("entries") or []
+        if not entries:
+            print(f"No domain entries in {root}. Run `te domain scan` or `te domain add ...`.")
+            return 0
+        print(dom.render_domain_md(data), end="")
+        return 0
+    if args.action == "scan":
+        added = dom.scan_repo_domain(root)
+        print(f"Scanned {root}: added {added} domain entry/entries (.orch/DOMAIN.md).")
+        return 0
+    if args.action == "add":
+        if not args.title or not args.content:
+            print("Error: --title and --content are required for `te domain add`.", file=sys.stderr)
+            return 2
+        tags = [t.strip() for t in args.tags.split(",") if t.strip()]
+        files = [f.strip() for f in args.files.split(",") if f.strip()]
+        entry, created = dom.add_entry(
+            root, args.kind, args.title, args.content,
+            tags=tags, files=files, priority=2 if args.pin else 1, source="manual",
+        )
+        print(f"{'Added' if created else 'Updated'} {entry['id']} in .orch/DOMAIN.md")
+        return 0
+    if args.action == "remove":
+        if not args.target:
+            print("Error: provide an entry id to remove.", file=sys.stderr)
+            return 2
+        ok = dom.remove_entry(root, args.target)
+        print(f"{'Removed' if ok else 'Not found:'} {args.target}")
+        return 0 if ok else 1
+    if args.action == "query":
+        files = [f.strip() for f in args.files.split(",") if f.strip()]
+        block, used = dom.build_prompt_domain_context(root, args.target, target_files=files)
+        if args.json:
+            print(json.dumps({"ids": used, "context": block}, indent=2))
+        else:
+            print(block or "(no matching domain entries)")
+        return 0
+    return 0
 
 
 def cmd_orch(args):

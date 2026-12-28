@@ -56,6 +56,7 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "warn_prompt_tokens": 12000,
     "repo_map_depth": 3,
     "repo_map_max_lines": 150,
+    "domain_budget_chars": 1400,
     "routine_threshold": 3,
     "routine_similarity": 0.8,
     "spawn_terminal": True,
@@ -1045,6 +1046,56 @@ def reset_routine_failure(root: Path, routine_name: str) -> None:
 # Worker Prompt Building, Execution & Result Handling
 # ---------------------------------------------------------------------------
 
+def _build_domain_section(odir: Path, task: Dict[str, Any], max_chars: int = 1400) -> str:
+    """Select relevant `.orch/domain.json` entries for a task within `max_chars`."""
+    if max_chars <= 0:
+        return ""
+    dpath = odir / "domain.json"
+    if not dpath.exists():
+        return ""
+    data = read_json(dpath, {})
+    entries = list(data.get("entries") or [])
+    if not entries:
+        return ""
+
+    q_text = f"{task.get('title', '')}\n{task.get('body', '')}".lower()
+    q_tokens = set(re.findall(r"[a-z0-9_]{2,}", q_text))
+    t_files = [str(f).strip().lstrip("./").rstrip("/") for f in (task.get("files") or []) if f]
+
+    scored: List[Tuple[int, Dict[str, Any]]] = []
+    for e in entries:
+        score = 3 if int(e.get("priority", 1)) >= 2 else 0
+        for ef in (e.get("files") or ()):
+            efc = str(ef).strip().lstrip("./").rstrip("/")
+            if not efc:
+                continue
+            for tf in t_files:
+                if efc == tf or tf.startswith(efc + "/") or efc.startswith(tf + "/") or (efc.startswith("*.") and tf.endswith(efc[1:])):
+                    score += 5
+        tags = {str(t).lower() for t in (e.get("tags") or ())}
+        title_toks = set(re.findall(r"[a-z0-9_]{2,}", str(e.get("title", "")).lower()))
+        content_toks = set(re.findall(r"[a-z0-9_]{2,}", str(e.get("content", "")).lower()))
+        score += 3 * len(q_tokens & tags) + 2 * len(q_tokens & title_toks) + len(q_tokens & content_toks)
+        if score >= 2:
+            scored.append((score, e))
+
+    if not scored:
+        return ""
+    scored.sort(key=lambda item: (-item[0], -int(item[1].get("priority", 1)), str(item[1].get("id", ""))))
+
+    lines = ["## Domain Knowledge & Preferences"]
+    total = len(lines[0]) + 1
+    added = 0
+    for _, e in scored:
+        line = f"- [{e.get('kind', 'rule')}] **{e.get('title', '')}**: {e.get('content', '')}"
+        if total + len(line) + 1 > max_chars:
+            break
+        lines.append(line)
+        total += len(line) + 1
+        added += 1
+    return "\n".join(lines) if added else ""
+
+
 def build_prompt(root: Path, task: Dict[str, Any], cfg: Dict[str, Any], routine_error: str = "") -> Tuple[Path, str, Dict[str, int]]:
     odir = orch_dir(root)
     proj = (odir / "project.md").read_text(encoding="utf-8", errors="replace") if (odir / "project.md").exists() else ""
@@ -1060,6 +1111,12 @@ def build_prompt(root: Path, task: Dict[str, Any], cfg: Dict[str, Any], routine_
         if npath.exists():
             notes_chunks.append(f"### Note: {nname}\n" + npath.read_text(encoding="utf-8", errors="replace"))
     notes_sec = "\n\n".join(notes_chunks)
+
+    domain_sec = _build_domain_section(
+        odir,
+        task,
+        max_chars=int(cfg.get("domain_budget_chars", 1400) or 0),
+    )
 
     handoff_sec = ""
     if task.get("handoff"):
@@ -1079,6 +1136,7 @@ def build_prompt(root: Path, task: Dict[str, Any], cfg: Dict[str, Any], routine_
         ("index", idx),
         ("progress", prog),
         ("task", task_sec),
+        ("domain", domain_sec),
         ("notes", notes_sec),
         ("handoff", handoff_sec),
         ("rules", rules_sec),

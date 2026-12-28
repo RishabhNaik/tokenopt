@@ -25,7 +25,7 @@ import os
 import time
 
 from .. import loopguard, trace
-from . import changes, denylist, fold, orch_integration, repomap, repos, sidecall
+from . import changes, denylist, domain, fold, orch_integration, repomap, repos, sidecall
 from .hosts import merge_outputs
 from .paths import ensure_launcher
 
@@ -276,19 +276,42 @@ class LiveController:
         return summary
 
     def user_prompt(self):
-        if self.cfg.loopguard == "off" and not (self.cfg.repomap == "on"
-                                             and self.host.prompt_context):
+        dom_on = getattr(self.cfg, "domain", "on") != "off" and not self.cfg.shadow
+        if (
+            self.cfg.loopguard == "off"
+            and not (self.cfg.repomap == "on" and self.host.prompt_context)
+            and not dom_on
+        ):
             return {}
         s = self._session()
         outputs = []
+        prompt_text = self.p.get("prompt") or self.p.get("lastUserInput") or ""
         if self.cfg.repomap == "on" and self.host.prompt_context and not s.get("repomap_done"):
             # Once per session, on its first prompt: a map ranked toward what the prompt names.
             s["repomap_done"] = True
             seen = self.store.read("notices.json") or {}
-            block, how = repomap.for_prompt(self.ctx, self.p.get("prompt") or self.p.get("lastUserInput") or "")
+            block, how = repomap.for_prompt(self.ctx, prompt_text)
             outputs = self._inject_map(s, seen, block, "UserPromptSubmit", how)
             if outputs:
                 self.store.write("notices.json", seen)
+        if dom_on and prompt_text:
+            try:
+                learned = domain.learn_from_prompt(self.ctx.repo.root, prompt_text)
+                for entry in learned:
+                    outputs.append(self.host.notice(
+                        f"tokenopt saved {entry['kind']} to `.orch/DOMAIN.md`: {entry['title']}"
+                    ))
+                injected_ids = list(s.get("domain_injected_ids") or [])
+                dom_block, new_ids = domain.build_prompt_domain_context(
+                    self.ctx.repo.root,
+                    prompt_text,
+                    exclude_ids=injected_ids,
+                )
+                if dom_block:
+                    outputs.append(self.host.context("UserPromptSubmit", dom_block))
+                    s["domain_injected_ids"] = (injected_ids + new_ids)[-40:]
+            except Exception:
+                pass
         if self.cfg.loopguard != "off":
             # A turn still open here never reached Stop -- the person interrupted it. Its
             # outcome is unknown, so it is recorded but does not feed the envelope.

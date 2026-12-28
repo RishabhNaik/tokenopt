@@ -15,6 +15,10 @@ It helps you track where tokens go, prevent wasted context and retry loops, turn
   - Real-time dashboard showing Project Effective Tokens, Trace Cache Hit %, Cache Misses & Compactions, Context & Cache Timeline, Largest Context Jumps, and Efficiency Controls.
 - **Frequent-Change Variable Detection (`tokeneconomizer/plugin/changes.py`)**
   - Logs repeated edits to the same targets/patterns and surfaces candidates to extract into variables or config instead of hardcoding changes repeatedly.
+- **Project Personalization & Domain Knowledge (`tokeneconomizer/plugin/domain.py`, `te domain`)**
+  - Stores per-project domain rules, glossary terms, key entities, and user preferences in `.orch/domain.json` (mirrored to `.orch/DOMAIN.md`).
+  - Zero-token bootstrapping from docs/notes (`te domain scan`) and automatic capture of explicit preferences/rules from chat prompts.
+  - Token-budgeted retrieval: injects only relevant domain entries per prompt or orchestrator task without bloating context.
 - **Planner / Worker Orchestrator (`orch.py`, `te orch`)**
   - **Per-project `.orch/` auto-initialization**: automatically sets up `.orch/` in active git repositories and injects bounded `project.md` / `stale.md` context at session start.
   - **Dependency & file-lock scheduling**: runs non-overlapping tasks in parallel (`--watch`, `--dry-run`, and OS terminal spawning with `agy` via `--terminal` / `--no-terminal`).
@@ -35,6 +39,12 @@ te --host antigravity status
 
 # Enable micro-skills
 te --host antigravity config set microskills=on
+
+# Scan docs/notes for domain knowledge & manage project rules/preferences
+te domain scan
+te domain add --kind rule --title "Ledger invariant" --content "Balance must never go negative." --files src/billing/ --pin
+te domain query "update billing ledger"
+te domain list
 ```
 
 ### Planner / Worker Orchestrator (`orch.py` / `te orch`)

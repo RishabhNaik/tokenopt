@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Optional, Tuple
 
 from .. import orch
+from . import domain
 
 
 def _is_valid_project_root(repo_root: str) -> bool:
@@ -65,6 +66,12 @@ def build_session_context(repo_root: str) -> Tuple[Optional[str], Optional[str]]
         stale_txt = (odir / "stale.md").read_text(encoding="utf-8", errors="replace").strip()
         if stale_txt:
             parts.append("### Stale Notes Warning (`.orch/stale.md`)\n" + stale_txt)
+
+    if not domain.domain_json_path(root).exists():
+        domain.scan_repo_domain(root)
+    dom_ctx, _ = domain.build_session_domain_context(root)
+    if dom_ctx:
+        parts.append(dom_ctx)
 
     notice = None
     if created:
