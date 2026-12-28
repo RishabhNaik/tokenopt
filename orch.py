@@ -26,6 +26,49 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 
+AGENT_PRESETS: Dict[str, Dict[str, Any]] = {
+    "antigravity": {
+        "worker_cmd": [
+            "agy",
+            "--model",
+            "{model}",
+            "--output-format",
+            "json",
+            "--disable-slash-commands",
+            "--dangerously-skip-permissions",
+            "-p",
+            "{prompt}",
+        ],
+        "prompt_mode": "arg",
+        "models": {"low": "gemini-4-hydrogen-low", "medium": "gemini-4-hydrogen-medium"},
+    },
+    "claude": {
+        "worker_cmd": ["claude", "--model", "{model}", "--output-format", "json", "-p", "{prompt}"],
+        "prompt_mode": "arg",
+        "models": {"low": "claude-haiku-4-5", "medium": "claude-sonnet-4-6"},
+    },
+    "codex": {
+        "worker_cmd": ["codex", "exec", "--model", "{model}", "{prompt}"],
+        "prompt_mode": "arg",
+        "models": {"low": "gpt-5.4-mini", "medium": "gpt-5.4"},
+    },
+    "copilot": {
+        "worker_cmd": ["copilot", "--model", "{model}", "-p", "{prompt}"],
+        "prompt_mode": "arg",
+        "models": {"low": "claude-haiku-4.5", "medium": "claude-sonnet-4.6"},
+    },
+    "pi": {
+        "worker_cmd": ["pi", "--model", "{model}", "-p", "{prompt}"],
+        "prompt_mode": "arg",
+        "models": {"low": "gemini-2.5-flash", "medium": "claude-sonnet-4-6"},
+    },
+    "opencode": {
+        "worker_cmd": ["opencode", "run", "--model", "{model}", "{prompt}"],
+        "prompt_mode": "arg",
+        "models": {"low": "gpt-5.4-mini", "medium": "claude-sonnet-4-6"},
+    },
+}
+
 DEFAULT_CONFIG: Dict[str, Any] = {
     "worker_cmd": [
         "agy",
@@ -470,7 +513,7 @@ def note_covers_any_changed_file(root: Path, note: Dict[str, Any], changed_files
 # Init & Plan Ingestion
 # ---------------------------------------------------------------------------
 
-def init_orch(root: Path, overwrite_config: bool = False) -> bool:
+def init_orch(root: Path, overwrite_config: bool = False, agent: Optional[str] = None) -> bool:
     odir = orch_dir(root)
     created = not odir.exists()
     for sub in (
@@ -485,8 +528,16 @@ def init_orch(root: Path, overwrite_config: bool = False) -> bool:
     ):
         (odir / sub).mkdir(parents=True, exist_ok=True)
     cfg_path = odir / "config.json"
-    if overwrite_config or not cfg_path.exists():
-        write_json(cfg_path, DEFAULT_CONFIG)
+    if overwrite_config or not cfg_path.exists() or agent:
+        cfg = read_json(cfg_path, dict(DEFAULT_CONFIG)) if (agent and cfg_path.exists()) else dict(DEFAULT_CONFIG)
+        if agent:
+            preset = AGENT_PRESETS.get(agent.lower())
+            if not preset:
+                raise ValueError(f"Unknown agent '{agent}'; choose from {', '.join(sorted(AGENT_PRESETS))}")
+            cfg["worker_cmd"] = list(preset["worker_cmd"])
+            cfg["prompt_mode"] = preset["prompt_mode"]
+            cfg["models"] = dict(preset["models"])
+        write_json(cfg_path, cfg)
     proj_path = odir / "project.md"
     if not proj_path.exists():
         proj_path.write_text(STARTER_PROJECT_MD, encoding="utf-8")
@@ -1764,9 +1815,11 @@ def format_status(root: Path) -> str:
     return "\n".join(lines)
 
 
-def cmd_init(root: Path, _args: argparse.Namespace) -> int:
-    init_orch(root)
-    print(f"Initialized .orch/ in {root}")
+def cmd_init(root: Path, args: argparse.Namespace) -> int:
+    agent = getattr(args, "agent", None)
+    init_orch(root, agent=agent)
+    suffix = f" (worker agent: {agent})" if agent else ""
+    print(f"Initialized .orch/ in {root}{suffix}")
     return 0
 
 
@@ -1912,7 +1965,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--root", default=".", help="Repository root (default: current directory)")
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    sub.add_parser("init", help="Initialize .orch/ in the repo")
+    pinit = sub.add_parser("init", help="Initialize .orch/ in the repo")
+    pinit.add_argument("--agent", choices=sorted(AGENT_PRESETS), default=None,
+                       help="Configure worker_cmd and models for a coding agent CLI")
 
     prun = sub.add_parser("run", help="Process task queue")
     prun.add_argument("--watch", action="store_true", help="Keep watching .orch/plan/")

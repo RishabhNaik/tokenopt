@@ -165,6 +165,33 @@ class DomainKnowledgeTests(unittest.TestCase):
         }, os.environ, host_hint="antigravity")
         self.assertIn("tokenopt saved preference", json.dumps(out_prompt))
 
+    def test_multi_agent_orch_presets_and_cross_host_domain(self):
+        # Any coding agent can configure orch.py workers via --agent
+        for agent, expected_bin in (
+            ("claude", "claude"),
+            ("codex", "codex"),
+            ("copilot", "copilot"),
+            ("pi", "pi"),
+            ("opencode", "opencode"),
+            ("antigravity", "agy"),
+        ):
+            rc = orch.main(["--root", str(self.root), "init", "--agent", agent])
+            self.assertEqual(rc, 0)
+            cfg = orch.load_config(self.root)
+            self.assertEqual(cfg["worker_cmd"][0], expected_bin)
+
+        # Domain knowledge also injects on Claude Code SessionStart
+        domain.add_entry(
+            self.root, "preference", "Style", "Use dataclasses everywhere.", priority=2
+        )
+        out_claude = hook.run({
+            "hook_event_name": "SessionStart",
+            "session_id": "claude-dom-1",
+            "cwd": str(self.root),
+            "source": "startup",
+        }, os.environ, host_hint="claude")
+        self.assertIn("Use dataclasses everywhere.", json.dumps(out_claude))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -301,15 +301,16 @@ class LiveController:
                     outputs.append(self.host.notice(
                         f"tokenopt saved {entry['kind']} to `.orch/DOMAIN.md`: {entry['title']}"
                     ))
-                injected_ids = list(s.get("domain_injected_ids") or [])
-                dom_block, new_ids = domain.build_prompt_domain_context(
-                    self.ctx.repo.root,
-                    prompt_text,
-                    exclude_ids=injected_ids,
-                )
-                if dom_block:
-                    outputs.append(self.host.context("UserPromptSubmit", dom_block))
-                    s["domain_injected_ids"] = (injected_ids + new_ids)[-40:]
+                if self.host.prompt_context:
+                    injected_ids = list(s.get("domain_injected_ids") or [])
+                    dom_block, new_ids = domain.build_prompt_domain_context(
+                        self.ctx.repo.root,
+                        prompt_text,
+                        exclude_ids=injected_ids,
+                    )
+                    if dom_block:
+                        outputs.append(self.host.context("UserPromptSubmit", dom_block))
+                        s["domain_injected_ids"] = (injected_ids + new_ids)[-40:]
             except Exception:
                 pass
         if self.cfg.loopguard != "off":

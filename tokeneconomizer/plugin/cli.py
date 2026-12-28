@@ -1013,11 +1013,12 @@ def cmd_domain(args):
 def cmd_orch(args):
     ctx = _ctx(args)
     raw = list(args.orch_args or [])
-    if not raw or raw[0] == "init":
+    if not raw or raw == ["init"]:
         created, odir = orch_integration.ensure_project_orch(ctx.repo.root)
-        if raw == ["init"] or not raw:
-            print(f"{'Initialized' if created else 'Synced'} .orch/ in {ctx.repo.root} ({odir})")
-            return 0
+        print(f"{'Initialized' if created else 'Synced'} .orch/ in {ctx.repo.root} ({odir})")
+        return 0
+    if raw[0] == "init":
+        orch_integration.ensure_project_orch(ctx.repo.root)
     return orch.main(["--root", ctx.repo.root, *raw])
 
 

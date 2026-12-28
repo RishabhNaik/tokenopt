@@ -1,8 +1,8 @@
 # tokenopt
 
-**tokenopt** is a token optimization, live context-observability, and task orchestration toolkit for **Antigravity IDE / CLI** and coding agents.
+**tokenopt** is a token optimization, domain-personalization, live context-observability, and task orchestration toolkit that works with **any coding agent** (**Claude Code**, **Codex**, **GitHub Copilot CLI**, **Pi**, **opencode**, and **Antigravity**).
 
-It helps you track where tokens go, prevent wasted context and retry loops, turn repeated manual edits into reusable variables/routines, and run multi-task plans in parallel with strict token budgets.
+It helps you track where tokens go, harness project-specific domain knowledge without bloating context, prevent retry loops, turn repeated manual edits into reusable variables/routines, and run multi-task plans in parallel with strict token budgets.
 
 ---
 
@@ -31,14 +31,14 @@ It helps you track where tokens go, prevent wasted context and retry loops, turn
 
 ## Quick Start
 
-### Antigravity / TokenOpt CLI
+### Universal CLI (`Claude Code`, `Codex`, `Copilot`, `Pi`, `opencode`, `Antigravity`)
 
 ```bash
-# Check status in the current repository
-te --host antigravity status
+# Check status in the current repository (auto-detects your active coding agent, or pass --host <name>)
+te status
 
 # Enable micro-skills
-te --host antigravity config set microskills=on
+te config set microskills=on
 
 # Scan docs/notes for domain knowledge & manage project rules/preferences
 te domain scan
@@ -50,8 +50,8 @@ te domain list
 ### Planner / Worker Orchestrator (`orch.py` / `te orch`)
 
 ```bash
-# Initialize .orch/ in the current repository
-te orch init
+# Initialize .orch/ in the current repository (optionally pick your worker agent CLI)
+te orch init --agent claude   # or: codex | copilot | pi | opencode | antigravity
 
 # Preview runnable tasks without launching workers
 te orch run --dry-run
