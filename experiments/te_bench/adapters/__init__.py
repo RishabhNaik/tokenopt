@@ -1,6 +1,6 @@
 """The benchmark domain adapters the experiments ran.
 
-Each implements the core's `tokeneconomizer.domain.DomainAdapter`, the whole surface through
+Each implements the core's `tokenopt.domain.DomainAdapter`, the whole surface through
 which a task domain reaches the mechanisms:
 
   * SwebenchAdapter   -- SWE-bench (the canonical domain).
@@ -10,9 +10,9 @@ which a task domain reaches the mechanisms:
 
 The facade threads ONE adapter (default SwebenchAdapter) into all three mechanisms. A new
 domain = a new adapter, no mechanism edits. Dataset roots are supplied via env-var
-placeholders (TOKENECONOMIZER_*), so no host paths are baked in.
+placeholders (TOKENOPT_*), so no host paths are baked in.
 """
-from tokeneconomizer.domain import DomainAdapter
+from tokenopt.domain import DomainAdapter
 from .swebench import SwebenchAdapter
 from .webbench import WebBenchAdapter
 from .creddata import CredDataAdapter

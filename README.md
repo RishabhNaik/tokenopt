@@ -8,14 +8,14 @@ It helps you track where tokens go, harness project-specific domain knowledge wi
 
 ## Key Features
 
-- **Antigravity IDE & CLI Integration (`plugin/antigravity/`, `tokeneconomizer/trace/antigravity.py`)**
+- **Antigravity IDE & CLI Integration (`plugin/antigravity/`, `tokenopt/trace/antigravity.py`)**
   - Hooks into `SessionStart`, `PreToolUse`, `PostToolUse`, and `SessionEnd`.
   - Parses session transcripts and tracks exact/estimated token usage, cache hits, cache misses, compactions, and context jumps.
-- **Live Context & Cache Dashboard (`tokeneconomizer/plugin/antigravity_mcp.py`, `plugin/antigravity/app.html`)**
+- **Live Context & Cache Dashboard (`tokenopt/plugin/antigravity_mcp.py`, `plugin/antigravity/app.html`)**
   - Real-time dashboard showing Project Effective Tokens, Trace Cache Hit %, Cache Misses & Compactions, Context & Cache Timeline, Largest Context Jumps, and Efficiency Controls.
-- **Frequent-Change Variable Detection (`tokeneconomizer/plugin/changes.py`)**
+- **Frequent-Change Variable Detection (`tokenopt/plugin/changes.py`)**
   - Logs repeated edits to the same targets/patterns and surfaces candidates to extract into variables or config instead of hardcoding changes repeatedly.
-- **Project Personalization & Domain Knowledge (`tokeneconomizer/plugin/domain.py`, `te domain`)**
+- **Project Personalization & Domain Knowledge (`tokenopt/plugin/domain.py`, `te domain`)**
   - Stores per-project domain rules, glossary terms, key entities, and user preferences in `.orch/domain.json` (mirrored to `.orch/DOMAIN.md`).
   - Zero-token bootstrapping from docs/notes (`te domain scan`) and automatic capture of explicit preferences/rules from chat prompts.
   - Token-budgeted retrieval: injects only relevant domain entries per prompt or orchestrator task without bloating context.
@@ -24,7 +24,7 @@ It helps you track where tokens go, harness project-specific domain knowledge wi
   - **Dependency & file-lock scheduling**: runs non-overlapping tasks in parallel (`--watch`, `--dry-run`, and OS terminal spawning with `agy` via `--terminal` / `--no-terminal`).
   - **Pre-flight & anti-loop guards**: validates task files before spending tokens and stops identical repeated failures.
   - **Token budgets & zero-token routines**: logs per-task/model/day usage to `.orch/usage.jsonl`, enforces `max_tokens_per_task` / `daily_token_budget`, and promotes repeated tasks into zero-token scripts in `.orch/routines/`.
-- **Experience-Driven Cost Control (`tokeneconomizer/`)**
+- **Experience-Driven Cost Control (`tokenopt/`)**
   - Micro-skills (repo facts learned across sessions), tool pruning, and failure-loop intervention across Antigravity, Claude Code, Codex, Copilot CLI, Pi, and opencode.
 
 ---
@@ -73,12 +73,12 @@ te orch routines
 
 | Path | Description |
 |---|---|
-| `orch.py` | Standalone stdlib-only Planner/Worker Orchestrator (also bundled at `tokeneconomizer/orch.py`) |
-| `tokeneconomizer/plugin/` | CLI (`te`), hook controller, Antigravity MCP dashboard, frequent-change detector, and `.orch/` integration |
-| `tokeneconomizer/trace/` | Session transcript parsers (including `antigravity.py`) |
-| `tokeneconomizer/microskills/` | Cross-session repo fact learning and injection |
-| `tokeneconomizer/toolprune/` | Unused tool pruning |
-| `tokeneconomizer/loopguard/` | Failure-loop detection and intervention |
+| `orch.py` | Standalone stdlib-only Planner/Worker Orchestrator (also bundled at `tokenopt/orch.py`) |
+| `tokenopt/plugin/` | CLI (`te`), hook controller, Antigravity MCP dashboard, frequent-change detector, and `.orch/` integration |
+| `tokenopt/trace/` | Session transcript parsers (including `antigravity.py`) |
+| `tokenopt/microskills/` | Cross-session repo fact learning and injection |
+| `tokenopt/toolprune/` | Unused tool pruning |
+| `tokenopt/loopguard/` | Failure-loop detection and intervention |
 | `plugin/antigravity/` | Antigravity plugin manifest, hooks, MCP config, skills, and dashboard UI |
 | `tests/` | Unit and acceptance tests (`tests/test_orch.py`, `tests/test_antigravity.py`, etc.) |
 

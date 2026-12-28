@@ -22,7 +22,7 @@ _ENV_SH = os.path.join(_REPO, "scripts", "launch", "_env.sh")
 
 def _sh(script, env=None):
     base = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": os.environ.get("HOME", "/"),
-            "REPO": _REPO, "TOKENECONOMIZER_ENV_FILE": "/dev/null"}
+            "REPO": _REPO, "TOKENOPT_ENV_FILE": "/dev/null"}
     base.update(env or {})
     return subprocess.run(["bash", "-uc", f'. "$REPO/scripts/launch/_env.sh"; {script}'],
                           capture_output=True, text=True, env=base)

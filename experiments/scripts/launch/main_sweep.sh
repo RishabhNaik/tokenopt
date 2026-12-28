@@ -51,9 +51,9 @@
 #   ON_FAIL    continue | abort                (default continue: one bad cell must not
 #              take a 200-cell lane with it; the lane still exits nonzero and lists them)
 #   DETACH     1 = background (default), 0 = foreground
-#   TASKS_FILE task-spec JSON                (default: the domain's TOKENECONOMIZER_*_TASKS)
+#   TASKS_FILE task-spec JSON                (default: the domain's TOKENOPT_*_TASKS)
 #   WORKLOAD   workload manifest, or 'none'    (default workloads/$DOMAIN.json)
-#   TOKENECONOMIZER_RESULTS  results root     (default ./results)
+#   TOKENOPT_RESULTS  results root     (default ./results)
 set -uo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -80,12 +80,12 @@ DRYRUN="${DRYRUN:-0}"
 ON_FAIL="${ON_FAIL:-continue}"
 
 case "$DOMAIN" in
-  swebench) TASKS_FILE="${TASKS_FILE:-${TOKENECONOMIZER_SWEBENCH_TASKS:-}}" ;;
-  webbench) TASKS_FILE="${TASKS_FILE:-${TOKENECONOMIZER_WEBBENCH_TASKS:-}}" ;;
+  swebench) TASKS_FILE="${TASKS_FILE:-${TOKENOPT_SWEBENCH_TASKS:-}}" ;;
+  webbench) TASKS_FILE="${TASKS_FILE:-${TOKENOPT_WEBBENCH_TASKS:-}}" ;;
   *) echo "!! main_sweep covers DOMAIN=swebench|webbench (got '$DOMAIN')" >&2; exit 2 ;;
 esac
 if [[ -z "$TASKS_FILE" && "$DRYRUN" != "1" ]]; then
-  echo "!! no task-spec JSON: set TASKS_FILE or TOKENECONOMIZER_${DOMAIN^^}_TASKS" >&2
+  echo "!! no task-spec JSON: set TASKS_FILE or TOKENOPT_${DOMAIN^^}_TASKS" >&2
   exit 2
 fi
 
@@ -120,7 +120,7 @@ if [[ "$WORKLOAD" != "none" ]]; then
   WORKLOAD_ARGS=(--workload "$WORKLOAD")
 fi
 
-RESULTS_ROOT="${TOKENECONOMIZER_RESULTS:-$REPO_ROOT/results}"
+RESULTS_ROOT="${TOKENOPT_RESULTS:-$REPO_ROOT/results}"
 DEST="$RESULTS_ROOT/$(te_tree_name "$AGENT" "$DOMAIN" "$MODEL_TAG")"
 
 # The plan: one `arm<TAB>repo<TAB>seed` line per cell, plus a costed summary. Computed

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproducible driver for the TokenEconomizer main experiments.
+"""Reproducible driver for the TokenOpt main experiments.
 
 One invocation runs ONE arm over ONE repo stream and writes the same results layout the
 aggregator + figures consume (``<results-root>/<arm>/<repo>_s<seed>/<run>/row.json`` plus a
@@ -53,11 +53,11 @@ exercised with no Docker, no datasets, and no LLM.
 
 Usage:
     python scripts/run_experiment.py --arm trimech --agent claude --repo pydata/xarray \\
-        --seed 0 --results-root "$TOKENECONOMIZER_RESULTS/claude_swebench" \\
-        --tasks-file "$TOKENECONOMIZER_SWEBENCH_TASKS" --runner te_harness.swebench:make_runner
+        --seed 0 --results-root "$TOKENOPT_RESULTS/claude_swebench" \\
+        --tasks-file "$TOKENOPT_SWEBENCH_TASKS" --runner te_harness.swebench:make_runner
 
 Placeholders (env vars): the driver reads a --tasks-file JSON list per domain
-(TOKENECONOMIZER_SWEBENCH_TASKS / _WEBBENCH_TASKS / _CREDDATA_TASKS / _REPOSVUL_TASKS); the
+(TOKENOPT_SWEBENCH_TASKS / _WEBBENCH_TASKS / _CREDDATA_TASKS / _REPOSVUL_TASKS); the
 adapters + harness separately read the dataset roots (_WEBBENCH_PROJECTS / _CREDDATA_ROOT /
 _REPOSVUL_ROOT). See README.md. The results root is git-ignored.
 """
@@ -76,9 +76,9 @@ sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)),  # _env, sweep_plan
                 os.path.dirname(_EXPERIMENTS)]              # the core, at the repository root
 from _env import load_env                                           # noqa: E402
 from te_bench.facade import Economizer                              # noqa: E402
-from tokeneconomizer import EconomizerConfig                        # noqa: E402
-from tokeneconomizer import ledger                                  # noqa: E402
-from tokeneconomizer.config import needs_optimizer               # noqa: E402
+from tokenopt import EconomizerConfig                        # noqa: E402
+from tokenopt import ledger                                  # noqa: E402
+from tokenopt.config import needs_optimizer               # noqa: E402
 
 
 # ---- arm registry ------------------------------------------------------------------------

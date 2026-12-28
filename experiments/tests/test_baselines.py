@@ -7,7 +7,7 @@ callables on `ScaffoldContext`, so a fake context is enough to assert what a sca
 `te_bench.baselines` lives in the CORE package, so the first group of tests guards
 the two invariants that buys: nothing in it imports Docker or `te_harness` (a baseline can
 only reach a container through the context it is handed), and nothing in the core package
-imports it on its own (so `import tokeneconomizer` stays stdlib-only and the economizer
+imports it on its own (so `import tokenopt` stays stdlib-only and the economizer
 cannot see a baseline by accident). Those are structural claims; without a test they decay
 into a convention.
 
@@ -100,7 +100,7 @@ class FakeCtx(scaffolds.ScaffoldContext):
 _PKG_DIR = os.path.dirname(scaffolds.__file__)
 # Non-stdlib at import time is a bug in every module here. The repo-map generator, which
 # deliberately does need aider, is a subprocess entry point that lives in the core package
-# (tokeneconomizer/repomap_gen.py) and is never imported.
+# (tokenopt/repomap_gen.py) and is never imported.
 _SUBPROCESS_ENTRY_POINTS = set()
 
 
@@ -146,7 +146,7 @@ def test_baseline_modules_are_stdlib_only_at_import_time():
                 mods = [node.module or ""]
             for mod in mods:
                 root = mod.split(".")[0]
-                assert root in sys.stdlib_module_names or root == "tokeneconomizer", \
+                assert root in sys.stdlib_module_names or root == "tokenopt", \
                     f"{name} imports non-stdlib {mod} at module level"
 
 
@@ -162,11 +162,11 @@ def test_the_one_host_dependency_is_deferred_not_top_level():
 
 
 def test_the_core_package_does_not_import_baselines_by_itself():
-    """`import tokeneconomizer` must not pull this package in -- that is what keeps the
+    """`import tokenopt` must not pull this package in -- that is what keeps the
     core import free of the baselines and the economizer unable to see one."""
     import subprocess
     import sys
-    probe = ("import sys, tokeneconomizer; "
+    probe = ("import sys, tokenopt; "
              "print(any(m.startswith('te_bench.baselines') for m in sys.modules))")
     out = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True,
                          cwd=os.path.dirname(_REPO))     # the repository root holds the core
@@ -176,7 +176,7 @@ def test_the_core_package_does_not_import_baselines_by_itself():
 def test_no_mechanism_imports_a_baseline():
     """A mechanism that reached for a baseline would make the comparison circular."""
     import ast
-    pkg = os.path.join(os.path.dirname(_REPO), "tokeneconomizer")
+    pkg = os.path.join(os.path.dirname(_REPO), "tokenopt")
     paths = [os.path.join(pkg, sub, name)
              for sub in ("microskills", "toolprune", "loopguard")
              for name in sorted(os.listdir(os.path.join(pkg, sub))) if name.endswith(".py")]

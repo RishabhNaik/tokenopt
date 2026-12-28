@@ -1,5 +1,5 @@
-"""Locate the `tokeneconomizer` package and run the hook dispatcher (`hook`) or the command line
-(`cli`), both in `tokeneconomizer.plugin`.
+"""Locate the `tokenopt` package and run the hook dispatcher (`hook`) or the command line
+(`cli`), both in `tokenopt.plugin`.
 
 The package is found, in order:
 
@@ -72,9 +72,9 @@ def _marketplace_sources(plugin_root):
 
 
 def _symlink_stub(plugin_root):
-    """Where `lib/tokeneconomizer` points when git checked the symlink out as a plain file
+    """Where `lib/tokenopt` points when git checked the symlink out as a plain file
     holding its target (Windows without symlink support): the directory holding the package."""
-    stub = os.path.join(plugin_root, "lib", "tokeneconomizer")
+    stub = os.path.join(plugin_root, "lib", "tokenopt")
     try:
         if not os.path.isfile(stub) or os.path.getsize(stub) > 1024:
             return None
@@ -89,16 +89,16 @@ def core_path():
     for cand in ([os.environ.get("TE_CORE_PATH"), os.path.join(plugin_root, "lib"),
                   _symlink_stub(plugin_root), os.path.dirname(plugin_root)]
                  + _marketplace_sources(plugin_root)):
-        if cand and os.path.isfile(os.path.join(cand, "tokeneconomizer", "plugin", "hook.py")):
+        if cand and os.path.isfile(os.path.join(cand, "tokenopt", "plugin", "hook.py")):
             return cand
     return None
 
 
 def _say_missing(plugin_root):
     """One line in the plugin's errors.log (not repeated) when the core cannot be found."""
-    home = os.environ.get("TOKENECONOMIZER_HOME") or os.path.join(os.path.expanduser("~"),
-                                                                  ".tokeneconomizer")
-    line = ("bootstrap: the tokeneconomizer package was not found for the plugin at %s; "
+    home = os.environ.get("TOKENOPT_HOME") or os.path.join(os.path.expanduser("~"),
+                                                                  ".tokenopt")
+    line = ("bootstrap: the tokenopt package was not found for the plugin at %s; "
             "install from the bundle (scripts/build_plugin.py) or set TE_CORE_PATH\n" % plugin_root)
     path = os.path.join(home, "errors.log")
     try:
@@ -119,7 +119,7 @@ def main():
             getattr(sys.stdin, "buffer", sys.stdin).read()     # bytes: no locale to decode with
             sys.stdout.write("{}\n")
             return 0
-        sys.stderr.write("TokenEconomizer needs Python >= %d.%d (this is %s); set TE_PYTHON\n"
+        sys.stderr.write("TokenOpt needs Python >= %d.%d (this is %s); set TE_PYTHON\n"
                          % (MIN_VERSION[0], MIN_VERSION[1], sys.version.split()[0]))
         return 1
     # Everything the plugin writes under its state root is derived from the agents' session
@@ -132,16 +132,16 @@ def main():
         sys.path.insert(0, core)
     try:
         if mode == "hook":
-            from tokeneconomizer.plugin import hook
+            from tokenopt.plugin import hook
             return hook.main(rest)
-        from tokeneconomizer.plugin import cli
+        from tokenopt.plugin import cli
         return cli.main(rest)
     except ImportError:
         if core is None:
             _say_missing(os.environ["TE_PLUGIN_ROOT"])
             if mode != "hook":
-                sys.stderr.write("TokenEconomizer: its core package was not found next to the "
-                                 "plugin at %s (see ~/.tokeneconomizer/errors.log)\n"
+                sys.stderr.write("TokenOpt: its core package was not found next to the "
+                                 "plugin at %s (see ~/.tokenopt/errors.log)\n"
                                  % os.environ["TE_PLUGIN_ROOT"])
                 return 1
         if mode == "hook":

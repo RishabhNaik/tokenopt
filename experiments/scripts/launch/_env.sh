@@ -7,10 +7,10 @@
 # spaces. Shell-sourced, so keep the file free of command substitution.
 # Precedence: variables ALREADY exported in your shell win over the file.
 
-# Load $TOKENECONOMIZER_ENV_FILE (default: experiments/.env, else the repository root's .env)
+# Load $TOKENOPT_ENV_FILE (default: experiments/.env, else the repository root's .env)
 # without clobbering existing exports.
 te_env_file() {
-  if [[ -n "${TOKENECONOMIZER_ENV_FILE:-}" ]]; then echo "$TOKENECONOMIZER_ENV_FILE"
+  if [[ -n "${TOKENOPT_ENV_FILE:-}" ]]; then echo "$TOKENOPT_ENV_FILE"
   elif [[ -f "${REPO_ROOT:-.}/.env" || ! -f "${REPO_ROOT:-.}/../.env" ]]; then echo "${REPO_ROOT:-.}/.env"
   else echo "${REPO_ROOT:-.}/../.env"; fi
 }

@@ -81,7 +81,7 @@ class LiveContext:
                                     else "")
         # It reads session logs and the agents' output, which are UTF-8 whatever the locale.
         env["PYTHONUTF8"] = "1"
-        cmd = [sys.executable, "-m", "tokeneconomizer.plugin.cli", *argv,
+        cmd = [sys.executable, "-m", "tokenopt.plugin.cli", *argv,
                "--host", self.host.name, "--cwd", self.repo.root]
         self.store.ensure()
         if os.name == "nt":

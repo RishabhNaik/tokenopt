@@ -1,8 +1,8 @@
 {
-  "name": "tokeneconomizer",
+  "name": "tokenopt",
   "version": "0.1.0",
   "private": true,
-  "description": "TokenEconomizer for Pi: micro-skills (short repository facts learned from earlier sessions) injected at session start, and a guard that redirects a turn stuck in a failing loop.",
+  "description": "TokenOpt for Pi: micro-skills (short repository facts learned from earlier sessions) injected at session start, and a guard that redirects a turn stuck in a failing loop.",
   "keywords": [
     "pi-package",
     "cost",
@@ -10,10 +10,10 @@
     "context"
   ],
   "license": "Apache-2.0",
-  "repository": "https://github.com/microsoft/TokenEconomizer",
+  "repository": "https://github.com/microsoft/TokenOpt",
   "pi": {
     "extensions": [
-      "./plugin/pi/tokeneconomizer.ts"
+      "./plugin/pi/tokenopt.ts"
     ]
   },
   "peerDependencies": {

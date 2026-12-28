@@ -63,7 +63,7 @@ interface DashboardData {
   };
 }
 
-const app = new App({ name: 'TokenEconomizer', version: '0.1.0' }, {});
+const app = new App({ name: 'TokenOpt', version: '0.1.0' }, {});
 let currentData: DashboardData | null = null;
 let selectedCwd = '';
 let selectedTranscript = '';
@@ -219,7 +219,7 @@ function render(d: DashboardData) {
   root.innerHTML = `
     <header class="hdr">
       <div>
-        <h1>TokenEconomizer</h1>
+        <h1>TokenOpt</h1>
         <div class="sub">Project: ${esc(d.repo.label)}</div>
       </div>
       <div class="controls">

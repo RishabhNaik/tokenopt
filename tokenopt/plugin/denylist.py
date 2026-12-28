@@ -70,7 +70,7 @@ CODEX_TOGGLES = {
 # prompt's guidance for talking to a user, which an interactive session is; `skills` is
 # user-level only.
 CODEX_LIVE_CAPABILITIES = tuple(sorted(CODEX_TOGGLES))
-MARK = "# tokeneconomizer"
+MARK = "# tokenopt"
 
 
 def supports(host):
@@ -161,7 +161,7 @@ def _exclude_from_git(repo_root, rel=SETTINGS_REL):
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "a", encoding="utf-8") as fh:
             fh.write(("" if existing.endswith("\n") or not existing else "\n")
-                     + "# added by TokenEconomizer (per-user tool deny list)\n" + entry + "\n")
+                     + "# added by TokenOpt (per-user tool deny list)\n" + entry + "\n")
         return True
     except OSError:
         return False

@@ -25,8 +25,8 @@ envelope unconditionally once the task has run.
 """
 import os
 
-from tokeneconomizer.loopguard import EnvelopeTracker, llm_nudge_writer, llm_stuck_judge
-from tokeneconomizer.stage import Stage
+from tokenopt.loopguard import EnvelopeTracker, llm_nudge_writer, llm_stuck_judge
+from tokenopt.stage import Stage
 from . import codex_spiral as cs
 
 _CODEX_AGENTS = ("codex",)

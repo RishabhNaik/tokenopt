@@ -1,5 +1,5 @@
 /**
- * TokenEconomizer for Pi (earendil-works/pi).
+ * TokenOpt for Pi (earendil-works/pi).
  *
  * Pi has no hook protocol -- extensions are functions on its event bus -- so this extension
  * speaks the one the Claude Code and Codex integrations use, on Pi's behalf: every event
@@ -10,7 +10,7 @@
  *   session_start       -> SessionStart       the learned manual, kept for the session (a
  *                                             resumed one keeps the manual it carries)
  *   before_agent_start  -> UserPromptSubmit   opens a prompt-turn; the manual is set as the
- *                                             `tokeneconomizer` system-prompt section, on every
+ *                                             `tokenopt` system-prompt section, on every
  *                                             prompt, because Pi diffs sections between runs and
  *                                             an omitted one would be recorded as removed
  *   tool_result         -> PostToolUse        the guard; a redirect is delivered as a steering
@@ -36,7 +36,7 @@ const HERE = (() => {
 })();
 const SCRIPTS = join(HERE, "..", "scripts");
 const HOOK_TIMEOUT_MS = 60_000;
-const SECTION = "tokeneconomizer";
+const SECTION = "tokenopt";
 
 const truthy = (v: string | undefined) => ["1", "true", "yes", "on"].includes((v ?? "").trim().toLowerCase());
 
@@ -149,7 +149,7 @@ export function carriedSection(entries: any[]): string {
     : text;
 }
 
-export default function tokeneconomizer(pi: ExtensionAPI) {
+export default function tokenopt(pi: ExtensionAPI) {
   let manual = "";
   let prompts = 0;
   let turn = "";
@@ -223,7 +223,7 @@ export default function tokeneconomizer(pi: ExtensionAPI) {
   });
 
   pi.registerCommand("te", {
-    description: "TokenEconomizer: status | microskills | config | repos (what it learned here, what it did)",
+    description: "TokenOpt: status | microskills | config | repos (what it learned here, what it did)",
     handler: async (args, ctx) => {
       const argv = (args || "status").trim().split(/\s+/).filter(Boolean);
       // The session id lets `te status` say when this session is recorded under the repository

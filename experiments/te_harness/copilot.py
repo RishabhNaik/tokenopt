@@ -37,7 +37,7 @@ import shutil
 import subprocess
 import tempfile
 
-from tokeneconomizer import pricing
+from tokenopt import pricing
 
 # What `copilot --effort` accepts. Validated by the runners at construction so a typo fails
 # before the run rather than silently falling back to the CLI default (effort is part of

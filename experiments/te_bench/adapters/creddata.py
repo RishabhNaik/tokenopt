@@ -18,7 +18,7 @@ Only two domain-specific surfaces are overridden:
                           READ-ONLY scan that only reads/searches files and WRITES one
                           findings file (never edits/tests the audited source).
 
-The CredData checkout is located by TOKENECONOMIZER_CREDDATA_ROOT (a placeholder you set)
+The CredData checkout is located by TOKENOPT_CREDDATA_ROOT (a placeholder you set)
 or an explicit `creddata_root=`. The task EXECUTOR + GRADER stay ABOVE the economizer at
 the runner layer, exactly as the SWE-bench Docker grade does.
 """
@@ -27,7 +27,7 @@ import os
 
 from .swebench import SwebenchAdapter
 
-CREDDATA_ROOT_ENV = "TOKENECONOMIZER_CREDDATA_ROOT"
+CREDDATA_ROOT_ENV = "TOKENOPT_CREDDATA_ROOT"
 
 CREDDATA_TASK_PROMPT = (
     "You are a security auditor scanning a source tree for HARDCODED CREDENTIALS "
@@ -70,7 +70,7 @@ class CredDataAdapter(SwebenchAdapter):
 
     def __init__(self, creddata_root=None, repo_ids=None):
         """`creddata_root` locates the CredData checkout (defaults to the
-        TOKENECONOMIZER_CREDDATA_ROOT env-var placeholder). `repo_ids` optionally restricts
+        TOKENOPT_CREDDATA_ROOT env-var placeholder). `repo_ids` optionally restricts
         problem_statements() to a subset; when None, every repo under meta/ is enumerated."""
         self.creddata_root = creddata_root or os.environ.get(CREDDATA_ROOT_ENV)
         self._repo_ids = list(repo_ids) if repo_ids is not None else None

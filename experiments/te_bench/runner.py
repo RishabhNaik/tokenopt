@@ -18,9 +18,9 @@ its image and dataset paths are env-var placeholders. Supply a different one wit
 ``--runner your_pkg.harness:make_runner``; nothing here changes, because the economizer
 never learns which harness it is talking to.
 
-`te_harness` is a SIBLING package, never imported from anywhere under `tokeneconomizer`, and
+`te_harness` is a SIBLING package, never imported from anywhere under `tokenopt`, and
 excluded from the distributed wheel. This package depends only on the protocol below, so
-`import tokeneconomizer` cannot pull in Docker or an LLM SDK -- a property of the package
+`import tokenopt` cannot pull in Docker or an LLM SDK -- a property of the package
 boundary, not of anyone's discipline in respecting it.
 
 The row/transcript contract the mechanisms read:

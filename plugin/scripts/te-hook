@@ -1,5 +1,5 @@
 #!/bin/sh
-# TokenEconomizer hook launcher: run the hook dispatcher under the first Python 3 on PATH.
+# TokenOpt hook launcher: run the hook dispatcher under the first Python 3 on PATH.
 # Fails open -- with no usable Python the hook prints an empty object, which changes nothing.
 # On Windows (Git Bash), $0 can arrive with backslashes, and `python3` can be the Microsoft Store
 # alias under WindowsApps, which is on PATH but runs nothing: such an alias is tried before use,

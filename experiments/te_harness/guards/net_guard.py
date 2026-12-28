@@ -90,7 +90,7 @@ ANSWER_KEY_HOSTS = (
 )
 # Marker so the block is idempotent and removable, and so a container can be inspected for
 # it after the fact.
-HOSTS_MARKER = "# TokenEconomizer answer-key guard"
+HOSTS_MARKER = "# TokenOpt answer-key guard"
 
 
 def hosts_block():

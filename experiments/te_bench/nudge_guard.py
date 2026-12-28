@@ -4,10 +4,10 @@ The rollout is single-shot (`claude -p`, `copilot -p`), so a redirect cannot be 
 running context. The guard folds each streamed line, STOPS the stream the moment the trajectory
 looks stuck (the container keeps the agent's edits), and the harness re-invokes the agent with
 a continuation prompt: the original task + `RESUME_HEADER` + the redirect. The plugin's
-`tokeneconomizer.loopguard.TurnGuard` is the same control flow, one hook call at a time.
+`tokenopt.loopguard.TurnGuard` is the same control flow, one hook call at a time.
 """
-from tokeneconomizer.loopguard.rules import DEFAULT_THRESHOLDS, assess_abort, is_stuck, nudge_text
-from tokeneconomizer.loopguard.state import SpiralState, completed_calls
+from tokenopt.loopguard.rules import DEFAULT_THRESHOLDS, assess_abort, is_stuck, nudge_text
+from tokenopt.loopguard.state import SpiralState, completed_calls
 
 RESUME_HEADER = (
     "\n\n---\nNOTE: you are RESUMING this same task. The repository at /testbed already "

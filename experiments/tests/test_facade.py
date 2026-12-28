@@ -2,8 +2,8 @@
 import os
 
 from te_bench.facade import Economizer
-from tokeneconomizer import EconomizerConfig
-from tokeneconomizer.config import InjectionConfig, ToolingConfig, SpiralConfig
+from tokenopt import EconomizerConfig
+from tokenopt.config import InjectionConfig, ToolingConfig, SpiralConfig
 from te_bench.adapters import SwebenchAdapter
 from fixtures import write_claude_transcript, write_codex_transcript
 

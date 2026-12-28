@@ -143,7 +143,7 @@ def test_not_graded_rows_leave_the_resolve_denominator():
 
 def test_every_overhead_key_is_summed_by_the_ledger():
     """OVERHEAD_KEYS is the contract; ledger.overhead must honour all of it."""
-    from tokeneconomizer import ledger
+    from tokenopt import ledger
     row = {k: 100 for k in ledger.OVERHEAD_KEYS}
     assert ledger.overhead(row) == 100 * len(ledger.OVERHEAD_KEYS)
 
@@ -157,7 +157,7 @@ def test_stream_only_overhead_is_copied_into_the_row():
     small (11,244 tokens, 4.2% of a 6-task sympy cell's cost), and the omission is
     one-directional, because a baseline runs no judge.
     """
-    from tokeneconomizer import ledger
+    from tokenopt import ledger
     row = RX.lift_overhead({"tokens_total": 1000},
                            {"untool_judge_tokens": 5171, "resolved": True})
     assert row.get("untool_judge_tokens") == 5171
@@ -172,7 +172,7 @@ def test_the_copy_never_clobbers_a_value_the_runner_already_set():
 
 def test_lift_overhead_covers_every_declared_overhead_key():
     """Keyed off OVERHEAD_KEYS, so a newly declared overhead field reaches row.json too."""
-    from tokeneconomizer import ledger
+    from tokenopt import ledger
     srow = {k: 7 for k in ledger.OVERHEAD_KEYS}
     row = RX.lift_overhead({}, srow)
     assert ledger.overhead(row) == 7 * len(ledger.OVERHEAD_KEYS)

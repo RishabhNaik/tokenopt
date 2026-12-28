@@ -8,8 +8,8 @@ import sys
 
 import pytest
 
-from tokeneconomizer.plugin import repomap
-from tokeneconomizer.plugin.config import LiveConfig
+from tokenopt.plugin import repomap
+from tokenopt.plugin.config import LiveConfig
 from tests.test_live_hooks import call, env, repo  # noqa: F401
 
 FAKE = """#!/bin/sh
@@ -98,8 +98,8 @@ def test_a_named_python_without_aider_is_reported_not_replaced(env, repo, tmp_pa
     e = _env(env, tmp_path, probe=1)
     start, outs = _session(e, repo, "s1", ["Fix `x_y`"])
     assert _ctx_text(start) == "" and _ctx_text(outs[0]) == ""     # nothing breaks
-    from tokeneconomizer.plugin.context import LiveContext
-    from tokeneconomizer.plugin.hosts import HOSTS
+    from tokenopt.plugin.context import LiveContext
+    from tokenopt.plugin.hosts import HOSTS
     st = repomap.read_state(LiveContext.build(HOSTS["claude"](), repo, e))
     assert "cannot import aider" in st["error"] and not st.get("map")
 

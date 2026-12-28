@@ -9,7 +9,7 @@ shelled out to `git` would pay a subprocess on every tool call. Which repository
 session belongs to is decided once, at its first hook, and pinned (`repos`); state written under
 an earlier key is carried over by `repos` too.
 
-The state root is `$TOKENECONOMIZER_HOME`, else `~/.tokeneconomizer`. It is deliberately not a
+The state root is `$TOKENOPT_HOME`, else `~/.tokenopt`. It is deliberately not a
 host's plugin data directory: the CLI runs from the agent's Bash tool, where those variables are
 not exported, and one root lets Claude Code and Codex sessions on the same repository sit side
 by side (each host keeps its own subdirectory, because a turn envelope learned on one agent says
@@ -20,14 +20,22 @@ import os
 import re
 from dataclasses import dataclass
 
-HOME_ENV = "TOKENECONOMIZER_HOME"
+HOME_ENV = "TOKENOPT_HOME"
+LEGACY_HOME_ENV = "TOKENECONOMIZER_HOME"
 
 
 def state_root(env=None):
-    """Absolute path of the live-state root."""
+    """Absolute path of the live-state root (`~/.tokenopt`, with legacy fallback)."""
     env = os.environ if env is None else env
-    root = env.get(HOME_ENV) or os.path.join(os.path.expanduser("~"), ".tokeneconomizer")
-    return os.path.abspath(root)
+    explicit = env.get(HOME_ENV) or env.get(LEGACY_HOME_ENV)
+    if explicit:
+        return os.path.abspath(explicit)
+    home = os.path.expanduser("~")
+    opt_root = os.path.join(home, ".tokenopt")
+    legacy_root = os.path.join(home, ".tokeneconomizer")
+    if not os.path.exists(opt_root) and os.path.exists(legacy_root):
+        return os.path.abspath(legacy_root)
+    return os.path.abspath(opt_root)
 
 
 def secure_root(env=None):
@@ -67,7 +75,7 @@ def ensure_launcher(env=None):
     if not target or not os.access(target, os.X_OK):
         return None
     path = launcher_path(env)
-    body = ("#!/bin/sh\n# Written by the TokenEconomizer plugin at session start: its `te` "
+    body = ("#!/bin/sh\n# Written by the TokenOpt plugin at session start: its `te` "
             "command line.\nexec %s \"$@\"\n" % shlex.quote(target))
     try:
         with open(path, encoding="utf-8") as fh:

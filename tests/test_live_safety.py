@@ -14,9 +14,9 @@ import sys
 
 import pytest
 
-from tokeneconomizer.plugin import denylist, toolcheck
-from tokeneconomizer.plugin.paths import ensure_launcher, secure_root
-from tokeneconomizer.plugin.store import Store
+from tokenopt.plugin import denylist, toolcheck
+from tokenopt.plugin.paths import ensure_launcher, secure_root
+from tokenopt.plugin.store import Store
 from tests.conftest import symlink_or_skip
 from tests.test_live_hooks import repo  # noqa: F401
 
@@ -85,21 +85,21 @@ def test_a_symlinked_exclude_file_is_not_written_through(repo, tmp_path):
 @pytest.mark.skipif(os.name == "nt",
                     reason="POSIX permission bits: Windows keeps a profile private by ACL")
 def test_a_loose_state_root_is_made_private_and_the_launcher_is_owner_only(tmp_path):
-    env = {"TOKENECONOMIZER_HOME": str(tmp_path / "home"), "TE_PLUGIN_ROOT": PLUGIN}
-    os.makedirs(env["TOKENECONOMIZER_HOME"], mode=0o775)
-    os.chmod(env["TOKENECONOMIZER_HOME"], 0o775)
+    env = {"TOKENOPT_HOME": str(tmp_path / "home"), "TE_PLUGIN_ROOT": PLUGIN}
+    os.makedirs(env["TOKENOPT_HOME"], mode=0o775)
+    os.chmod(env["TOKENOPT_HOME"], 0o775)
     secure_root(env)
-    assert _mode(env["TOKENECONOMIZER_HOME"]) == 0o700
+    assert _mode(env["TOKENOPT_HOME"]) == 0o700
     assert _mode(ensure_launcher(env)) == 0o700
 
 
 @pytest.mark.skipif(os.name == "nt",
                     reason="POSIX permission bits: Windows keeps a profile private by ACL")
 def test_the_command_line_creates_its_state_private(repo, tmp_path):
-    env = dict(os.environ, TOKENECONOMIZER_HOME=str(tmp_path / "home"))
+    env = dict(os.environ, TOKENOPT_HOME=str(tmp_path / "home"))
     subprocess.run(["sh", os.path.join(PLUGIN, "scripts", "te"), "--cwd", repo, "config", "set",
                     "spiral=off"], env=dict(env, TE_PYTHON=sys.executable), check=True,
                    capture_output=True)
-    made = [os.path.join(d, n) for d, ds, fs in os.walk(env["TOKENECONOMIZER_HOME"])
-            for n in ds + fs] + [env["TOKENECONOMIZER_HOME"]]
+    made = [os.path.join(d, n) for d, ds, fs in os.walk(env["TOKENOPT_HOME"])
+            for n in ds + fs] + [env["TOKENOPT_HOME"]]
     assert made and all(_mode(p) & 0o077 == 0 for p in made), {p: oct(_mode(p)) for p in made}

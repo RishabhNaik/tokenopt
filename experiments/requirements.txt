@@ -1,6 +1,6 @@
-# TokenEconomizer — repo-layer requirements (Layer 1).
+# TokenOpt — repo-layer requirements (Layer 1).
 #
-# The CORE package (`import tokeneconomizer`) is STDLIB-ONLY and needs nothing here.
+# The CORE package (`import tokenopt`) is STDLIB-ONLY and needs nothing here.
 # This pin covers the one optional repo capability: running the test suite. It mirrors the
 # [test] extra in pyproject.toml.
 #

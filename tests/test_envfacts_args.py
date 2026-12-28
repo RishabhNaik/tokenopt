@@ -3,7 +3,7 @@ environment variable the code asks for. Both are learned LLM-free from a failure
 the same task, by the run that worked."""
 import pytest
 
-from tokeneconomizer.microskills import envfacts as ef, observe
+from tokenopt.microskills import envfacts as ef, observe
 from fixtures import write_claude_transcript
 
 OK = "Ran 4 tests in 0.1s\n\nOK"
@@ -278,7 +278,7 @@ def test_a_command_stopped_by_its_own_cd_teaches_nothing(tmp_path):
 
 
 def test_call_directories_line_up_with_the_calls(tmp_path):
-    from tokeneconomizer import trace
+    from tokenopt import trace
     p = write_claude_transcript(str(tmp_path / "t.jsonl"), [
         _at(_sh("ls", "a"), ROOT), ("Read", {"file_path": "/r/a"}, "x"),
         _at(_sh("ls", "b"), ROOT + "/tests")])

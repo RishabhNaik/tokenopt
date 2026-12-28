@@ -13,7 +13,7 @@ the vendored `reflect` readers and EVERY reading method is INHERITED verbatim. O
 `problem_statements()` (one fixed vulnerability-audit prompt per instance) and
 `classify_domain()` (a read-only-scan classifier brief) are overridden.
 
-The prepared ReposVul data is located by TOKENECONOMIZER_REPOSVUL_ROOT (a placeholder you
+The prepared ReposVul data is located by TOKENOPT_REPOSVUL_ROOT (a placeholder you
 set) or an explicit `reposvul_root=`.
 """
 import glob
@@ -21,7 +21,7 @@ import os
 
 from .swebench import SwebenchAdapter
 
-REPOSVUL_ROOT_ENV = "TOKENECONOMIZER_REPOSVUL_ROOT"
+REPOSVUL_ROOT_ENV = "TOKENOPT_REPOSVUL_ROOT"
 
 REPOSVUL_TASK_PROMPT = (
     "You are a security auditor scanning a source tree for SOFTWARE VULNERABILITIES "
@@ -66,7 +66,7 @@ class ReposVulAdapter(SwebenchAdapter):
 
     def __init__(self, reposvul_root=None, instance_ids=None):
         """`reposvul_root` locates the prepared ReposVul data (defaults to the
-        TOKENECONOMIZER_REPOSVUL_ROOT env-var placeholder). `instance_ids` optionally
+        TOKENOPT_REPOSVUL_ROOT env-var placeholder). `instance_ids` optionally
         restricts problem_statements() to a subset; when None, every instance is used."""
         self.reposvul_root = reposvul_root or os.environ.get(REPOSVUL_ROOT_ENV)
         self._instance_ids = list(instance_ids) if instance_ids is not None else None

@@ -9,9 +9,9 @@ import os
 
 import pytest
 
-from tokeneconomizer import loopguard as guard
-from tokeneconomizer.plugin.config import LiveConfig, load_config, unset_config, write_config
-from tokeneconomizer.plugin.paths import repo_identity, repo_state_dir
+from tokenopt import loopguard as guard
+from tokenopt.plugin.config import LiveConfig, load_config, unset_config, write_config
+from tokenopt.plugin.paths import repo_identity, repo_state_dir
 from tests.test_live_hooks import (GREEN, _first, _turn, env, repo, run_session,  # noqa: F401
                                    stuck_calls, trap_session)
 
@@ -109,7 +109,7 @@ def test_the_names_before_the_rename_still_work(tmp_path):
 
 
 def test_the_fact_caps_default_to_the_cores_own():
-    from tokeneconomizer.microskills import envfacts
+    from tokenopt.microskills import envfacts
     cfg = LiveConfig()
     assert (cfg.microskills_max_facts, cfg.microskills_max_tokens) == (envfacts.MAX_FACTS,
                                                                        envfacts.MAX_TOKENS)

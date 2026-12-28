@@ -28,13 +28,13 @@ import subprocess
 import sys
 import tarfile
 
-import tokeneconomizer.plugin
+import tokenopt.plugin
 
 from .base import Scaffold, ScaffoldError
 
 DEFAULT_MAP_TOKENS = 2048
 # The generator lives in the core package: the plugin's opt-in repository map runs it too.
-GEN = os.path.join(os.path.dirname(os.path.abspath(tokeneconomizer.plugin.__file__)),
+GEN = os.path.join(os.path.dirname(os.path.abspath(tokenopt.plugin.__file__)),
                    "repomap_gen.py")
 
 HEADER = ("# Repository map\n"

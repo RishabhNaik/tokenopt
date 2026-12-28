@@ -1,9 +1,9 @@
 """Tooling: generic evidence untooling + Codex-native capability untooling."""
 import os
 
-from tokeneconomizer.toolprune import ToolingStage
-from tokeneconomizer.toolprune import codex as cu
-from tokeneconomizer.config import ToolingConfig
+from tokenopt.toolprune import ToolingStage
+from tokenopt.toolprune import codex as cu
+from tokenopt.config import ToolingConfig
 from te_bench.adapters import SwebenchAdapter
 from fixtures import write_codex_transcript
 
@@ -117,7 +117,7 @@ def test_evidence_untool_drops_after_streak(tmp_path):
 # difference is invisible in aggregate numbers and shows up only as a suspiciously large cost
 # win.
 from te_bench.adapters import WebBenchAdapter                    # noqa: E402
-from tokeneconomizer.toolprune import tools as reflect                  # noqa: E402
+from tokenopt.toolprune import tools as reflect                  # noqa: E402
 from fixtures import write_claude_transcript_with_catalog               # noqa: E402
 
 _CATALOG = ["Bash", "Edit", "Read", "Write", "WebFetch", "WebSearch", "Workflow",
@@ -216,7 +216,7 @@ def test_network_block_is_liftable_but_only_explicitly(monkeypatch):
 
 def test_network_tools_are_not_protected():
     """PROTECTED_TOOLS survive every mask, so a network tool must never be listed there."""
-    from tokeneconomizer.toolprune import tools as reflect
+    from tokenopt.toolprune import tools as reflect
     assert not ({"WebSearch", "WebFetch"} & set(reflect.PROTECTED_TOOLS))
 
 

@@ -1,12 +1,12 @@
 {
-  "name": "tokeneconomizer",
+  "name": "tokenopt",
   "owner": {
-    "name": "TokenEconomizer authors"
+    "name": "TokenOpt authors"
   },
-  "description": "TokenEconomizer: experience-driven black-box cost control for coding agents.",
+  "description": "TokenOpt: experience-driven black-box cost control for coding agents.",
   "plugins": [
     {
-      "name": "tokeneconomizer",
+      "name": "tokenopt",
       "source": "./plugin",
       "description": "Micro-skills learned per repository, tool pruning of tools a repository never uses (one command gives them back), and a failure-loop guard."
     }

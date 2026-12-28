@@ -1,4 +1,4 @@
-# TokenEconomizer — Project Graph & Fast Context Index
+# TokenOpt — Project Graph & Fast Context Index
 
 > **Auto-generated** by `scripts/update_project_graph.py` (do not edit manually).
 > **Updated:** 2026-12-14 08:05 UTC | **Branch:** `main` (`6141bb9`)
@@ -8,33 +8,33 @@
 
 - **Working tree changes (15):**
   - `M CLAUDE.md`
-  - `M tokeneconomizer/plugin/accounting.py`
-  - `M tokeneconomizer/plugin/cli.py`
-  - `M tokeneconomizer/plugin/config.py`
-  - `M tokeneconomizer/plugin/controller.py`
-  - `M tokeneconomizer/plugin/hosts.py`
-  - `M tokeneconomizer/plugin/sidecall.py`
-  - `M tokeneconomizer/trace/__init__.py`
+  - `M tokenopt/plugin/accounting.py`
+  - `M tokenopt/plugin/cli.py`
+  - `M tokenopt/plugin/config.py`
+  - `M tokenopt/plugin/controller.py`
+  - `M tokenopt/plugin/hosts.py`
+  - `M tokenopt/plugin/sidecall.py`
+  - `M tokenopt/trace/__init__.py`
   - `?? .agent/`
   - `?? plugin/antigravity/`
   - `?? scripts/update_project_graph.py`
   - `?? tests/test_antigravity.py`
-  - `?? tokeneconomizer/plugin/antigravity_mcp.py`
-  - `?? tokeneconomizer/plugin/changes.py`
-  - `?? tokeneconomizer/trace/antigravity.py`
+  - `?? tokenopt/plugin/antigravity_mcp.py`
+  - `?? tokenopt/plugin/changes.py`
+  - `?? tokenopt/trace/antigravity.py`
 - **Uncommitted diff summary:**
 ```text
 CLAUDE.md                            |   5 +-
- tokeneconomizer/plugin/accounting.py |  57 ++++++++++
- tokeneconomizer/plugin/cli.py        | 196 ++++++++++++++++++++++++++++++++++-
- tokeneconomizer/plugin/config.py     |   4 +-
- tokeneconomizer/plugin/controller.py | 119 +++++++++++++++++++--
- tokeneconomizer/plugin/hosts.py      |  81 ++++++++++++++-
- tokeneconomizer/plugin/sidecall.py   |  39 +++++++
- tokeneconomizer/trace/__init__.py    |   5 +
+ tokenopt/plugin/accounting.py |  57 ++++++++++
+ tokenopt/plugin/cli.py        | 196 ++++++++++++++++++++++++++++++++++-
+ tokenopt/plugin/config.py     |   4 +-
+ tokenopt/plugin/controller.py | 119 +++++++++++++++++++--
+ tokenopt/plugin/hosts.py      |  81 ++++++++++++++-
+ tokenopt/plugin/sidecall.py   |  39 +++++++
+ tokenopt/trace/__init__.py    |   5 +
  8 files changed, 490 insertions(+), 16 deletions(-)
 ```
-- **Recent hotspots (last 30 commits):** `tests/test_live_core.py` (9x), `tokeneconomizer/plugin/cli.py` (8x), `tests/test_live_hooks.py` (8x), `tokeneconomizer/plugin/hosts.py` (8x), `tokeneconomizer/plugin/sidecall.py` (6x), `tests/test_plugin_package.py` (6x), `tokeneconomizer/plugin/config.py` (6x), `tokeneconomizer/plugin/fold.py` (5x), `tests/test_live_repos.py` (5x), `plugin/opencode/tokeneconomizer.ts` (4x)
+- **Recent hotspots (last 30 commits):** `tests/test_live_core.py` (9x), `tokenopt/plugin/cli.py` (8x), `tests/test_live_hooks.py` (8x), `tokenopt/plugin/hosts.py` (8x), `tokenopt/plugin/sidecall.py` (6x), `tests/test_plugin_package.py` (6x), `tokenopt/plugin/config.py` (6x), `tokenopt/plugin/fold.py` (5x), `tests/test_live_repos.py` (5x), `plugin/opencode/tokenopt.ts` (4x)
 - **Recent commits:**
   - `6141bb9 Add Microsoft's SECURITY.md`
   - `23cee5b Merge pull request #4 from mrzaid/opencode-support`
@@ -46,144 +46,144 @@ CLAUDE.md                            |   5 +-
 
 ```mermaid
 flowchart LR
-  tests_test_antigravity["tests.test_antigravity"] --> tokeneconomizer["tokeneconomizer"]
-  tests_test_antigravity["tests.test_antigravity"] --> tokeneconomizer_plugin["tokeneconomizer.plugin"]
-  tests_test_antigravity["tests.test_antigravity"] --> tokeneconomizer_trace["tokeneconomizer.trace"]
-  tests_test_config["tests.test_config"] --> tokeneconomizer["tokeneconomizer"]
-  tests_test_config["tests.test_config"] --> tokeneconomizer_config["tokeneconomizer.config"]
-  tests_test_envfacts["tests.test_envfacts"] --> tokeneconomizer_config["tokeneconomizer.config"]
-  tests_test_envfacts["tests.test_envfacts"] --> tokeneconomizer_microskills["tokeneconomizer.microskills"]
-  tests_test_envfacts_args["tests.test_envfacts_args"] --> tokeneconomizer_microskills["tokeneconomizer.microskills"]
-  tests_test_generic_microskills["tests.test_generic_microskills"] --> tokeneconomizer_microskills["tokeneconomizer.microskills"]
-  tests_test_generic_microskills["tests.test_generic_microskills"] --> tokeneconomizer_plugin["tokeneconomizer.plugin"]
-  tests_test_injection["tests.test_injection"] --> tokeneconomizer_config["tokeneconomizer.config"]
-  tests_test_injection["tests.test_injection"] --> tokeneconomizer_microskills["tokeneconomizer.microskills"]
-  tests_test_ledger["tests.test_ledger"] --> tokeneconomizer["tokeneconomizer"]
-  tests_test_ledger["tests.test_ledger"] --> tokeneconomizer_ledger["tokeneconomizer.ledger"]
+  tests_test_antigravity["tests.test_antigravity"] --> tokenopt["tokenopt"]
+  tests_test_antigravity["tests.test_antigravity"] --> tokenopt_plugin["tokenopt.plugin"]
+  tests_test_antigravity["tests.test_antigravity"] --> tokenopt_trace["tokenopt.trace"]
+  tests_test_config["tests.test_config"] --> tokenopt["tokenopt"]
+  tests_test_config["tests.test_config"] --> tokenopt_config["tokenopt.config"]
+  tests_test_envfacts["tests.test_envfacts"] --> tokenopt_config["tokenopt.config"]
+  tests_test_envfacts["tests.test_envfacts"] --> tokenopt_microskills["tokenopt.microskills"]
+  tests_test_envfacts_args["tests.test_envfacts_args"] --> tokenopt_microskills["tokenopt.microskills"]
+  tests_test_generic_microskills["tests.test_generic_microskills"] --> tokenopt_microskills["tokenopt.microskills"]
+  tests_test_generic_microskills["tests.test_generic_microskills"] --> tokenopt_plugin["tokenopt.plugin"]
+  tests_test_injection["tests.test_injection"] --> tokenopt_config["tokenopt.config"]
+  tests_test_injection["tests.test_injection"] --> tokenopt_microskills["tokenopt.microskills"]
+  tests_test_ledger["tests.test_ledger"] --> tokenopt["tokenopt"]
+  tests_test_ledger["tests.test_ledger"] --> tokenopt_ledger["tokenopt.ledger"]
   tests_test_live_config["tests.test_live_config"] --> tests_test_live_hooks["tests.test_live_hooks"]
-  tests_test_live_config["tests.test_live_config"] --> tokeneconomizer["tokeneconomizer"]
-  tests_test_live_config["tests.test_live_config"] --> tokeneconomizer_loopguard["tokeneconomizer.loopguard"]
-  tests_test_live_config["tests.test_live_config"] --> tokeneconomizer_plugin["tokeneconomizer.plugin"]
-  tests_test_live_core["tests.test_live_core"] --> tokeneconomizer["tokeneconomizer"]
-  tests_test_live_core["tests.test_live_core"] --> tokeneconomizer_loopguard["tokeneconomizer.loopguard"]
-  tests_test_live_core["tests.test_live_core"] --> tokeneconomizer_plugin["tokeneconomizer.plugin"]
-  tests_test_live_core["tests.test_live_core"] --> tokeneconomizer_trace["tokeneconomizer.trace"]
+  tests_test_live_config["tests.test_live_config"] --> tokenopt["tokenopt"]
+  tests_test_live_config["tests.test_live_config"] --> tokenopt_loopguard["tokenopt.loopguard"]
+  tests_test_live_config["tests.test_live_config"] --> tokenopt_plugin["tokenopt.plugin"]
+  tests_test_live_core["tests.test_live_core"] --> tokenopt["tokenopt"]
+  tests_test_live_core["tests.test_live_core"] --> tokenopt_loopguard["tokenopt.loopguard"]
+  tests_test_live_core["tests.test_live_core"] --> tokenopt_plugin["tokenopt.plugin"]
+  tests_test_live_core["tests.test_live_core"] --> tokenopt_trace["tokenopt.trace"]
   tests_test_live_hooks["tests.test_live_hooks"] --> tests_test_live_core["tests.test_live_core"]
-  tests_test_live_hooks["tests.test_live_hooks"] --> tokeneconomizer_plugin["tokeneconomizer.plugin"]
+  tests_test_live_hooks["tests.test_live_hooks"] --> tokenopt_plugin["tokenopt.plugin"]
   tests_test_live_repomap["tests.test_live_repomap"] --> tests_test_live_hooks["tests.test_live_hooks"]
-  tests_test_live_repomap["tests.test_live_repomap"] --> tokeneconomizer_plugin["tokeneconomizer.plugin"]
+  tests_test_live_repomap["tests.test_live_repomap"] --> tokenopt_plugin["tokenopt.plugin"]
   tests_test_live_repos["tests.test_live_repos"] --> tests_test_live_core["tests.test_live_core"]
   tests_test_live_repos["tests.test_live_repos"] --> tests_test_live_hooks["tests.test_live_hooks"]
-  tests_test_live_repos["tests.test_live_repos"] --> tokeneconomizer_plugin["tokeneconomizer.plugin"]
+  tests_test_live_repos["tests.test_live_repos"] --> tokenopt_plugin["tokenopt.plugin"]
   tests_test_live_safety["tests.test_live_safety"] --> tests_conftest["tests.conftest"]
   tests_test_live_safety["tests.test_live_safety"] --> tests_test_live_hooks["tests.test_live_hooks"]
-  tests_test_live_safety["tests.test_live_safety"] --> tokeneconomizer_plugin["tokeneconomizer.plugin"]
-  tests_test_trace["tests.test_trace"] --> tokeneconomizer["tokeneconomizer"]
-  tests_test_trace["tests.test_trace"] --> tokeneconomizer_trace["tokeneconomizer.trace"]
-  tokeneconomizer_ledger["tokeneconomizer.ledger"] --> tokeneconomizer["tokeneconomizer"]
-  tokeneconomizer_ledger["tokeneconomizer.ledger"] --> tokeneconomizer_pricing["tokeneconomizer.pricing"]
-  tokeneconomizer_loopguard["tokeneconomizer.loopguard"] --> tokeneconomizer_envelope["tokeneconomizer.envelope"]
-  tokeneconomizer_loopguard["tokeneconomizer.loopguard"] --> tokeneconomizer_judge["tokeneconomizer.judge"]
-  tokeneconomizer_loopguard["tokeneconomizer.loopguard"] --> tokeneconomizer_pricing["tokeneconomizer.pricing"]
-  tokeneconomizer_loopguard["tokeneconomizer.loopguard"] --> tokeneconomizer_rules["tokeneconomizer.rules"]
-  tokeneconomizer_loopguard["tokeneconomizer.loopguard"] --> tokeneconomizer_shell_edits["tokeneconomizer.shell_edits"]
-  tokeneconomizer_loopguard["tokeneconomizer.loopguard"] --> tokeneconomizer_state["tokeneconomizer.state"]
-  tokeneconomizer_loopguard["tokeneconomizer.loopguard"] --> tokeneconomizer_trace["tokeneconomizer.trace"]
-  tokeneconomizer_loopguard["tokeneconomizer.loopguard"] --> tokeneconomizer_turn["tokeneconomizer.turn"]
-  tokeneconomizer_microskills["tokeneconomizer.microskills"] --> tokeneconomizer_distiller["tokeneconomizer.distiller"]
-  tokeneconomizer_microskills["tokeneconomizer.microskills"] --> tokeneconomizer_envfacts["tokeneconomizer.envfacts"]
-  tokeneconomizer_microskills["tokeneconomizer.microskills"] --> tokeneconomizer_lifecycle["tokeneconomizer.lifecycle"]
-  tokeneconomizer_microskills["tokeneconomizer.microskills"] --> tokeneconomizer_observe["tokeneconomizer.observe"]
-  tokeneconomizer_microskills["tokeneconomizer.microskills"] --> tokeneconomizer_stage["tokeneconomizer.stage"]
-  tokeneconomizer_microskills["tokeneconomizer.microskills"] --> tokeneconomizer_trace["tokeneconomizer.trace"]
-  tokeneconomizer_plugin["tokeneconomizer.plugin"] --> tokeneconomizer["tokeneconomizer"]
-  tokeneconomizer_plugin["tokeneconomizer.plugin"] --> tokeneconomizer_ledger["tokeneconomizer.ledger"]
-  tokeneconomizer_plugin["tokeneconomizer.plugin"] --> tokeneconomizer_loopguard["tokeneconomizer.loopguard"]
-  tokeneconomizer_plugin["tokeneconomizer.plugin"] --> tokeneconomizer_microskills["tokeneconomizer.microskills"]
-  tokeneconomizer_plugin["tokeneconomizer.plugin"] --> tokeneconomizer_pricing["tokeneconomizer.pricing"]
-  tokeneconomizer_plugin["tokeneconomizer.plugin"] --> tokeneconomizer_toolprune["tokeneconomizer.toolprune"]
-  tokeneconomizer_plugin["tokeneconomizer.plugin"] --> tokeneconomizer_trace["tokeneconomizer.trace"]
-  tokeneconomizer_toolprune["tokeneconomizer.toolprune"] --> tokeneconomizer_codex["tokeneconomizer.codex"]
-  tokeneconomizer_toolprune["tokeneconomizer.toolprune"] --> tokeneconomizer_pricing["tokeneconomizer.pricing"]
-  tokeneconomizer_toolprune["tokeneconomizer.toolprune"] --> tokeneconomizer_stage["tokeneconomizer.stage"]
-  tokeneconomizer_toolprune["tokeneconomizer.toolprune"] --> tokeneconomizer_tools["tokeneconomizer.tools"]
-  tokeneconomizer_trace["tokeneconomizer.trace"] --> tokeneconomizer_antigravity["tokeneconomizer.antigravity"]
-  tokeneconomizer_trace["tokeneconomizer.trace"] --> tokeneconomizer_calls["tokeneconomizer.calls"]
-  tokeneconomizer_trace["tokeneconomizer.trace"] --> tokeneconomizer_catalog["tokeneconomizer.catalog"]
-  tokeneconomizer_trace["tokeneconomizer.trace"] --> tokeneconomizer_claude["tokeneconomizer.claude"]
-  tokeneconomizer_trace["tokeneconomizer.trace"] --> tokeneconomizer_codex["tokeneconomizer.codex"]
-  tokeneconomizer_trace["tokeneconomizer.trace"] --> tokeneconomizer_copilot["tokeneconomizer.copilot"]
-  tokeneconomizer_trace["tokeneconomizer.trace"] --> tokeneconomizer_opencode["tokeneconomizer.opencode"]
-  tokeneconomizer_trace["tokeneconomizer.trace"] --> tokeneconomizer_pi["tokeneconomizer.pi"]
+  tests_test_live_safety["tests.test_live_safety"] --> tokenopt_plugin["tokenopt.plugin"]
+  tests_test_trace["tests.test_trace"] --> tokenopt["tokenopt"]
+  tests_test_trace["tests.test_trace"] --> tokenopt_trace["tokenopt.trace"]
+  tokenopt_ledger["tokenopt.ledger"] --> tokenopt["tokenopt"]
+  tokenopt_ledger["tokenopt.ledger"] --> tokenopt_pricing["tokenopt.pricing"]
+  tokenopt_loopguard["tokenopt.loopguard"] --> tokenopt_envelope["tokenopt.envelope"]
+  tokenopt_loopguard["tokenopt.loopguard"] --> tokenopt_judge["tokenopt.judge"]
+  tokenopt_loopguard["tokenopt.loopguard"] --> tokenopt_pricing["tokenopt.pricing"]
+  tokenopt_loopguard["tokenopt.loopguard"] --> tokenopt_rules["tokenopt.rules"]
+  tokenopt_loopguard["tokenopt.loopguard"] --> tokenopt_shell_edits["tokenopt.shell_edits"]
+  tokenopt_loopguard["tokenopt.loopguard"] --> tokenopt_state["tokenopt.state"]
+  tokenopt_loopguard["tokenopt.loopguard"] --> tokenopt_trace["tokenopt.trace"]
+  tokenopt_loopguard["tokenopt.loopguard"] --> tokenopt_turn["tokenopt.turn"]
+  tokenopt_microskills["tokenopt.microskills"] --> tokenopt_distiller["tokenopt.distiller"]
+  tokenopt_microskills["tokenopt.microskills"] --> tokenopt_envfacts["tokenopt.envfacts"]
+  tokenopt_microskills["tokenopt.microskills"] --> tokenopt_lifecycle["tokenopt.lifecycle"]
+  tokenopt_microskills["tokenopt.microskills"] --> tokenopt_observe["tokenopt.observe"]
+  tokenopt_microskills["tokenopt.microskills"] --> tokenopt_stage["tokenopt.stage"]
+  tokenopt_microskills["tokenopt.microskills"] --> tokenopt_trace["tokenopt.trace"]
+  tokenopt_plugin["tokenopt.plugin"] --> tokenopt["tokenopt"]
+  tokenopt_plugin["tokenopt.plugin"] --> tokenopt_ledger["tokenopt.ledger"]
+  tokenopt_plugin["tokenopt.plugin"] --> tokenopt_loopguard["tokenopt.loopguard"]
+  tokenopt_plugin["tokenopt.plugin"] --> tokenopt_microskills["tokenopt.microskills"]
+  tokenopt_plugin["tokenopt.plugin"] --> tokenopt_pricing["tokenopt.pricing"]
+  tokenopt_plugin["tokenopt.plugin"] --> tokenopt_toolprune["tokenopt.toolprune"]
+  tokenopt_plugin["tokenopt.plugin"] --> tokenopt_trace["tokenopt.trace"]
+  tokenopt_toolprune["tokenopt.toolprune"] --> tokenopt_codex["tokenopt.codex"]
+  tokenopt_toolprune["tokenopt.toolprune"] --> tokenopt_pricing["tokenopt.pricing"]
+  tokenopt_toolprune["tokenopt.toolprune"] --> tokenopt_stage["tokenopt.stage"]
+  tokenopt_toolprune["tokenopt.toolprune"] --> tokenopt_tools["tokenopt.tools"]
+  tokenopt_trace["tokenopt.trace"] --> tokenopt_antigravity["tokenopt.antigravity"]
+  tokenopt_trace["tokenopt.trace"] --> tokenopt_calls["tokenopt.calls"]
+  tokenopt_trace["tokenopt.trace"] --> tokenopt_catalog["tokenopt.catalog"]
+  tokenopt_trace["tokenopt.trace"] --> tokenopt_claude["tokenopt.claude"]
+  tokenopt_trace["tokenopt.trace"] --> tokenopt_codex["tokenopt.codex"]
+  tokenopt_trace["tokenopt.trace"] --> tokenopt_copilot["tokenopt.copilot"]
+  tokenopt_trace["tokenopt.trace"] --> tokenopt_opencode["tokenopt.opencode"]
+  tokenopt_trace["tokenopt.trace"] --> tokenopt_pi["tokenopt.pi"]
 ```
 
 - **`tests.conftest`** (37L) | used by: `tests.test_live_safety`
-- **`tests.test_antigravity`** (249L) → imports: `tokeneconomizer`, `tokeneconomizer.plugin`, `tokeneconomizer.plugin.hook`, `tokeneconomizer.plugin.hosts`, `tokeneconomizer.trace`
-- **`tests.test_config`** (45L) → imports: `tokeneconomizer`, `tokeneconomizer.config`
-- **`tests.test_envfacts`** (367L) → imports: `tokeneconomizer.config`, `tokeneconomizer.microskills`, `tokeneconomizer.microskills.envfacts`, `tokeneconomizer.microskills.observe`
-- **`tests.test_envfacts_args`** (337L) → imports: `tokeneconomizer.microskills`, `tokeneconomizer.microskills.envfacts`, `tokeneconomizer.microskills.observe`
-- **`tests.test_generic_microskills`** (148L) → imports: `tokeneconomizer.microskills`, `tokeneconomizer.microskills.distiller`, `tokeneconomizer.microskills.envfacts`, `tokeneconomizer.microskills.observe`, `tokeneconomizer.plugin.adapter`
-- **`tests.test_injection`** (70L) → imports: `tokeneconomizer.config`, `tokeneconomizer.microskills`
-- **`tests.test_ledger`** (40L) → imports: `tokeneconomizer`, `tokeneconomizer.ledger`
-- **`tests.test_live_config`** (215L) → imports: `tests.test_live_hooks`, `tokeneconomizer`, `tokeneconomizer.loopguard`, `tokeneconomizer.plugin.config`, `tokeneconomizer.plugin.paths`
-- **`tests.test_live_core`** (1157L) → imports: `tokeneconomizer`, `tokeneconomizer.loopguard`, `tokeneconomizer.loopguard.turn`, `tokeneconomizer.plugin`, `tokeneconomizer.plugin.config`, `tokeneconomizer.plugin.hosts`, `tokeneconomizer.plugin.paths`, `tokeneconomizer.plugin.store`, `tokeneconomizer.trace` | used by: `tests.test_live_hooks`, `tests.test_live_repos`
-- **`tests.test_live_hooks`** (1465L) → imports: `tests.test_live_core`, `tokeneconomizer.plugin`, `tokeneconomizer.plugin.context`, `tokeneconomizer.plugin.controller`, `tokeneconomizer.plugin.denylist`, `tokeneconomizer.plugin.fold`, `tokeneconomizer.plugin.hook`, `tokeneconomizer.plugin.hosts`, `tokeneconomizer.plugin.paths`, `tokeneconomizer.plugin.store`, `tokeneconomizer.plugin.toolcheck` | used by: `tests.test_live_config`, `tests.test_live_repomap`, `tests.test_live_repos`, `tests.test_live_safety`
-- **`tests.test_live_repomap`** (132L) → imports: `tests.test_live_hooks`, `tokeneconomizer.plugin`, `tokeneconomizer.plugin.config`, `tokeneconomizer.plugin.repomap`
-- **`tests.test_live_repos`** (647L) → imports: `tests.test_live_core`, `tests.test_live_hooks`, `tokeneconomizer.plugin`, `tokeneconomizer.plugin.cli`, `tokeneconomizer.plugin.denylist`, `tokeneconomizer.plugin.fold`, `tokeneconomizer.plugin.hook`, `tokeneconomizer.plugin.paths`, `tokeneconomizer.plugin.repos`, `tokeneconomizer.plugin.store`
-- **`tests.test_live_safety`** (105L) → imports: `tests.conftest`, `tests.test_live_hooks`, `tokeneconomizer.plugin`, `tokeneconomizer.plugin.denylist`, `tokeneconomizer.plugin.paths`, `tokeneconomizer.plugin.store`, `tokeneconomizer.plugin.toolcheck`
-- **`tests.test_trace`** (234L) → imports: `tokeneconomizer`, `tokeneconomizer.trace`, `tokeneconomizer.trace.catalog`
-- **`tokeneconomizer`** (21L) | used by: `tests.test_antigravity`, `tests.test_config`, `tests.test_ledger`, `tests.test_live_config`, `tests.test_live_core`, `tests.test_trace`, `tokeneconomizer.ledger`, `tokeneconomizer.plugin.accounting`, `tokeneconomizer.plugin.adapter`, `tokeneconomizer.plugin.antigravity_mcp`, `tokeneconomizer.plugin.cli`, `tokeneconomizer.plugin.controller`, `tokeneconomizer.plugin.denylist`, `tokeneconomizer.plugin.fold`, `tokeneconomizer.plugin.hosts`, `tokeneconomizer.plugin.probe`, `tokeneconomizer.plugin.sidecall`
-- **`tokeneconomizer.config`** (152L) | used by: `tests.test_config`, `tests.test_envfacts`, `tests.test_injection`
-- **`tokeneconomizer.ledger`** (74L) → imports: `tokeneconomizer`, `tokeneconomizer.pricing` | used by: `tests.test_ledger`, `tokeneconomizer.plugin.accounting`
-- **`tokeneconomizer.loopguard`** (27L) → imports: `tokeneconomizer.envelope`, `tokeneconomizer.judge`, `tokeneconomizer.rules`, `tokeneconomizer.shell_edits`, `tokeneconomizer.state`, `tokeneconomizer.turn` | used by: `tests.test_live_config`, `tests.test_live_core`, `tokeneconomizer.plugin.adapter`, `tokeneconomizer.plugin.antigravity_mcp`, `tokeneconomizer.plugin.cli`, `tokeneconomizer.plugin.controller`
-- **`tokeneconomizer.loopguard.envelope`** (205L) → imports: `tokeneconomizer.loopguard.rules`
-- **`tokeneconomizer.loopguard.judge`** (102L) → imports: `tokeneconomizer.pricing`
-- **`tokeneconomizer.loopguard.rules`** (198L) | used by: `tokeneconomizer.loopguard.envelope`, `tokeneconomizer.loopguard.turn`
-- **`tokeneconomizer.loopguard.shell_edits`** (194L) → imports: `tokeneconomizer.loopguard.state` | used by: `tokeneconomizer.loopguard.turn`
-- **`tokeneconomizer.loopguard.state`** (248L) → imports: `tokeneconomizer.trace` | used by: `tokeneconomizer.loopguard.shell_edits`, `tokeneconomizer.loopguard.turn`
-- **`tokeneconomizer.loopguard.turn`** (431L) → imports: `tokeneconomizer.loopguard.rules`, `tokeneconomizer.loopguard.shell_edits`, `tokeneconomizer.loopguard.state` | used by: `tests.test_live_core`
-- **`tokeneconomizer.microskills`** (20L) → imports: `tokeneconomizer.distiller`, `tokeneconomizer.envfacts`, `tokeneconomizer.lifecycle`, `tokeneconomizer.observe`, `tokeneconomizer.stage` | used by: `tests.test_envfacts`, `tests.test_envfacts_args`, `tests.test_generic_microskills`, `tests.test_injection`, `tokeneconomizer.microskills.stage`, `tokeneconomizer.plugin.adapter`
-- **`tokeneconomizer.microskills.distiller`** (794L) → imports: `tokeneconomizer.microskills.lifecycle`, `tokeneconomizer.trace`, `tokeneconomizer.trace.claude` | used by: `tests.test_generic_microskills`, `tokeneconomizer.microskills.stage`
-- **`tokeneconomizer.microskills.envfacts`** (560L) → imports: `tokeneconomizer.microskills.lifecycle`, `tokeneconomizer.microskills.observe` | used by: `tests.test_envfacts`, `tests.test_envfacts_args`, `tests.test_generic_microskills`
-- **`tokeneconomizer.microskills.lifecycle`** (117L) | used by: `tokeneconomizer.microskills.distiller`, `tokeneconomizer.microskills.envfacts`, `tokeneconomizer.microskills.observe`
-- **`tokeneconomizer.microskills.observe`** (709L) → imports: `tokeneconomizer.microskills.lifecycle`, `tokeneconomizer.trace` | used by: `tests.test_envfacts`, `tests.test_envfacts_args`, `tests.test_generic_microskills`, `tokeneconomizer.microskills.envfacts`
-- **`tokeneconomizer.microskills.stage`** (132L) → imports: `tokeneconomizer.microskills`, `tokeneconomizer.microskills.distiller`, `tokeneconomizer.stage`
-- **`tokeneconomizer.plugin`** (30L) | used by: `tests.test_antigravity`, `tests.test_live_core`, `tests.test_live_hooks`, `tests.test_live_repomap`, `tests.test_live_repos`, `tests.test_live_safety`, `tokeneconomizer.plugin.antigravity_mcp`, `tokeneconomizer.plugin.cli`, `tokeneconomizer.plugin.context`, `tokeneconomizer.plugin.controller`, `tokeneconomizer.plugin.denylist`, `tokeneconomizer.plugin.fold`, `tokeneconomizer.plugin.judge`, `tokeneconomizer.plugin.probe`, `tokeneconomizer.plugin.repos`, `tokeneconomizer.plugin.sidecall`, `tokeneconomizer.plugin.toolcheck`
-- **`tokeneconomizer.plugin.accounting`** (121L) → imports: `tokeneconomizer`, `tokeneconomizer.ledger`, `tokeneconomizer.pricing` | used by: `tokeneconomizer.plugin.antigravity_mcp`, `tokeneconomizer.plugin.cli`, `tokeneconomizer.plugin.fold`, `tokeneconomizer.plugin.sidecall`
-- **`tokeneconomizer.plugin.adapter`** (163L) → imports: `tokeneconomizer`, `tokeneconomizer.loopguard`, `tokeneconomizer.microskills`, `tokeneconomizer.toolprune.tools`, `tokeneconomizer.trace` | used by: `tests.test_generic_microskills`, `tokeneconomizer.plugin.denylist`, `tokeneconomizer.plugin.fold`, `tokeneconomizer.plugin.toolcheck`
-- **`tokeneconomizer.plugin.antigravity_mcp`** (458L) → imports: `tokeneconomizer`, `tokeneconomizer.loopguard`, `tokeneconomizer.plugin`, `tokeneconomizer.plugin.accounting`, `tokeneconomizer.plugin.changes`, `tokeneconomizer.plugin.config`, `tokeneconomizer.plugin.context`, `tokeneconomizer.plugin.hosts`, `tokeneconomizer.plugin.paths`, `tokeneconomizer.plugin.repomap`, `tokeneconomizer.plugin.repos`, `tokeneconomizer.trace`
-- **`tokeneconomizer.plugin.changes`** (334L) | used by: `tokeneconomizer.plugin.antigravity_mcp`, `tokeneconomizer.plugin.controller`
-- **`tokeneconomizer.plugin.cli`** (977L) → imports: `tokeneconomizer`, `tokeneconomizer.loopguard`, `tokeneconomizer.plugin`, `tokeneconomizer.plugin.accounting`, `tokeneconomizer.plugin.config`, `tokeneconomizer.plugin.context`, `tokeneconomizer.plugin.denylist`, `tokeneconomizer.plugin.fold`, `tokeneconomizer.plugin.hosts`, `tokeneconomizer.plugin.paths`, `tokeneconomizer.plugin.repomap`, `tokeneconomizer.plugin.repos`, `tokeneconomizer.plugin.sidecall`, `tokeneconomizer.plugin.toolcheck` | used by: `tests.test_live_repos`
-- **`tokeneconomizer.plugin.config`** (386L) | used by: `tests.test_live_config`, `tests.test_live_core`, `tests.test_live_repomap`, `tokeneconomizer.plugin.antigravity_mcp`, `tokeneconomizer.plugin.cli`, `tokeneconomizer.plugin.context`
-- **`tokeneconomizer.plugin.context`** (96L) → imports: `tokeneconomizer.plugin`, `tokeneconomizer.plugin.config`, `tokeneconomizer.plugin.paths`, `tokeneconomizer.plugin.repos`, `tokeneconomizer.plugin.store` | used by: `tests.test_live_hooks`, `tokeneconomizer.plugin.antigravity_mcp`, `tokeneconomizer.plugin.cli`, `tokeneconomizer.plugin.probe`
-- **`tokeneconomizer.plugin.controller`** (477L) → imports: `tokeneconomizer`, `tokeneconomizer.loopguard`, `tokeneconomizer.plugin`, `tokeneconomizer.plugin.changes`, `tokeneconomizer.plugin.denylist`, `tokeneconomizer.plugin.fold`, `tokeneconomizer.plugin.hosts`, `tokeneconomizer.plugin.paths`, `tokeneconomizer.plugin.repomap`, `tokeneconomizer.plugin.repos`, `tokeneconomizer.plugin.sidecall`, `tokeneconomizer.trace` | used by: `tests.test_live_hooks`
-- **`tokeneconomizer.plugin.denylist`** (548L) → imports: `tokeneconomizer`, `tokeneconomizer.plugin`, `tokeneconomizer.plugin.adapter`, `tokeneconomizer.trace` | used by: `tests.test_live_hooks`, `tests.test_live_repos`, `tests.test_live_safety`, `tokeneconomizer.plugin.cli`, `tokeneconomizer.plugin.controller`, `tokeneconomizer.plugin.fold`, `tokeneconomizer.plugin.probe`, `tokeneconomizer.plugin.toolcheck`
-- **`tokeneconomizer.plugin.fold`** (461L) → imports: `tokeneconomizer`, `tokeneconomizer.plugin`, `tokeneconomizer.plugin.accounting`, `tokeneconomizer.plugin.adapter`, `tokeneconomizer.plugin.denylist`, `tokeneconomizer.plugin.sidecall`, `tokeneconomizer.trace` | used by: `tests.test_live_hooks`, `tests.test_live_repos`, `tokeneconomizer.plugin.cli`, `tokeneconomizer.plugin.controller`
-- **`tokeneconomizer.plugin.hook`** (85L) | used by: `tests.test_antigravity`, `tests.test_live_hooks`, `tests.test_live_repos`
-- **`tokeneconomizer.plugin.hosts`** (596L) → imports: `tokeneconomizer`, `tokeneconomizer.trace` | used by: `tests.test_antigravity`, `tests.test_live_core`, `tests.test_live_hooks`, `tokeneconomizer.plugin.antigravity_mcp`, `tokeneconomizer.plugin.cli`, `tokeneconomizer.plugin.controller`, `tokeneconomizer.plugin.probe`, `tokeneconomizer.plugin.repos`
-- **`tokeneconomizer.plugin.judge`** (104L) → imports: `tokeneconomizer.plugin`, `tokeneconomizer.plugin.sidecall`
-- **`tokeneconomizer.plugin.paths`** (253L) | used by: `tests.test_live_config`, `tests.test_live_core`, `tests.test_live_hooks`, `tests.test_live_repos`, `tests.test_live_safety`, `tokeneconomizer.plugin.antigravity_mcp`, `tokeneconomizer.plugin.cli`, `tokeneconomizer.plugin.context`, `tokeneconomizer.plugin.controller`, `tokeneconomizer.plugin.repos`
-- **`tokeneconomizer.plugin.probe`** (245L) → imports: `tokeneconomizer`, `tokeneconomizer.plugin`, `tokeneconomizer.plugin.context`, `tokeneconomizer.plugin.denylist`, `tokeneconomizer.plugin.hosts`, `tokeneconomizer.plugin.sidecall`, `tokeneconomizer.plugin.toolcheck`, `tokeneconomizer.trace`
-- **`tokeneconomizer.plugin.repomap`** (219L) | used by: `tests.test_live_repomap`, `tokeneconomizer.plugin.antigravity_mcp`, `tokeneconomizer.plugin.cli`, `tokeneconomizer.plugin.controller`
-- **`tokeneconomizer.plugin.repos`** (855L) → imports: `tokeneconomizer.plugin`, `tokeneconomizer.plugin.hosts`, `tokeneconomizer.plugin.paths`, `tokeneconomizer.plugin.store` | used by: `tests.test_live_repos`, `tokeneconomizer.plugin.antigravity_mcp`, `tokeneconomizer.plugin.cli`, `tokeneconomizer.plugin.context`, `tokeneconomizer.plugin.controller`
-- **`tokeneconomizer.plugin.sidecall`** (386L) → imports: `tokeneconomizer`, `tokeneconomizer.plugin`, `tokeneconomizer.plugin.accounting`, `tokeneconomizer.trace` | used by: `tokeneconomizer.plugin.cli`, `tokeneconomizer.plugin.controller`, `tokeneconomizer.plugin.fold`, `tokeneconomizer.plugin.judge`, `tokeneconomizer.plugin.probe`, `tokeneconomizer.plugin.toolcheck`
-- **`tokeneconomizer.plugin.store`** (124L) | used by: `tests.test_live_core`, `tests.test_live_hooks`, `tests.test_live_repos`, `tests.test_live_safety`, `tokeneconomizer.plugin.context`, `tokeneconomizer.plugin.repos`
-- **`tokeneconomizer.plugin.toolcheck`** (261L) → imports: `tokeneconomizer.plugin`, `tokeneconomizer.plugin.adapter`, `tokeneconomizer.plugin.denylist`, `tokeneconomizer.plugin.sidecall` | used by: `tests.test_live_hooks`, `tests.test_live_safety`, `tokeneconomizer.plugin.cli`, `tokeneconomizer.plugin.probe`
-- **`tokeneconomizer.pricing`** (205L) | used by: `tokeneconomizer.ledger`, `tokeneconomizer.loopguard.judge`, `tokeneconomizer.plugin.accounting`, `tokeneconomizer.toolprune.tools`
-- **`tokeneconomizer.stage`** (29L) | used by: `tokeneconomizer.microskills`, `tokeneconomizer.microskills.stage`, `tokeneconomizer.toolprune`, `tokeneconomizer.toolprune.stage`
-- **`tokeneconomizer.toolprune`** (18L) → imports: `tokeneconomizer.codex`, `tokeneconomizer.stage`, `tokeneconomizer.tools` | used by: `tokeneconomizer.toolprune.stage`
-- **`tokeneconomizer.toolprune.codex`** (612L) | used by: `tokeneconomizer.toolprune.stage`
-- **`tokeneconomizer.toolprune.stage`** (199L) → imports: `tokeneconomizer.stage`, `tokeneconomizer.toolprune`, `tokeneconomizer.toolprune.codex`, `tokeneconomizer.toolprune.tools`
-- **`tokeneconomizer.toolprune.tools`** (104L) → imports: `tokeneconomizer.pricing` | used by: `tokeneconomizer.plugin.adapter`, `tokeneconomizer.toolprune.stage`
-- **`tokeneconomizer.trace`** (52L) → imports: `tokeneconomizer.antigravity`, `tokeneconomizer.calls`, `tokeneconomizer.catalog`, `tokeneconomizer.claude`, `tokeneconomizer.codex`, `tokeneconomizer.copilot`, `tokeneconomizer.opencode`, `tokeneconomizer.pi` | used by: `tests.test_antigravity`, `tests.test_live_core`, `tests.test_trace`, `tokeneconomizer.loopguard.state`, `tokeneconomizer.microskills.distiller`, `tokeneconomizer.microskills.observe`, `tokeneconomizer.plugin.adapter`, `tokeneconomizer.plugin.antigravity_mcp`, `tokeneconomizer.plugin.controller`, `tokeneconomizer.plugin.denylist`, `tokeneconomizer.plugin.fold`, `tokeneconomizer.plugin.hosts`, `tokeneconomizer.plugin.probe`, `tokeneconomizer.plugin.sidecall`
-- **`tokeneconomizer.trace.antigravity`** (251L) → imports: `tokeneconomizer.trace.jsonl`
-- **`tokeneconomizer.trace.calls`** (75L) → imports: `tokeneconomizer.trace.claude`, `tokeneconomizer.trace.codex`, `tokeneconomizer.trace.copilot`
-- **`tokeneconomizer.trace.catalog`** (213L) | used by: `tests.test_trace`
-- **`tokeneconomizer.trace.claude`** (169L) → imports: `tokeneconomizer.trace.jsonl` | used by: `tokeneconomizer.microskills.distiller`, `tokeneconomizer.trace.calls`
-- **`tokeneconomizer.trace.codex`** (273L) → imports: `tokeneconomizer.trace.jsonl` | used by: `tokeneconomizer.trace.calls`
-- **`tokeneconomizer.trace.copilot`** (162L) → imports: `tokeneconomizer.trace.jsonl` | used by: `tokeneconomizer.trace.calls`
-- **`tokeneconomizer.trace.jsonl`** (25L) | used by: `tokeneconomizer.trace.antigravity`, `tokeneconomizer.trace.claude`, `tokeneconomizer.trace.codex`, `tokeneconomizer.trace.copilot`, `tokeneconomizer.trace.pi`
-- **`tokeneconomizer.trace.pi`** (160L) → imports: `tokeneconomizer.trace.jsonl`
+- **`tests.test_antigravity`** (249L) → imports: `tokenopt`, `tokenopt.plugin`, `tokenopt.plugin.hook`, `tokenopt.plugin.hosts`, `tokenopt.trace`
+- **`tests.test_config`** (45L) → imports: `tokenopt`, `tokenopt.config`
+- **`tests.test_envfacts`** (367L) → imports: `tokenopt.config`, `tokenopt.microskills`, `tokenopt.microskills.envfacts`, `tokenopt.microskills.observe`
+- **`tests.test_envfacts_args`** (337L) → imports: `tokenopt.microskills`, `tokenopt.microskills.envfacts`, `tokenopt.microskills.observe`
+- **`tests.test_generic_microskills`** (148L) → imports: `tokenopt.microskills`, `tokenopt.microskills.distiller`, `tokenopt.microskills.envfacts`, `tokenopt.microskills.observe`, `tokenopt.plugin.adapter`
+- **`tests.test_injection`** (70L) → imports: `tokenopt.config`, `tokenopt.microskills`
+- **`tests.test_ledger`** (40L) → imports: `tokenopt`, `tokenopt.ledger`
+- **`tests.test_live_config`** (215L) → imports: `tests.test_live_hooks`, `tokenopt`, `tokenopt.loopguard`, `tokenopt.plugin.config`, `tokenopt.plugin.paths`
+- **`tests.test_live_core`** (1157L) → imports: `tokenopt`, `tokenopt.loopguard`, `tokenopt.loopguard.turn`, `tokenopt.plugin`, `tokenopt.plugin.config`, `tokenopt.plugin.hosts`, `tokenopt.plugin.paths`, `tokenopt.plugin.store`, `tokenopt.trace` | used by: `tests.test_live_hooks`, `tests.test_live_repos`
+- **`tests.test_live_hooks`** (1465L) → imports: `tests.test_live_core`, `tokenopt.plugin`, `tokenopt.plugin.context`, `tokenopt.plugin.controller`, `tokenopt.plugin.denylist`, `tokenopt.plugin.fold`, `tokenopt.plugin.hook`, `tokenopt.plugin.hosts`, `tokenopt.plugin.paths`, `tokenopt.plugin.store`, `tokenopt.plugin.toolcheck` | used by: `tests.test_live_config`, `tests.test_live_repomap`, `tests.test_live_repos`, `tests.test_live_safety`
+- **`tests.test_live_repomap`** (132L) → imports: `tests.test_live_hooks`, `tokenopt.plugin`, `tokenopt.plugin.config`, `tokenopt.plugin.repomap`
+- **`tests.test_live_repos`** (647L) → imports: `tests.test_live_core`, `tests.test_live_hooks`, `tokenopt.plugin`, `tokenopt.plugin.cli`, `tokenopt.plugin.denylist`, `tokenopt.plugin.fold`, `tokenopt.plugin.hook`, `tokenopt.plugin.paths`, `tokenopt.plugin.repos`, `tokenopt.plugin.store`
+- **`tests.test_live_safety`** (105L) → imports: `tests.conftest`, `tests.test_live_hooks`, `tokenopt.plugin`, `tokenopt.plugin.denylist`, `tokenopt.plugin.paths`, `tokenopt.plugin.store`, `tokenopt.plugin.toolcheck`
+- **`tests.test_trace`** (234L) → imports: `tokenopt`, `tokenopt.trace`, `tokenopt.trace.catalog`
+- **`tokenopt`** (21L) | used by: `tests.test_antigravity`, `tests.test_config`, `tests.test_ledger`, `tests.test_live_config`, `tests.test_live_core`, `tests.test_trace`, `tokenopt.ledger`, `tokenopt.plugin.accounting`, `tokenopt.plugin.adapter`, `tokenopt.plugin.antigravity_mcp`, `tokenopt.plugin.cli`, `tokenopt.plugin.controller`, `tokenopt.plugin.denylist`, `tokenopt.plugin.fold`, `tokenopt.plugin.hosts`, `tokenopt.plugin.probe`, `tokenopt.plugin.sidecall`
+- **`tokenopt.config`** (152L) | used by: `tests.test_config`, `tests.test_envfacts`, `tests.test_injection`
+- **`tokenopt.ledger`** (74L) → imports: `tokenopt`, `tokenopt.pricing` | used by: `tests.test_ledger`, `tokenopt.plugin.accounting`
+- **`tokenopt.loopguard`** (27L) → imports: `tokenopt.envelope`, `tokenopt.judge`, `tokenopt.rules`, `tokenopt.shell_edits`, `tokenopt.state`, `tokenopt.turn` | used by: `tests.test_live_config`, `tests.test_live_core`, `tokenopt.plugin.adapter`, `tokenopt.plugin.antigravity_mcp`, `tokenopt.plugin.cli`, `tokenopt.plugin.controller`
+- **`tokenopt.loopguard.envelope`** (205L) → imports: `tokenopt.loopguard.rules`
+- **`tokenopt.loopguard.judge`** (102L) → imports: `tokenopt.pricing`
+- **`tokenopt.loopguard.rules`** (198L) | used by: `tokenopt.loopguard.envelope`, `tokenopt.loopguard.turn`
+- **`tokenopt.loopguard.shell_edits`** (194L) → imports: `tokenopt.loopguard.state` | used by: `tokenopt.loopguard.turn`
+- **`tokenopt.loopguard.state`** (248L) → imports: `tokenopt.trace` | used by: `tokenopt.loopguard.shell_edits`, `tokenopt.loopguard.turn`
+- **`tokenopt.loopguard.turn`** (431L) → imports: `tokenopt.loopguard.rules`, `tokenopt.loopguard.shell_edits`, `tokenopt.loopguard.state` | used by: `tests.test_live_core`
+- **`tokenopt.microskills`** (20L) → imports: `tokenopt.distiller`, `tokenopt.envfacts`, `tokenopt.lifecycle`, `tokenopt.observe`, `tokenopt.stage` | used by: `tests.test_envfacts`, `tests.test_envfacts_args`, `tests.test_generic_microskills`, `tests.test_injection`, `tokenopt.microskills.stage`, `tokenopt.plugin.adapter`
+- **`tokenopt.microskills.distiller`** (794L) → imports: `tokenopt.microskills.lifecycle`, `tokenopt.trace`, `tokenopt.trace.claude` | used by: `tests.test_generic_microskills`, `tokenopt.microskills.stage`
+- **`tokenopt.microskills.envfacts`** (560L) → imports: `tokenopt.microskills.lifecycle`, `tokenopt.microskills.observe` | used by: `tests.test_envfacts`, `tests.test_envfacts_args`, `tests.test_generic_microskills`
+- **`tokenopt.microskills.lifecycle`** (117L) | used by: `tokenopt.microskills.distiller`, `tokenopt.microskills.envfacts`, `tokenopt.microskills.observe`
+- **`tokenopt.microskills.observe`** (709L) → imports: `tokenopt.microskills.lifecycle`, `tokenopt.trace` | used by: `tests.test_envfacts`, `tests.test_envfacts_args`, `tests.test_generic_microskills`, `tokenopt.microskills.envfacts`
+- **`tokenopt.microskills.stage`** (132L) → imports: `tokenopt.microskills`, `tokenopt.microskills.distiller`, `tokenopt.stage`
+- **`tokenopt.plugin`** (30L) | used by: `tests.test_antigravity`, `tests.test_live_core`, `tests.test_live_hooks`, `tests.test_live_repomap`, `tests.test_live_repos`, `tests.test_live_safety`, `tokenopt.plugin.antigravity_mcp`, `tokenopt.plugin.cli`, `tokenopt.plugin.context`, `tokenopt.plugin.controller`, `tokenopt.plugin.denylist`, `tokenopt.plugin.fold`, `tokenopt.plugin.judge`, `tokenopt.plugin.probe`, `tokenopt.plugin.repos`, `tokenopt.plugin.sidecall`, `tokenopt.plugin.toolcheck`
+- **`tokenopt.plugin.accounting`** (121L) → imports: `tokenopt`, `tokenopt.ledger`, `tokenopt.pricing` | used by: `tokenopt.plugin.antigravity_mcp`, `tokenopt.plugin.cli`, `tokenopt.plugin.fold`, `tokenopt.plugin.sidecall`
+- **`tokenopt.plugin.adapter`** (163L) → imports: `tokenopt`, `tokenopt.loopguard`, `tokenopt.microskills`, `tokenopt.toolprune.tools`, `tokenopt.trace` | used by: `tests.test_generic_microskills`, `tokenopt.plugin.denylist`, `tokenopt.plugin.fold`, `tokenopt.plugin.toolcheck`
+- **`tokenopt.plugin.antigravity_mcp`** (458L) → imports: `tokenopt`, `tokenopt.loopguard`, `tokenopt.plugin`, `tokenopt.plugin.accounting`, `tokenopt.plugin.changes`, `tokenopt.plugin.config`, `tokenopt.plugin.context`, `tokenopt.plugin.hosts`, `tokenopt.plugin.paths`, `tokenopt.plugin.repomap`, `tokenopt.plugin.repos`, `tokenopt.trace`
+- **`tokenopt.plugin.changes`** (334L) | used by: `tokenopt.plugin.antigravity_mcp`, `tokenopt.plugin.controller`
+- **`tokenopt.plugin.cli`** (977L) → imports: `tokenopt`, `tokenopt.loopguard`, `tokenopt.plugin`, `tokenopt.plugin.accounting`, `tokenopt.plugin.config`, `tokenopt.plugin.context`, `tokenopt.plugin.denylist`, `tokenopt.plugin.fold`, `tokenopt.plugin.hosts`, `tokenopt.plugin.paths`, `tokenopt.plugin.repomap`, `tokenopt.plugin.repos`, `tokenopt.plugin.sidecall`, `tokenopt.plugin.toolcheck` | used by: `tests.test_live_repos`
+- **`tokenopt.plugin.config`** (386L) | used by: `tests.test_live_config`, `tests.test_live_core`, `tests.test_live_repomap`, `tokenopt.plugin.antigravity_mcp`, `tokenopt.plugin.cli`, `tokenopt.plugin.context`
+- **`tokenopt.plugin.context`** (96L) → imports: `tokenopt.plugin`, `tokenopt.plugin.config`, `tokenopt.plugin.paths`, `tokenopt.plugin.repos`, `tokenopt.plugin.store` | used by: `tests.test_live_hooks`, `tokenopt.plugin.antigravity_mcp`, `tokenopt.plugin.cli`, `tokenopt.plugin.probe`
+- **`tokenopt.plugin.controller`** (477L) → imports: `tokenopt`, `tokenopt.loopguard`, `tokenopt.plugin`, `tokenopt.plugin.changes`, `tokenopt.plugin.denylist`, `tokenopt.plugin.fold`, `tokenopt.plugin.hosts`, `tokenopt.plugin.paths`, `tokenopt.plugin.repomap`, `tokenopt.plugin.repos`, `tokenopt.plugin.sidecall`, `tokenopt.trace` | used by: `tests.test_live_hooks`
+- **`tokenopt.plugin.denylist`** (548L) → imports: `tokenopt`, `tokenopt.plugin`, `tokenopt.plugin.adapter`, `tokenopt.trace` | used by: `tests.test_live_hooks`, `tests.test_live_repos`, `tests.test_live_safety`, `tokenopt.plugin.cli`, `tokenopt.plugin.controller`, `tokenopt.plugin.fold`, `tokenopt.plugin.probe`, `tokenopt.plugin.toolcheck`
+- **`tokenopt.plugin.fold`** (461L) → imports: `tokenopt`, `tokenopt.plugin`, `tokenopt.plugin.accounting`, `tokenopt.plugin.adapter`, `tokenopt.plugin.denylist`, `tokenopt.plugin.sidecall`, `tokenopt.trace` | used by: `tests.test_live_hooks`, `tests.test_live_repos`, `tokenopt.plugin.cli`, `tokenopt.plugin.controller`
+- **`tokenopt.plugin.hook`** (85L) | used by: `tests.test_antigravity`, `tests.test_live_hooks`, `tests.test_live_repos`
+- **`tokenopt.plugin.hosts`** (596L) → imports: `tokenopt`, `tokenopt.trace` | used by: `tests.test_antigravity`, `tests.test_live_core`, `tests.test_live_hooks`, `tokenopt.plugin.antigravity_mcp`, `tokenopt.plugin.cli`, `tokenopt.plugin.controller`, `tokenopt.plugin.probe`, `tokenopt.plugin.repos`
+- **`tokenopt.plugin.judge`** (104L) → imports: `tokenopt.plugin`, `tokenopt.plugin.sidecall`
+- **`tokenopt.plugin.paths`** (253L) | used by: `tests.test_live_config`, `tests.test_live_core`, `tests.test_live_hooks`, `tests.test_live_repos`, `tests.test_live_safety`, `tokenopt.plugin.antigravity_mcp`, `tokenopt.plugin.cli`, `tokenopt.plugin.context`, `tokenopt.plugin.controller`, `tokenopt.plugin.repos`
+- **`tokenopt.plugin.probe`** (245L) → imports: `tokenopt`, `tokenopt.plugin`, `tokenopt.plugin.context`, `tokenopt.plugin.denylist`, `tokenopt.plugin.hosts`, `tokenopt.plugin.sidecall`, `tokenopt.plugin.toolcheck`, `tokenopt.trace`
+- **`tokenopt.plugin.repomap`** (219L) | used by: `tests.test_live_repomap`, `tokenopt.plugin.antigravity_mcp`, `tokenopt.plugin.cli`, `tokenopt.plugin.controller`
+- **`tokenopt.plugin.repos`** (855L) → imports: `tokenopt.plugin`, `tokenopt.plugin.hosts`, `tokenopt.plugin.paths`, `tokenopt.plugin.store` | used by: `tests.test_live_repos`, `tokenopt.plugin.antigravity_mcp`, `tokenopt.plugin.cli`, `tokenopt.plugin.context`, `tokenopt.plugin.controller`
+- **`tokenopt.plugin.sidecall`** (386L) → imports: `tokenopt`, `tokenopt.plugin`, `tokenopt.plugin.accounting`, `tokenopt.trace` | used by: `tokenopt.plugin.cli`, `tokenopt.plugin.controller`, `tokenopt.plugin.fold`, `tokenopt.plugin.judge`, `tokenopt.plugin.probe`, `tokenopt.plugin.toolcheck`
+- **`tokenopt.plugin.store`** (124L) | used by: `tests.test_live_core`, `tests.test_live_hooks`, `tests.test_live_repos`, `tests.test_live_safety`, `tokenopt.plugin.context`, `tokenopt.plugin.repos`
+- **`tokenopt.plugin.toolcheck`** (261L) → imports: `tokenopt.plugin`, `tokenopt.plugin.adapter`, `tokenopt.plugin.denylist`, `tokenopt.plugin.sidecall` | used by: `tests.test_live_hooks`, `tests.test_live_safety`, `tokenopt.plugin.cli`, `tokenopt.plugin.probe`
+- **`tokenopt.pricing`** (205L) | used by: `tokenopt.ledger`, `tokenopt.loopguard.judge`, `tokenopt.plugin.accounting`, `tokenopt.toolprune.tools`
+- **`tokenopt.stage`** (29L) | used by: `tokenopt.microskills`, `tokenopt.microskills.stage`, `tokenopt.toolprune`, `tokenopt.toolprune.stage`
+- **`tokenopt.toolprune`** (18L) → imports: `tokenopt.codex`, `tokenopt.stage`, `tokenopt.tools` | used by: `tokenopt.toolprune.stage`
+- **`tokenopt.toolprune.codex`** (612L) | used by: `tokenopt.toolprune.stage`
+- **`tokenopt.toolprune.stage`** (199L) → imports: `tokenopt.stage`, `tokenopt.toolprune`, `tokenopt.toolprune.codex`, `tokenopt.toolprune.tools`
+- **`tokenopt.toolprune.tools`** (104L) → imports: `tokenopt.pricing` | used by: `tokenopt.plugin.adapter`, `tokenopt.toolprune.stage`
+- **`tokenopt.trace`** (52L) → imports: `tokenopt.antigravity`, `tokenopt.calls`, `tokenopt.catalog`, `tokenopt.claude`, `tokenopt.codex`, `tokenopt.copilot`, `tokenopt.opencode`, `tokenopt.pi` | used by: `tests.test_antigravity`, `tests.test_live_core`, `tests.test_trace`, `tokenopt.loopguard.state`, `tokenopt.microskills.distiller`, `tokenopt.microskills.observe`, `tokenopt.plugin.adapter`, `tokenopt.plugin.antigravity_mcp`, `tokenopt.plugin.controller`, `tokenopt.plugin.denylist`, `tokenopt.plugin.fold`, `tokenopt.plugin.hosts`, `tokenopt.plugin.probe`, `tokenopt.plugin.sidecall`
+- **`tokenopt.trace.antigravity`** (251L) → imports: `tokenopt.trace.jsonl`
+- **`tokenopt.trace.calls`** (75L) → imports: `tokenopt.trace.claude`, `tokenopt.trace.codex`, `tokenopt.trace.copilot`
+- **`tokenopt.trace.catalog`** (213L) | used by: `tests.test_trace`
+- **`tokenopt.trace.claude`** (169L) → imports: `tokenopt.trace.jsonl` | used by: `tokenopt.microskills.distiller`, `tokenopt.trace.calls`
+- **`tokenopt.trace.codex`** (273L) → imports: `tokenopt.trace.jsonl` | used by: `tokenopt.trace.calls`
+- **`tokenopt.trace.copilot`** (162L) → imports: `tokenopt.trace.jsonl` | used by: `tokenopt.trace.calls`
+- **`tokenopt.trace.jsonl`** (25L) | used by: `tokenopt.trace.antigravity`, `tokenopt.trace.claude`, `tokenopt.trace.codex`, `tokenopt.trace.copilot`, `tokenopt.trace.pi`
+- **`tokenopt.trace.pi`** (160L) → imports: `tokenopt.trace.jsonl`
 
 ## 3. Code Map: Components, Variables & Line Ranges
 
@@ -191,12 +191,12 @@ Jump directly with `read_file(Path, StartLine, EndLine)` using the line ranges b
 
 ### `plugin/scripts` (Python)
 
-- **`plugin/scripts/te_bootstrap.py`** (154L) — Locate the `tokeneconomizer` package and run the hook dispatcher (`hook`) or the command line
+- **`plugin/scripts/te_bootstrap.py`** (154L) — Locate the `tokenopt` package and run the hook dispatcher (`hook`) or the command line
   - Vars/Constants: `MIN_VERSION` L32
   - Symbols: `_marketplace_sources(plugin_root)` (L35-L71), `_symlink_stub(plugin_root)` (L74-L84), `core_path()` (L87-L94), `_say_missing(plugin_root)` (L97-L111), `main()` (L114-L150)
 ### `scripts/build_plugin.py` (Python)
 
-- **`scripts/build_plugin.py`** (76L) — Assemble a self-contained TokenEconomizer plugin bundle and a marketplace around it.
+- **`scripts/build_plugin.py`** (76L) — Assemble a self-contained TokenOpt plugin bundle and a marketplace around it.
   - Vars/Constants: `REPO` L29, `IGNORE` L30
   - Symbols: `build(out)` (L33-L54), `main(argv)` (L57-L72)
 ### `scripts/update_project_graph.py` (Python)
@@ -285,171 +285,171 @@ Jump directly with `read_file(Path, StartLine, EndLine)` using the line ranges b
 - **`tests/test_trace.py`** (234L) — Trace seam: load_trajectory / tool_usage / parse_catalog over synthetic transcripts.
   - Vars/Constants: `_SCHEMA_LOG` L73, `_FLAT_LOG` L78
   - Symbols: `test_load_trajectory_claude(tmp_path)` (L8-L15), `test_a_claude_request_blob_repeating_the_conversation_adds_no_call(tmp_path)` (L18-L38), `test_tool_usage_counts(tmp_path)` (L41-L48), `test_parse_catalog_codex_default()` (L51-L53), `test_parse_catalog_missing_returns_empty(tmp_path)` (L56-L58), `_checkpoint_transcript()` (L81-L86), `test_flat_catalog_parses_name_fingerprint_form()` (L89-L94), `test_schema_catalog_still_wins_and_keeps_descriptions(tmp_path)` (L97-L101), `test_flat_used_when_schemas_and_checkpoint_are_gone(tmp_path)` (L104-L110), `test_usage_checkpoint_source_is_still_read(tmp_path)` (L113-L118), `test_no_source_reports_none_not_empty_catalog(tmp_path)` (L121-L126), `_p1p2(row)` (L137-L150), `test_explicit_attempt_fields_win()` (L153-L155), `test_legacy_row_second_attempt_pass_is_not_pass_at_1()` (L158-L160), `test_legacy_row_first_attempt_pass()` (L163-L164), `test_legacy_row_failed_every_attempt()` (L167-L168), `test_unreached_task_counts_in_neither_metric()` (L171-L173), `test_single_attempt_domain_collapses_to_resolved()` (L176-L179), `_jsonl(path, records)` (L182-L186), `test_a_claude_session_counts_the_prompts_the_person_gave(tmp_path)` (L189-L205), `test_a_codex_session_counts_one_prompt_per_turn(tmp_path)` (L208-L215), `test_a_copilot_session_counts_its_user_messages(tmp_path)` (L218-L222), `test_a_pi_session_counts_the_prompts_on_its_active_branch(tmp_path)` (L226-L234)
-### `tokeneconomizer/__init__.py` (Python)
+### `tokenopt/__init__.py` (Python)
 
-- **`tokeneconomizer/__init__.py`** (21L) — TokenEconomizer: experience-driven black-box cost control for coding agents.
-### `tokeneconomizer/config.py` (Python)
+- **`tokenopt/__init__.py`** (21L) — TokenOpt: experience-driven black-box cost control for coding agents.
+### `tokenopt/config.py` (Python)
 
-- **`tokeneconomizer/config.py`** (152L) — The mechanisms' own configuration, one dataclass each (the plugin's settings are
+- **`tokenopt/config.py`** (152L) — The mechanisms' own configuration, one dataclass each (the plugin's settings are
   - Symbols: `InjectionConfig [__post_init__@42-44, paid@47-49]` (L18-L49), `ToolingConfig [enabled@70-71]` (L53-L71), `SpiralConfig [__post_init__@93-96, enabled@99-100]` (L75-L100), `needs_optimizer(config)` (L103-L122), `EconomizerConfig [from_args@132-152]` (L126-L152)
-### `tokeneconomizer/domain.py` (Python)
+### `tokenopt/domain.py` (Python)
 
-- **`tokeneconomizer/domain.py`** (77L) — `DomainAdapter`: everything the mechanisms need to know about where they run.
+- **`tokenopt/domain.py`** (77L) — `DomainAdapter`: everything the mechanisms need to know about where they run.
   - Symbols: `DomainAdapter(Protocol) [load_trajectory@32-34, tool_usage@36-38, parse_catalog@40-42, parse_catalog_with_source@44-48, protected_tools@51-53, inapplicable_tools@55-57, ...]` (L26-L77)
-### `tokeneconomizer/ledger.py` (Python)
+### `tokenopt/ledger.py` (Python)
 
-- **`tokeneconomizer/ledger.py`** (74L) — One cost definition for every mechanism.
+- **`tokenopt/ledger.py`** (74L) — One cost definition for every mechanism.
   - Vars/Constants: `OVERHEAD_KEYS` L19
   - Symbols: `_num(x)` (L29-L30), `overhead(row)` (L33-L35), `effective_exec(row)` (L38-L40), `CostLedger [__init__@49-52, add@54-62, cum_total@65-66, amortized_per_task@69-70, overhead_frac@73-74]` (L43-L74)
-### `tokeneconomizer/loopguard` (Python)
+### `tokenopt/loopguard` (Python)
 
-- **`tokeneconomizer/loopguard/__init__.py`** (27L) — Failure-loop intervention: notice a prompt-turn stuck in a failing loop, redirect it once,
-- **`tokeneconomizer/loopguard/envelope.py`** (205L) — The per-repository envelope: how long a turn that ended well usually runs.
+- **`tokenopt/loopguard/__init__.py`** (27L) — Failure-loop intervention: notice a prompt-turn stuck in a failing loop, redirect it once,
+- **`tokenopt/loopguard/envelope.py`** (205L) — The per-repository envelope: how long a turn that ended well usually runs.
   - Vars/Constants: `ENVELOPE_HISTORY` L148, `_ENVELOPE_KEYS` L153
   - Symbols: `_percentile(xs, p)` (L14-L27), `EnvelopeTracker [__init__@50-70, update@72-80, envelope@83-88, thresholds@90-144]` (L30-L144), `load_envelope(store, level, overrides)` (L157-L164), `thresholds(tracker, overrides)` (L167-L176), `base_thresholds(level, overrides)` (L179-L184), `save_envelope(store, tracker)` (L187-L191), `record_turn(store, guard, level, stopped_normally, overrides)` (L194-L205)
-- **`tokeneconomizer/loopguard/judge.py`** (102L) — The loop guard's two optional paid calls: a stuck judge and a redirect writer.
+- **`tokenopt/loopguard/judge.py`** (102L) — The loop guard's two optional paid calls: a stuck judge and a redirect writer.
   - Vars/Constants: `STUCK_JUDGE_SYSTEM` L15, `NUDGE_WRITER_SYSTEM` L66
   - Symbols: `llm_stuck_judge(digest, runner, model)` (L30-L63), `llm_nudge_writer(digest, runner, model)` (L83-L102)
-- **`tokeneconomizer/loopguard/rules.py`** (198L) — When a trajectory counts as stuck, and what to do about it.
+- **`tokenopt/loopguard/rules.py`** (198L) — When a trajectory counts as stuck, and what to do about it.
   - Vars/Constants: `DEFAULT_THRESHOLDS` L20, `SPIRAL_LEVELS` L53
   - Symbols: `scaled_thresholds(level)` (L69-L75), `gate_for_judge(state, thr)` (L78-L90), `is_stuck(state, thr)` (L93-L106), `assess_abort(state, envelope, judge, thr)` (L109-L180), `nudge_text(state)` (L183-L198)
-- **`tokeneconomizer/loopguard/shell_edits.py`** (194L) — Edits made through the shell, which an edit-tool counter does not see.
+- **`tokenopt/loopguard/shell_edits.py`** (194L) — Edits made through the shell, which an edit-tool counter does not see.
   - Vars/Constants: `_HEREDOC_START` L16, `_OPS` L17, `_OUT` L18, `_SKIP_OPERAND` L19, `_SOURCE_FILE` L22, `_PYTHON` L26, `_PY_OPEN_LIT` L27, `_PY_OPEN_VAR` L28, `_PY_WRITE_PATH_LIT` L29, `_PY_WRITE_PATH_VAR` L31, `_PATCH_FILE` L34
   - Symbols: `_not_scratch(path)` (L37-L38), `_unquote(t)` (L41-L42), `_split_heredocs(cmd)` (L45-L62), `_tokens(text)` (L65-L71), `_commands(shell)` (L74-L105), `_inplace_files(tokens, inplace_flag, script_flag)` (L108-L125), `_py_writes(text)` (L128-L146), `shell_edit_targets(cmd)` (L149-L184), `fold_shell_edits(st, names)` (L187-L194)
-- **`tokeneconomizer/loopguard/state.py`** (248L) — What the loop guard reads off a trajectory: a per-call fold of its failure-loop signals.
+- **`tokenopt/loopguard/state.py`** (248L) — What the loop guard reads off a trajectory: a per-call fold of its failure-loop signals.
   - Vars/Constants: `TEST_RUN_RE` L17, `ERR_RE` L20, `_EDIT_TOOLS` L29, `_CONTENT_TOOLS` L32, `_TOOL_CANON` L38
   - Symbols: `canon_tool(name)` (L49-L50), `completed_calls(line, pend)` (L53-L113), `basename(p)` (L116-L117), `_failure_sig(text)` (L120-L134), `SpiralState [__init__@143-151, edit_churn@156-157, distinct_edit_files@160-161, stagnation@164-168, update@170-212, recent_digest@214-232, ...]` (L137-L239), `state_from_trajectory(path, load_trajectory)` (L242-L248)
-- **`tokeneconomizer/loopguard/turn.py`** (431L) — `TurnGuard`: the loop guard for one prompt-turn, one tool call at a time.
+- **`tokenopt/loopguard/turn.py`** (431L) — `TurnGuard`: the loop guard for one prompt-turn, one tool call at a time.
   - Vars/Constants: `_SLOTS` L28, `VERIFY_RE` L36, `_SHELLS` L51, `_QUOTED_RE` L52, `_SEP_RE` L53, `_NOT_A_RUN_RE` L55, `_PREFIX_RE` L57, `_REPORT_RE` L60, `_RANK` L61, `_RUN_FAILED_RE` L105, `_RUN_PASSED_RE` L118, `_EDIT` L173
   - Symbols: `status_of_tests(cmd)` (L64-L101), `runner_verdict(text)` (L132-L170), `state_to_dict(st)` (L176-L177), `state_from_dict(d)` (L180-L185), `TurnGuard [__init__@197-219, to_dict@221-232, _track@235-253, resolved_proxy@255-264, verification_state@272-277, live_digest@279-280, ...]` (L188-L431)
-### `tokeneconomizer/microskills` (Python)
+### `tokenopt/microskills` (Python)
 
-- **`tokeneconomizer/microskills/__init__.py`** (20L) — Micro-skill synthesis and injection: learn short repository facts from finished sessions,
-- **`tokeneconomizer/microskills/distiller.py`** (794L) — The paid proposer: an LLM that authors repository facts, each with a host-run detector.
+- **`tokenopt/microskills/__init__.py`** (20L) — Micro-skill synthesis and injection: learn short repository facts from finished sessions,
+- **`tokenopt/microskills/distiller.py`** (794L) — The paid proposer: an LLM that authors repository facts, each with a host-run detector.
   - Vars/Constants: `PROPOSE_EVERY` L28, `WINDOW` L30, `MAX_CANDS` L31, `MIN_CITE` L32, `MAX_EXTRACTORS` L33, `RAW_SAMPLE` L34, `ABSTAIN_GATE` L35, `STATE_SUBDIR` L36, `BLOB_CAP` L37, `PYTEST_RE` L40, `REPRO_RE` L41, `BADARG_RE` L42, `CHECK_RE` L141, `TEST_RE` L148, `MISSING_CMD_RE` L152 (+11 more)
   - Symbols: `load_calls(fp)` (L46-L97), `bash_cmds(calls)` (L100-L105), `build_digest(repo, transcript_path, iid, resolved, generic)` (L109-L136), `_command_failed(out)` (L166-L171), `_relative(text, roots)` (L174-L182), `error_signature(out, roots)` (L185-L195), `build_generic_digest(repo, transcript_path, iid, resolved)` (L198-L234), `_templates(cmds, cap)` (L237-L251), `proposer_view(dg)` (L254-L256), `_rx(pat)` (L259-L265), `Detector [__init__@289-294, _exercised@296-301, _fired@303-308, verdict@310-319]` (L287-L319), `DetectorV3Scope(Detector) [__init__@325-327, _lookup@329-335, _exercised@337-338, _fired@340-341]` (L322-L341), `Extractor [__init__@348-352, compute@354-361, to_dict@363-364]` (L345-L364), `Fact [__init__@369-376, state@379-380, injectable@382-383, firing_rate@385-386, observe@388-394, to_dict@396-397, ...]` (L368-L403), `build_proposer_prompt(repo, window, existing, existing_feats, raw_excerpts, ...)` (L479-L514), `parse_payload(raw)` (L517-L529), `_reparse_cmds(dg)` (L532-L536), `Distiller [__init__@550-565, _observe_fact@568-569, _featurize@571-579, _sensed@581-585, _coverage@587-597, _abstaining_excerpts@599-611, ...]` (L540-L794)
-- **`tokeneconomizer/microskills/envfacts.py`** (560L) — Environment facts: micro-skills learned for free from recurring failures.
+- **`tokenopt/microskills/envfacts.py`** (560L) — Environment facts: micro-skills learned for free from recurring failures.
   - Vars/Constants: `STATE_SUBDIR` L43, `MAX_FACTS` L44, `MAX_TOKENS` L45, `HEADER` L46, `GENERIC_HEADER` L48, `_LINT_RE` L51, `_ERROR_PHRASE` L54, `CONTRADICT_STREAK` L146
   - Symbols: `EnvFact [__init__@67-74, state@78-79, injectable@81-82, firing_rate@84-85, claim@88-117, _best@119-121, ...]` (L66-L143), `fold(fact, now, verdict, fired, exercised, ...)` (L149-L167), `typed_ok(o)` (L170-L174), `_repairs(form, a_form, intent)` (L177-L181), `_moves_shell(form)` (L184-L185), `_usage(form, args)` (L188-L192), `_root(form)` (L195-L203), `_join(items)` (L206-L212), `lint_ok(text)` (L215-L216), `EnvFactsDistiller [__init__@235-245, header@249-250, render@252-258, injected_ids@260-262, seed_injected@264-269, injectable_claims@271-273, ...]` (L222-L560)
-- **`tokeneconomizer/microskills/lifecycle.py`** (117L) — The lifecycle every learned fact goes through, whoever proposed it.
+- **`tokenopt/microskills/lifecycle.py`** (117L) — The lifecycle every learned fact goes through, whoever proposed it.
   - Vars/Constants: `K_PROMOTE` L15, `GAMMA` L16, `LAMBDA` L17, `SCORE_FLOOR` L18, `HARD_KILL` L19, `FIRE_GATE` L20, `FIRE_MIN_N` L21
   - Symbols: `edited_pyfiles(calls)` (L24-L35), `edited_files(calls)` (L38-L50), `Lifecycle [__init__@54-64, to_dict@66-70, from_dict@73-76, _drifted_confirms@78-86, score@88-91, firing_rate@93-94, ...]` (L53-L117)
-- **`tokeneconomizer/microskills/observe.py`** (709L) — What a finished session shows about its environment: classified commands and outcomes.
+- **`tokenopt/microskills/observe.py`** (709L) — What a finished session shows about its environment: classified commands and outcomes.
   - Vars/Constants: `PYTHON_GIT` L49, `NODE_WEB` L60, `GENERIC` L72, `BUILD_SUBS` L92, `_RUN_SCRIPT_HEADS` L94, `DEFAULT_VOCAB` L96, `INTERPRETERS` L98, `RUNNER_HEADS` L99, `RUNNER_SCRIPTS` L100, `RUNNER_MODULES` L101, `PACKAGE_TOOLS` L102, `FETCH_HEADS` L103, `GIT_FETCH_SUBS` L104, `GIT_PROBE_SUBS` L105, `ENV_PROBE_HEADS` L107 (+29 more)
   - Symbols: `Vocabulary` (L26-L46), `unwrap(cmd)` (L167-L179), `segments(cmd)` (L182-L205), `_tokens(seg)` (L208-L209), `Observation [__init__@217-222, __repr__@224-225]` (L212-L225), `repository_top(start)` (L228-L241), `_cd_target(cur, target, root, top)` (L244-L272), `_shell_path(p)` (L278-L285), `_shell_isabs(p)` (L288-L289), `classify_command(cmd, call_index, vocab, cwd, root, ...)` (L292-L367), `_runner_script(rest, vocab)` (L370-L378), `_classify(head, base, rest, body, prefix, ...)` (L381-L446), `_probe_kind(sub, args)` (L449-L463), `error_class(output)` (L466-L470), `_exit_code_hint(output)` (L473-L475), `_label_failed(labels, out)` (L486-L492), `_test_labels(o)` (L517-L540), `label_rule(a, b)` (L543-L558), `_env_calls(cmd, out, success)` (L561-L567), `form_failed(o)` (L570-L577), `form_worked(o)` (L580-L584), `observe_task(transcript_path, vocab)` (L587-L692), `_error_line(out, err)` (L695-L702), `is_bare(form)` (L705-L709)
-- **`tokeneconomizer/microskills/stage.py`** (132L) — `PrefixStage`: the micro-skill lifecycle hook -- render before a session, learn after it.
+- **`tokenopt/microskills/stage.py`** (132L) — `PrefixStage`: the micro-skill lifecycle hook -- render before a session, learn after it.
   - Symbols: `ComposedDistiller [__init__@22-23, opt_tokens@26-27, now@30-31, render@33-36, injected_ids@38-39, seed_injected@41-42, ...]` (L16-L56), `PrefixStage(Stage) [__init__@66-106, render@108-110, injected_ids@112-115, after_task@117-132]` (L60-L132)
-### `tokeneconomizer/plugin` (Python)
+### `tokenopt/plugin` (Python)
 
-- **`tokeneconomizer/plugin/__init__.py`** (30L) — The plugin runtime: the three mechanisms inside a person's own sessions, through the hooks
-- **`tokeneconomizer/plugin/accounting.py`** (121L) — The session ledger: what each session cost, on the experiments' basis, and what the plugin
+- **`tokenopt/plugin/__init__.py`** (30L) — The plugin runtime: the three mechanisms inside a person's own sessions, through the hooks
+- **`tokenopt/plugin/accounting.py`** (121L) — The session ledger: what each session cost, on the experiments' basis, and what the plugin
   - Vars/Constants: `FALLBACK_WEIGHTS` L14
   - Symbols: `effective(usage)` (L17-L26), `overhead_total(overhead)` (L29-L30), `summarize(records)` (L33-L53), `summarize_project(ctx, records)` (L56-L110), `fmt_tokens(n)` (L113-L121)
-- **`tokeneconomizer/plugin/adapter.py`** (163L) — `LiveAdapter`: the DomainAdapter for a real repository in a real session.
+- **`tokenopt/plugin/adapter.py`** (163L) — `LiveAdapter`: the DomainAdapter for a real repository in a real session.
   - Vars/Constants: `INTERACTIVE_PROTECTED` L37, `COPILOT_PROTECTED` L52, `HIGH_RISK` L60, `HIGH_RISK_FACTOR` L61, `_PY_MARKERS` L76, `_NODE_MARKERS` L78
   - Symbols: `_Protected(frozenset) [__new__@67-70, __contains__@72-74]` (L64-L74), `detect_vocabulary(repo_root, preference)` (L81-L89), `catalog_path(state_root, host)` (L92-L93), `load_catalog(state_root, host)` (L96-L103), `LiveAdapter [__init__@109-114, load_trajectory@117-118, tool_usage@120-121, parse_catalog@123-124, parse_catalog_with_source@126-141, protected_tools@144-146, ...]` (L106-L163)
-- **`tokeneconomizer/plugin/antigravity_mcp.py`** (458L) — TokenEconomizer MCP App server for Antigravity Desktop (side pane & global sidebar).
+- **`tokenopt/plugin/antigravity_mcp.py`** (458L) — TokenOpt MCP App server for Antigravity Desktop (side pane & global sidebar).
   - Vars/Constants: `_HERE` L17, `_REPO_ROOT` L18, `APP_URI` L27, `PROTOCOL_VERSION` L28, `TOOLS` L277
   - Symbols: `_app_html_path()` (L31-L42), `_read_app_html()` (L45-L50), `_transcript_meta(tp)` (L53-L102), `_discover_antigravity_transcripts(limit)` (L105-L133), `_clean_repo_label(label, root_path)` (L136-L142), `_build_dashboard(cwd, session_id, transcript)` (L145-L274), `_handle_request(req)` (L331-L431), `main()` (L434-L454)
-- **`tokeneconomizer/plugin/changes.py`** (334L) — Log frequent file edits and surface repeated hardcoded changes as variable candidates.
+- **`tokenopt/plugin/changes.py`** (334L) — Log frequent file edits and surface repeated hardcoded changes as variable candidates.
   - Vars/Constants: `EDIT_TOOLS` L6, `_ASSIGN_RE` L12
   - Symbols: `_extract_pairs(args)` (L17-L44), `_extract_keys(pairs)` (L47-L57), `record_edit(store, session_id, tool_name, args)` (L60-L76), `summarize_changes(store, min_edits)` (L79-L130), `_flow_signature(tool_name, args)` (L133-L155), `_automation_hint(sig, is_sequence)` (L158-L169), `record_flow(store, session_id, tool_name, args)` (L172-L183), `summarize_flows(store, min_repeats)` (L186-L235), `_snippet_for(flow)` (L238-L248), `deterministic_candidates(store, min_repeats, min_sessions)` (L251-L258), `_slug(text)` (L261-L263), `_extract_command(flow)` (L266-L273), `auto_materialize(store, repo_root, min_repeats, min_sessions)` (L276-L334)
-- **`tokeneconomizer/plugin/cli.py`** (977L) — `te` -- inspect and steer what TokenEconomizer does in your sessions.
+- **`tokenopt/plugin/cli.py`** (977L) — `te` -- inspect and steer what TokenOpt does in your sessions.
   - Symbols: `_ctx(args, env, session_id)` (L51-L53), `_unwritable(path)` (L56-L68), `_refuse_unwritable(path)` (L71-L80), `_session_ctx(args, session_id)` (L83-L92), `_session_note(ctx, env)` (L95-L104), `cmd_status(args)` (L108-L184), `cmd_microskills(args)` (L187-L205), `_toolprune_show(ctx, unt)` (L209-L268), `_wait_and_apply(args)` (L271-L298), `_proposal(ctx, unt)` (L301-L306), `cmd_toolprune(args)` (L309-L396), `cmd_repomap(args)` (L400-L419), `_rtk_hook()` (L422-L432), `_config_view(cfg)` (L436-L463), `cmd_config(args)` (L466-L512), `cmd_fold(args)` (L515-L523), `cmd_judge(args)` (L526-L530), `_when(ts)` (L534-L535), `_print_moves(done)` (L538-L547), `cmd_repos(args)` (L550-L613), `cmd_probe(args)` (L616-L621), `_latest_session_transcript(ctx, session_id)` (L624-L649), `cmd_context(args)` (L652-L722), `cmd_changes(args)` (L725-L748), `cmd_flows(args)` (L751-L782), `cmd_doctor(args)` (L785-L874), `build_parser()` (L877-L945), `_recent_host(cwd)` (L948-L962), `main(argv)` (L965-L973)
-- **`tokeneconomizer/plugin/config.py`** (386L) — The plugin's settings: which mechanisms act in real sessions, and how far each may go.
+- **`tokenopt/plugin/config.py`** (386L) — The plugin's settings: which mechanisms act in real sessions, and how far each may go.
   - Vars/Constants: `MICROSKILLS` L66, `TOOLPRUNE` L67, `LOOPGUARD` L68, `REPOMAP` L69, `MODES` L70, `AGGR` L71, `ON_VALUE` L74, `_ON` L76, `_OFF` L77, `_VALUE_ALIASES` L79, `ALIASES` L82, `_THRESHOLD_PREFIXES` L94, `OBSOLETE` L98, `LOOPGUARD_KEYS` L107, `_ENV` L253 (+1 more)
   - Symbols: `canonical(key)` (L124-L129), `_threshold_name(key)` (L132-L137), `LiveConfig [as_dict@175-178, set@180-228, _set_threshold@230-249]` (L141-L249), `_read(path)` (L276-L282), `_old_names_first(items)` (L285-L287), `load_config(root, repo_dir, env)` (L290-L314), `_drop_old_names(current, key)` (L317-L321), `write_config(path, updates)` (L324-L354), `unset_config(path, keys)` (L357-L378), `_write(path, obj)` (L381-L386)
-- **`tokeneconomizer/plugin/context.py`** (96L) — `LiveContext`: everything one hook call or CLI command needs about where it is running.
+- **`tokenopt/plugin/context.py`** (96L) — `LiveContext`: everything one hook call or CLI command needs about where it is running.
   - Symbols: `LiveContext [mech_dir@24-26, headless@29-30, is_headless@32-39, build@42-59, settle@61-71, spawn@73-96]` (L14-L96)
-- **`tokeneconomizer/plugin/controller.py`** (477L) — `LiveController`: what the plugin does at each hook.
+- **`tokenopt/plugin/controller.py`** (477L) — `LiveController`: what the plugin does at each hook.
   - Vars/Constants: `TURN_HISTORY` L31
   - Symbols: `LiveController [__init__@35-41, _sess_name@44-45, _session@47-55, _save@57-62, _cmd@64-74, _log@76-78, ...]` (L34-L477)
-- **`tokeneconomizer/plugin/denylist.py`** (548L) — Writing an approved tool-pruning proposal into each agent's own settings, and taking it back.
+- **`tokenopt/plugin/denylist.py`** (548L) — Writing an approved tool-pruning proposal into each agent's own settings, and taking it back.
   - Vars/Constants: `SETTINGS_REL` L52, `CODEX_CONFIG_REL` L53, `COPILOT_SETTINGS_REL` L54, `_SETTINGS` L56, `_UNITS` L57, `CODEX_TOGGLES` L61, `CODEX_LIVE_CAPABILITIES` L72, `MARK` L73, `APPLIED` L173, `_HEADER_RE` L288, `_ANY_HEADER_RE` L289
   - Symbols: `supports(host)` (L76-L77), `unit(host, plural)` (L80-L82), `settings_path(repo_root, host)` (L85-L86), `_read_settings(path)` (L89-L108), `_guard_target(repo_root, path)` (L111-L121), `write_json(path, obj)` (L124-L130), `_write_text(path, text)` (L133-L138), `_exclude_from_git(repo_root, rel)` (L141-L167), `_canon(path)` (L176-L177), `applied_by_path(doc)` (L180-L186), `kept_by_path(doc)` (L189-L193), `write_applied(store, by_path, kept)` (L196-L201), `kept_for(store, repo_root, host)` (L204-L207), `set_kept(store, repo_root, host, add, remove)` (L210-L216), `applied(store, path)` (L219-L224), `applied_for(store, repo_root, host)` (L227-L229), `_record(store, items, path)` (L232-L236), `_json_list_keys(host)` (L240-L241), `_apply_json_list(repo_root, items, store, host)` (L244-L260), `_restore_json_list(repo_root, store, items, host)` (L263-L284), `_sections(lines)` (L292-L301), `_key_set(lines, table, key)` (L304-L317), `_toml_insert(text, table, key, value, tag)` (L320-L346), `_toml_remove(text, tags)` (L349-L370), `_toml_valid(text)` (L373-L382), `_git_tracked(repo_root, rel)` (L385-L392), `codex_config_error(repo_root, cli, timeout)` (L395-L410), `_apply_codex(repo_root, capabilities, store)` (L413-L447), `_restore_codex(repo_root, store, capabilities)` (L450-L465), `copilot_trusted_folders(env)` (L468-L477), `copilot_folder_trusted(path, env)` (L480-L490), `codex_home(env)` (L493-L495), `codex_project_trusted(repo_root, env)` (L498-L518), `apply(repo_root, tools, store, host)` (L522-L526), `restore(repo_root, store, tools, host)` (L529-L533), `copilot_server_proposal(raw, catalog, used, servers)` (L536-L545)
-- **`tokeneconomizer/plugin/fold.py`** (461L) — Folding a finished session into what the plugin knows about its repository.
+- **`tokenopt/plugin/fold.py`** (461L) — Folding a finished session into what the plugin knows about its repository.
   - Vars/Constants: `STALE_S` L32, `FOLD_LOCK_WAIT_S` L40, `PENDING_MAX_S` L51, `WAITER_POLL_S` L52, `CODEX_HIGH_RISK` L355
   - Symbols: `_run_dir(workdir, trace_path)` (L55-L63), `_fold_microskills(ctx, adapter, run_dir, session_id, injected)` (L66-L94), `enough_evidence(sessions, prompts, cfg, high_risk)` (L97-L106), `_fold_toolprune(ctx, adapter, run_dir, session_id, transcript, ...)` (L109-L193), `_server_summary(stage, servers, prompt_streaks)` (L196-L211), `_fold_toolprune_codex(ctx, adapter, session_id, transcript, workdir, ...)` (L214-L277), `_hold(doc, prior, proposal, root)` (L280-L287), `last_activity(ctx)` (L290-L309), `apply_pending(ctx, now)` (L312-L341), `schedule_pending(ctx)` (L344-L350), `fold_session(ctx, session_id, transcript_path)` (L358-L425), `pending_sessions(ctx, exclude, stale_s, now)` (L428-L451), `spawn_fold(ctx, session_ids)` (L454-L461)
-- **`tokeneconomizer/plugin/hook.py`** (85L) — The entry point every plugin hook executes: hook JSON on stdin, hook JSON on stdout.
+- **`tokenopt/plugin/hook.py`** (85L) — The entry point every plugin hook executes: hook JSON on stdin, hook JSON on stdout.
   - Symbols: `_truthy(v)` (L19-L20), `run(payload, env, host_hint)` (L23-L31), `_record_error(env)` (L34-L43), `main(argv, stdin, stdout, env)` (L46-L81)
-- **`tokeneconomizer/plugin/hosts.py`** (596L) — Host adapters: one per coding agent whose hooks the live controller runs under.
+- **`tokenopt/plugin/hosts.py`** (596L) — Host adapters: one per coding agent whose hooks the live controller runs under.
   - Vars/Constants: `_RESPONSE_KEYS` L49, `_EXIT_RE` L51, `_COPILOT_EXIT_RE` L53, `_PATCH_FILE_RE` L54, `RESULT_CAP` L55, `PROGRESS` L58, `_CODEX_SHELL` L267, `_PROMPT_FLAG` L463, `HOSTS` L556
   - Symbols: `response_text(resp, cap)` (L61-L81), `merge_outputs()` (L84-L107), `Host [session_id@123-124, transcript@126-127, cwd@129-130, env_session_id@132-135, turn_key@137-138, is_subagent@140-141, ...]` (L110-L196), `_failure_response(p)` (L199-L208), `_exit_code(resp)` (L211-L230), `ClaudeCode(Host) [turn_key@241-242, env_session_id@244-246, headless@248-255, session_usage@257-258, prompt_count@260-261, tool_usage@263-264]` (L233-L264), `Codex(Host) [turn_key@277-278, tool_call@280-293, headless@295-304, mechanism_trace@306-309, session_usage@311-312, prompt_count@314-315]` (L271-L315), `Pi(Host) [turn_key@338-339, headless@341-342, mechanism_trace@344-347, prompt_count@349-350, session_usage@352-353]` (L318-L353), `OpenCode(Host) [turn_key@379-380, headless@382-383, mechanism_trace@385-388, prompt_count@390-391, session_usage@393-394]` (L356-L394), `copilot_home(env)` (L397-L399), `Copilot(Host) [transcript@411-415, cwd@417-418, context@420-421, notice@423-424, headless@426-431, tool_call@433-436, ...]` (L402-L460), `_ancestor_args(limit)` (L466-L485), `Antigravity(Host) [session_id@496-497, transcript@499-500, cwd@502-505, context@507-508, notice@510-511, tool_call@513-534, ...]` (L488-L553), `default_host(env, recent)` (L560-L574), `detect(payload, env, hint)` (L577-L596)
-- **`tokeneconomizer/plugin/judge.py`** (104L) — The loop guard's judge, off the hook's critical path.
+- **`tokenopt/plugin/judge.py`** (104L) — The loop guard's judge, off the hook's critical path.
   - Vars/Constants: `REQUEST` L21, `RESULT` L22
   - Symbols: `AsyncJudge [__init__@28-31, start@33-40, poll@42-50]` (L25-L50), `NoVerdict [start@57-58, poll@60-61]` (L53-L61), `run_job(ctx, session_id, job_id)` (L64-L97), `spawn_job(ctx, session_id, job_id)` (L100-L104)
-- **`tokeneconomizer/plugin/paths.py`** (253L) — Where live state lives, and which repository a session belongs to.
+- **`tokenopt/plugin/paths.py`** (253L) — Where live state lives, and which repository a session belongs to.
   - Vars/Constants: `HOME_ENV` L23, `_REMOTE_RE` L160, `_URL_RE` L161
   - Symbols: `state_root(env)` (L26-L30), `secure_root(env)` (L33-L46), `launcher_path(env)` (L49-L50), `ensure_launcher(env)` (L53-L84), `home_dir(env)` (L87-L91), `_gitdir_of_file(dot)` (L94-L106), `is_git_entry(dot)` (L109-L118), `find_repo_root(start, env)` (L121-L140), `_git_common_dir(root)` (L143-L157), `origin_url(root)` (L164-L185), `normalize_remote(url)` (L188-L195), `_slug(text)` (L198-L199), `digest(canon)` (L202-L203), `RepoId` (L211-L216), `_main_checkout(root)` (L219-L226), `repo_identity(cwd, env)` (L229-L248), `repo_state_dir(repo, host, env)` (L251-L253)
-- **`tokeneconomizer/plugin/probe.py`** (245L) — `te --host copilot probe`: the plugin, end to end, in real Copilot sessions on your own model.
+- **`tokenopt/plugin/probe.py`** (245L) — `te --host copilot probe`: the plugin, end to end, in real Copilot sessions on your own model.
   - Vars/Constants: `PROMPT` L37, `_PYTEST_STUB` L43, `_RUNNER_RE` L49, `_TRAP_RE` L50
   - Symbols: `test_commands(cmds)` (L53-L56), `_write(path, text, mode)` (L59-L63), `make_repo(root)` (L66-L89), `_plugin_root()` (L92-L100), `_session_env(state, trap)` (L103-L115), `run_session(repo, env, plugin, model, cli, ...)` (L118-L135), `inspect_session(sid)` (L138-L160), `_wait_folded(ctx, sid, timeout)` (L163-L169), `_line(r)` (L172-L175), `run(sessions, model, keep, cli, out)` (L178-L245)
-- **`tokeneconomizer/plugin/repomap.py`** (219L) — The repository map: aider's ranked map of a repository's key files and symbols, in context.
+- **`tokenopt/plugin/repomap.py`** (219L) — The repository map: aider's ranked map of a repository's key files and symbols, in context.
   - Vars/Constants: `GEN` L36, `HEADER` L38, `PROBE` L41, `REFRESH_TIMEOUT_S` L42, `_IDENT_RES` L195
   - Symbols: `_repo_dir(ctx)` (L45-L47), `_state_path(ctx)` (L50-L51), `_cache_dir(ctx)` (L54-L55), `read_state(ctx)` (L58-L64), `_write_state(ctx, d)` (L67-L73), `head_commit(root)` (L76-L82), `_has_aider(python, env)` (L85-L90), `_aider_command_python()` (L93-L108), `find_python(ctx)` (L111-L128), `_gen_env(ctx)` (L131-L135), `generate(ctx, python, idents, timeout)` (L138-L151), `refresh(ctx)` (L154-L174), `stale(ctx)` (L177-L180), `spawn_refresh(ctx)` (L183-L187), `cached_block(ctx)` (L190-L192), `prompt_idents(text)` (L200-L206), `for_prompt(ctx, prompt)` (L209-L219)
-- **`tokeneconomizer/plugin/repomap_gen.py`** (96L) — Host-side aider repo-map generator. Prints the map to stdout.
+- **`tokenopt/plugin/repomap_gen.py`** (96L) — Host-side aider repo-map generator. Prints the map to stdout.
   - Vars/Constants: `SKIP` L24, `VENDORED` L30, `MINIFIED` L32, `MAX_BYTES` L33
   - Symbols: `_git_files(repo)` (L36-L52), `main()` (L55-L92)
-- **`tokeneconomizer/plugin/repos.py`** (855L) — Which repository's state a session belongs to, over time: session pins, the checkout index,
+- **`tokenopt/plugin/repos.py`** (855L) — Which repository's state a session belongs to, over time: session pins, the checkout index,
   - Vars/Constants: `INDEX` L39, `LAYOUT` L40, `PIN_MAX_AGE_S` L41, `LOCK_WAIT_S` L42, `MIGRATE_RESPAWN_S` L43, `_FIELDS` L44, `LEARNED` L47, `_CWD_RE` L183
   - Symbols: `repos_dir(root)` (L50-L51), `_repo_dir(root, key)` (L54-L55), `_record_error(root)` (L58-L65), `_pin_store(root, host)` (L69-L70), `_pin_name(session_id)` (L73-L74), `_repo_from(d)` (L77-L80), `pinned(root, host, session_id)` (L83-L102), `pin(root, host, session_id, repo, cwd)` (L105-L107), `prune_pins(root, host, now, max_age_s)` (L110-L130), `_legacy_root(start, env)` (L134-L145), `legacy_key(cwd, env)` (L148-L154), `_host_dirs(repo_dir)` (L158-L163), `_sessions(st)` (L166-L180), `_transcript_cwd(path)` (L186-L193), `session_cwd(rec, folded)` (L196-L201), `_transcript_of(rec, folded_entry)` (L204-L205), `_has_learned(st)` (L208-L213), `dir_label(repo_dir)` (L216-L234), `note_repo(root, repo)` (L237-L245), `_write_lines(st, name, records)` (L249-L256), `_rename_label(mech_dir, label)` (L259-L289), `_take_learned(src, dst, label)` (L292-L307), `_merge_applied(src, dst)` (L310-L319), `_merge_envelope(src, dst)` (L322-L330), `_locks(stores, timeout)` (L334-L345), `_merge_host(src, dst, sids, whole, label, ...)` (L348-L428), `merge_whole(root, src_key, dst_key, label, timeout)` (L431-L458), `_resolve(cwd, env, cache)` (L461-L467), `plan_dir(root, key, env, cache)` (L470-L490), `_live(root, key, env, cache, idx)` (L493-L500), `migrate_dir(root, key, env, timeout, cache, ...)` (L503-L548), `_record_moves(idx, done)` (L552-L562), `_candidates(root, repo, env, idx)` (L565-L585), `_prune_index(idx, now)` (L588-L592), `adopt(root, repo, env, timeout)` (L595-L627), `migrate_all(root, env, timeout)` (L630-L661), `merge(root, src_key, dst_repo, timeout)` (L664-L675), `needs_migration(root)` (L678-L685), `start_migration(ctx)` (L688-L704), `run_migration(root, env)` (L707-L715), `migration_notice(root, command)` (L718-L735), `refold_moved(done, env)` (L738-L749), `settle(root, host, repo, cwd, env, ...)` (L752-L763), `how_words(how, remote)` (L767-L772), `describe(repo)` (L775-L777), `ignored_git_entries(cwd, env)` (L780-L794), `listing(root, env, current)` (L797-L843), `home_git_note(env)` (L846-L855)
-- **`tokeneconomizer/plugin/sidecall.py`** (386L) — Side calls -- the proposer, the stuck judge, the nudge writer -- on the user's own agent.
+- **`tokenopt/plugin/sidecall.py`** (386L) — Side calls -- the proposer, the stuck judge, the nudge writer -- on the user's own agent.
   - Vars/Constants: `TIMEOUT_S` L50, `_SIGNED_OUT_RE` L59, `_FLAGS` L110, `PI_FLAGS` L183, `OPENCODE_CONFIG` L212, `_OC_FLAGS` L217, `COPILOT_TOOLS` L267, `BYOK_DEFAULT_MODEL` L274
   - Symbols: `_env()` (L53-L54), `_no_reply(host, out)` (L62-L82), `_pause_path(host, root)` (L85-L87), `paused(host, root)` (L90-L98), `resume(host, root)` (L101-L107), `claude_flags(cli)` (L113-L124), `claude_call(prompt, model, cli, timeout)` (L127-L143), `codex_call(prompt, model, cli, timeout)` (L146-L179), `pi_call(prompt, model, cli, timeout)` (L187-L205), `opencode_flags(cli)` (L220-L233), `opencode_call(prompt, model, cli, timeout)` (L236-L262), `copilot_model(paid_model, env)` (L277-L293), `copilot_call(prompt, model, cli, timeout)` (L296-L331), `antigravity_call(prompt, model, cli, timeout)` (L334-L367), `runner_for(host_name, config)` (L370-L386)
-- **`tokeneconomizer/plugin/store.py`** (124L) — JSON state on disk, written atomically and serialized across hook processes.
+- **`tokenopt/plugin/store.py`** (124L) — JSON state on disk, written atomically and serialized across hook processes.
   - Symbols: `_try_lock(fh)` (L29-L35), `_unlock(fh)` (L38-L43), `Store [__init__@49-50, path@52-53, ensure@55-58, read@60-65, write@67-74, append@76-80, ...]` (L46-L124)
-- **`tokeneconomizer/plugin/toolcheck.py`** (261L) — Asking the host CLIs what tools a session really loads.
+- **`tokenopt/plugin/toolcheck.py`** (261L) — Asking the host CLIs what tools a session really loads.
   - Symbols: `verify_copilot(repo_root, servers, cli)` (L25-L32), `verify_codex(repo_root, capabilities, cli, timeout)` (L35-L54), `_init_tools(extra_args, cli, timeout)` (L57-L83), `_Capture(BaseHTTPRequestHandler) [log_message@88-89, _send@91-97, do_GET@99-100, do_POST@102-120]` (L86-L120), `copilot_capture(extra_args, cwd, cli, timeout)` (L123-L162), `_request_tools(body)` (L165-L167), `_copilot_version(cli)` (L170-L176), `refresh_catalog(state_root, cli, host)` (L179-L198), `_prompt_tokens(extra_args, cli, timeout)` (L201-L212), `_codex_prompt_chars(overrides, cli, timeout)` (L215-L222), `measure(tools, cli, host)` (L225-L261)
-- **`tokeneconomizer/plugin/winspawn.py`** (77L) — Detached processes on Windows, where a hook's children die with it.
+- **`tokenopt/plugin/winspawn.py`** (77L) — Detached processes on Windows, where a hook's children die with it.
   - Vars/Constants: `_FLAGS` L22, `_BREAKAWAY` L25
   - Symbols: `spawn(cmd, cwd, env, log_path)` (L28-L37), `_spawn_wmi(cmd, cwd, env, log_path)` (L40-L61), `_run(spec_path)` (L64-L73)
-### `tokeneconomizer/pricing.py` (Python)
+### `tokenopt/pricing.py` (Python)
 
-- **`tokeneconomizer/pricing.py`** (205L) — Cache-aware effective-cost weighting for token accounting.
+- **`tokenopt/pricing.py`** (205L) — Cache-aware effective-cost weighting for token accounting.
   - Vars/Constants: `MODEL_WEIGHTS` L47, `AGENT_DEFAULT_MODEL` L94, `WEIGHTS_CLAUDE` L101, `WEIGHTS` L110, `_BREAKDOWN_KEYS` L112
   - Symbols: `resolve_model(rec)` (L116-L132), `weights_for(rec)` (L135-L160), `has_breakdown(rec)` (L163-L166), `effective_tokens(rec, weights)` (L169-L186), `approx_tokens(text)` (L189-L191), `runner_effective_or_approx(runner, prompt, raw, real)` (L194-L205)
-### `tokeneconomizer/stage.py` (Python)
+### `tokenopt/stage.py` (Python)
 
-- **`tokeneconomizer/stage.py`** (29L) — `Stage`: the lifecycle hooks a mechanism offers around one task (a session, in the plugin).
+- **`tokenopt/stage.py`** (29L) — `Stage`: the lifecycle hooks a mechanism offers around one task (a session, in the plugin).
   - Symbols: `Stage [before_task@19-20, build_tools@22-23, run_kwargs@25-26, after_task@28-29]` (L16-L29)
-### `tokeneconomizer/toolprune` (Python)
+### `tokenopt/toolprune` (Python)
 
-- **`tokeneconomizer/toolprune/__init__.py`** (18L) — Tool pruning: stop paying, on every request, for tool definitions a repository never uses.
-- **`tokeneconomizer/toolprune/codex.py`** (612L) — `CodexUntoolProfile`: tool pruning on Codex, where the unit is a capability package.
+- **`tokenopt/toolprune/__init__.py`** (18L) — Tool pruning: stop paying, on every request, for tool definitions a repository never uses.
+- **`tokenopt/toolprune/codex.py`** (612L) — `CodexUntoolProfile`: tool pruning on Codex, where the unit is a capability package.
   - Vars/Constants: `CAPABILITY_DESCRIPTIONS` L37, `CAPABILITIES` L61, `_ITEM_TYPES_BY_CAPABILITY` L63, `_NAME_TO_CAPABILITY` L75, `_NESTED_TOOL_RE` L80, `_IMAGE_HINT` L121, `_SKILL_HINT` L126, `_SKILL_USE` L135, `_FAILED_STATUSES` L139, `_HINT_BASE_RELAY` L141, `_AUDIT_CAPABILITIES` L159, `_EVIDENCE_CANDIDATES` L252, `CORE_CAPABILITIES` L255, `CANDIDATE_CAPABILITIES` L256, `MIN_LOADED_EXPOSURES` L259 (+10 more)
   - Symbols: `_item_capabilities(item)` (L83-L115), `task_hints(problem_statement)` (L145-L153), `_wire_text(item)` (L164-L174), `_audit_capabilities(item)` (L177-L187), `inspect_usage(transcript_path)` (L190-L241), `relay_capabilities(logical_capabilities)` (L307-L312), `_contract_fingerprint()` (L315-L329), `CodexUntoolProfile [__init__@345-354, _new_state@357-379, _load@381-415, save@417-422, _choose_probe@425-437, _eligible_demotions@439-450, ...]` (L335-L612)
-- **`tokeneconomizer/toolprune/stage.py`** (199L) — `ToolingStage`: tool pruning's lifecycle hook -- learn which loaded tools go unused, and propose
+- **`tokenopt/toolprune/stage.py`** (199L) — `ToolingStage`: tool pruning's lifecycle hook -- learn which loaded tools go unused, and propose
   - Vars/Constants: `_CODEX_AGENTS` L24
   - Symbols: `ToolingStage(Stage) [__init__@30-68, build_tools@71-114, run_kwargs@116-132, after_task@135-199]` (L27-L199)
-- **`tokeneconomizer/toolprune/tools.py`** (104L) — The tool sets tool pruning never touches, and the optional per-task tool judge.
+- **`tokenopt/toolprune/tools.py`** (104L) — The tool sets tool pruning never touches, and the optional per-task tool judge.
   - Vars/Constants: `INAPPLICABLE_TOOLS` L14, `PROTECTED_TOOLS` L41, `TOOL_JUDGE_DOMAIN` L51
   - Symbols: `judge_tools_for_task(problem_statement, catalog, runner, model, domain, ...)` (L66-L104)
-### `tokeneconomizer/trace` (Python)
+### `tokenopt/trace` (Python)
 
-- **`tokeneconomizer/trace/__init__.py`** (52L) — Reading agent session logs: the one place that knows each agent's file format.
-- **`tokeneconomizer/trace/antigravity.py`** (251L) — Antigravity (`agy`) session transcript reader: tool calls, token usage, prompt count.
+- **`tokenopt/trace/__init__.py`** (52L) — Reading agent session logs: the one place that knows each agent's file format.
+- **`tokenopt/trace/antigravity.py`** (251L) — Antigravity (`agy`) session transcript reader: tool calls, token usage, prompt count.
   - Vars/Constants: `_EXIT_CODE_RE` L21
   - Symbols: `_parse_arg_value(val)` (L24-L36), `_normalize_args(args)` (L39-L42), `_result_ok(tool_name, content, status)` (L45-L57), `antigravity_prompt_count(path)` (L60-L64), `antigravity_tool_usage(path)` (L67-L79), `antigravity_session_usage(path)` (L82-L104), `antigravity_context_timeline(path, spike_threshold)` (L107-L177), `_to_claude_tool(name, args)` (L180-L191), `antigravity_session_to_claude(path, out_path)` (L194-L251)
-- **`tokeneconomizer/trace/calls.py`** (75L) — Every agent's tool calls as one ordered list of `(name, args, result_text, success)`.
+- **`tokenopt/trace/calls.py`** (75L) — Every agent's tool calls as one ordered list of `(name, args, result_text, success)`.
   - Vars/Constants: `RTK_PREFIX_RE` L22
   - Symbols: `strip_rtk_prefix(command)` (L25-L27), `_is_codex_exec(lines)` (L30-L31), `load_trajectory(path)` (L34-L47), `call_cwds(path)` (L50-L66), `tool_usage(path)` (L69-L75)
-- **`tokeneconomizer/trace/catalog.py`** (213L) — The tool catalog an agent loaded for a session: `{tool_name: description}`.
+- **`tokenopt/trace/catalog.py`** (213L) — The tool catalog an agent loaded for a session: `{tool_name: description}`.
   - Vars/Constants: `CODEX_DEFAULT_TOOL_CATALOG` L24, `_CATALOG_RE` L41, `_CATALOG_FLAT_BLOCK_RE` L60, `_CATALOG_FLAT_ITEM_RE` L61, `_CLAUDE_CATALOG_SNAPSHOT` L98
   - Symbols: `parse_tool_catalog_flat(debug_log_text)` (L64-L70), `parse_tool_catalog(debug_log_text, max_desc)` (L73-L92), `_load_claude_catalog_snapshot(path)` (L102-L108), `parse_tool_catalog_claude(transcript_text, max_desc, snapshot)` (L111-L133), `_read(path)` (L136-L140), `catalog_sources(run_dir_path, agent)` (L143-L159), `_catalog_rank(item)` (L162-L165), `parse_catalog_with_source(run_dir_path, agent)` (L168-L178), `parse_catalog(run_dir_path, agent)` (L181-L188), `parse_tool_names_copilot(transcript_text)` (L191-L213)
-- **`tokeneconomizer/trace/claude.py`** (169L) — Claude Code's session transcript: tool calls, token usage, subagents, deferred tools.
+- **`tokenopt/trace/claude.py`** (169L) — Claude Code's session transcript: tool calls, token usage, subagents, deferred tools.
   - Vars/Constants: `_CLAUDE_KEYS` L19, `CONVERSATION` L21
   - Symbols: `claude_calls(lines)` (L24-L62), `_is_prompt(ev)` (L65-L79), `claude_prompt_count(transcript_path)` (L82-L91), `claude_subagent_files(transcript_path)` (L95-L100), `claude_session_usage(transcript_path, include_subagents)` (L103-L138), `claude_tool_usage(transcript_path, include_subagents)` (L141-L151), `claude_deferred_tools(transcript_path)` (L154-L169)
-- **`tokeneconomizer/trace/codex.py`** (273L) — Codex: the `exec --json` stream, and the rollout file an interactive session leaves.
+- **`tokenopt/trace/codex.py`** (273L) — Codex: the `exec --json` stream, and the rollout file an interactive session leaves.
   - Vars/Constants: `_SHELL_PATCH_FILE_RE` L22, `_SHELL_GIT_APPLY_PATH_RE` L23, `_ROLLOUT_ITEM_TYPES` L89
   - Symbols: `_shell_patch_paths(command)` (L26-L35), `codex_exec_calls(lines)` (L38-L86), `_command_text(command)` (L100-L103), `rollout_item_to_exec(item)` (L106-L133), `codex_rollout_to_exec(rollout_path, out_path)` (L136-L164), `codex_capability_trace(rollout_path, out_path)` (L167-L198), `codex_prompt_count(rollout_path)` (L201-L204), `_turn_starts(rollout_path)` (L207-L215), `codex_session_meta(rollout_path)` (L219-L235), `codex_session_usage(rollout_path)` (L238-L273)
-- **`tokeneconomizer/trace/copilot.py`** (162L) — The GitHub Copilot CLI's session log: tool calls, usage, prompt-turns, MCP servers.
+- **`tokenopt/trace/copilot.py`** (162L) — The GitHub Copilot CLI's session log: tool calls, usage, prompt-turns, MCP servers.
   - Vars/Constants: `_COPILOT_EXIT_RE` L23
   - Symbols: `copilot_event_calls(lines)` (L26-L47), `copilot_session_cwd(lines)` (L50-L61), `copilot_session_meta(path)` (L64-L71), `copilot_session_usage(path)` (L74-L103), `copilot_turns(path)` (L106-L133), `copilot_prompt_count(path)` (L136-L138), `copilot_mcp_servers(env)` (L142-L153), `mcp_server_of(tool, servers)` (L156-L162)
-- **`tokeneconomizer/trace/jsonl.py`** (25L) — Reading a JSONL log line by line, skipping what does not parse.
+- **`tokenopt/trace/jsonl.py`** (25L) — Reading a JSONL log line by line, skipping what does not parse.
   - Symbols: `lines(path)` (L5-L14), `records(path)` (L17-L25)
-- **`tokeneconomizer/trace/opencode.py`** (170L) — opencode (anomalyco/opencode): a session exported as JSON.
+- **`tokenopt/trace/opencode.py`** (170L) — opencode (anomalyco/opencode): a session exported as JSON.
   - Symbols: `_load(path)` (L22-L35), `_role(msg)` (L38-L39), `_text(msg)` (L42-L46), `opencode_session_info(path)` (L49-L51), `opencode_prompt_count(path)` (L54-L56), `_usage(info)` (L59-L68), `opencode_session_to_claude(path, out_path)` (L71-L122), `opencode_session_usage(path)` (L125-L145), `opencode_run_reply(stdout)` (L148-L170)
-- **`tokeneconomizer/trace/pi.py`** (160L) — Pi (earendil-works/pi): a session stored as a TREE of JSONL entries.
+- **`tokenopt/trace/pi.py`** (160L) — Pi (earendil-works/pi): a session stored as a TREE of JSONL entries.
   - Symbols: `_pi_entries(path)` (L19-L20), `pi_session_header(path)` (L23-L28), `pi_active_branch(entries)` (L31-L42), `pi_prompt_count(path)` (L45-L48), `_pi_usage(u)` (L51-L58), `_pi_text(content)` (L61-L67), `pi_session_to_claude(path, out_path)` (L70-L113), `pi_json_reply(stdout)` (L116-L136), `pi_session_usage(path)` (L139-L160)
 
 ### Other Languages (JS/TS, Go, Rust, JVM, Swift, C/C++, Shell, SQL, etc.)
@@ -460,14 +460,14 @@ Jump directly with `read_file(Path, StartLine, EndLine)` using the line ranges b
 - **`plugin/antigravity/ui-src/build.mjs`** [JS/TS] (78L)
   - Imports: `esbuild`, `node:fs`, `node:path`
   - Vars/Constants: `res` L5, `js` L14, `html` L15, `outPath` L76
-- **`plugin/opencode/tokeneconomizer.ts`** [JS/TS] (488L)
+- **`plugin/opencode/tokenopt.ts`** [JS/TS] (488L)
   - Imports: `@opencode-ai/plugin`, `node:child_process`, `node:fs`, `node:os`, `node:path`, `node:url`
   - Vars/Constants: `HERE` L40, `SCRIPTS` L47, `HOOK_TIMEOUT_MS` L48, `truthy` L50, `disabled` L52, `mode` L55, `kind` L66, `childEnv` L70, `out` L76, `finish` L85, `timer` L93, `stateRoot` L125
   - Symbols/Components: `launch` L60, `hook` L73, `hookSync` L110, `exportSession` L132
-- **`plugin/pi/tokeneconomizer.ts`** [JS/TS] (237L)
+- **`plugin/pi/tokenopt.ts`** [JS/TS] (237L)
   - Imports: `@earendil-works/pi-coding-agent`, `node:child_process`, `node:path`, `node:url`
   - Vars/Constants: `HERE` L30, `SCRIPTS` L37, `HOOK_TIMEOUT_MS` L38, `SECTION` L39, `truthy` L41, `mode` L52, `out` L65, `timer` L78, `out` L101, `SOURCE` L117, `text` L135, `open` L145
-  - Symbols/Components: `launch` L46, `run` L57, `hook` L99, `notify` L111, `carriedSection` L134, `tokeneconomizer` L152
+  - Symbols/Components: `launch` L46, `run` L57, `hook` L99, `notify` L111, `carriedSection` L134, `tokenopt` L152
 - **`plugin/scripts/te`** [Shell] (24L)
   - Vars/Constants: `PYTHONUTF8` L10
 - **`plugin/scripts/te-hook`** [Shell] (28L)
@@ -481,7 +481,7 @@ Jump directly with `read_file(Path, StartLine, EndLine)` using the line ranges b
 - **`plugin/.claude-plugin/plugin.json`** (21L) — Keys: `name` L2, `displayName` L3, `version` L4, `description` L5, `author` L6, `repository` L9, `license` L10, `commands` L11, `keywords` L12
 - **`plugin/.codex-plugin/plugin.json`** (21L) — Keys: `name` L2, `version` L3, `description` L4, `author` L5, `repository` L8, `license` L9, `keywords` L10, `hooks` L19, `skills` L20
 - **`plugin/.github/plugin/plugin.json`** (21L) — Keys: `name` L2, `version` L3, `description` L4, `author` L5, `repository` L8, `license` L9, `keywords` L10, `commands` L19, `hooks` L20
-- **`plugin/antigravity/hooks.json`** (37L) — Keys: `tokeneconomizer` L2
+- **`plugin/antigravity/hooks.json`** (37L) — Keys: `tokenopt` L2
 - **`plugin/antigravity/mcp_config.json`** (8L) — Keys: `mcpServers` L2
 - **`plugin/antigravity/plugin.json`** (7L) — Keys: `name` L2, `author` L3, `repository` L6
 - **`plugin/antigravity/ui-src/package.json`** (15L) — Keys: `name` L2, `version` L3, `description` L4, `main` L5, `scripts` L6, `keywords` L9, `type` L10, `dependencies` L11
@@ -490,4 +490,4 @@ Jump directly with `read_file(Path, StartLine, EndLine)` using the line ranges b
 - **`plugin/hooks/hooks.json`** (71L) — Keys: `description` L2, `hooks` L3
 - **`plugin/package.json`** (22L) — Keys: `name` L2, `version` L3, `private` L4, `description` L5, `keywords` L6, `license` L12, `repository` L13, `pi` L14, `peerDependencies` L19
 - **`pyproject.toml`** (60L) — Keys: `build-system` L1, `project` L5, `project.scripts` L20, `project.optional-dependencies` L25, `tool.setuptools.packages.find` L47, `tool.pytest.ini_options` L54, `tool.setuptools.package-data` L58
-- **`tokeneconomizer/trace/claude_tool_catalog.json`** (26L) — Keys: `Agent` L2, `Bash` L3, `CronCreate` L4, `CronDelete` L5, `CronList` L6, `DesignSync` L7, `Edit` L8, `EnterWorktree` L9, `ExitWorktree` L10, `ListAgents` L11
+- **`tokenopt/trace/claude_tool_catalog.json`** (26L) — Keys: `Agent` L2, `Bash` L3, `CronCreate` L4, `CronDelete` L5, `CronList` L6, `DesignSync` L7, `Edit` L8, `EnterWorktree` L9, `ExitWorktree` L10, `ListAgents` L11

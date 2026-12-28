@@ -18,7 +18,7 @@ subclasses SwebenchAdapter and overrides exactly ONE method:
 tasks.jsonl schema (one JSON object per line, `init` + `task-1..task-20`):
   {"id": "init"|"task-N", "date": "...", "level": "easy|...", "description": "..."}
 
-The `projects/` tree is located by TOKENECONOMIZER_WEBBENCH_PROJECTS (a placeholder you set
+The `projects/` tree is located by TOKENOPT_WEBBENCH_PROJECTS (a placeholder you set
 to your Web-Bench checkout) or an explicit `projects_root=`.
 """
 import json
@@ -26,7 +26,7 @@ import os
 
 from .swebench import SwebenchAdapter, redact_gold_pointers
 
-PROJECTS_ROOT_ENV = "TOKENECONOMIZER_WEBBENCH_PROJECTS"
+PROJECTS_ROOT_ENV = "TOKENOPT_WEBBENCH_PROJECTS"
 
 
 class WebBenchAdapter(SwebenchAdapter):
@@ -35,7 +35,7 @@ class WebBenchAdapter(SwebenchAdapter):
     def __init__(self, project, projects_root=None):
         """`project` is the Web-Bench project name (= a stream, e.g. 'zustand', 'table').
         `projects_root` locates the `projects/` tree (defaults to the
-        TOKENECONOMIZER_WEBBENCH_PROJECTS env-var placeholder)."""
+        TOKENOPT_WEBBENCH_PROJECTS env-var placeholder)."""
         self.project = project
         self.projects_root = projects_root or os.environ.get(PROJECTS_ROOT_ENV)
 
@@ -50,7 +50,7 @@ class WebBenchAdapter(SwebenchAdapter):
         """Web-Bench projects are Node/npm workspaces: the same families, a different
         vocabulary (node/deno as interpreters, jest/vitest/playwright as runners, npm/yarn/
         pnpm as package tools)."""
-        from tokeneconomizer.microskills import NODE_WEB
+        from tokenopt.microskills import NODE_WEB
         return NODE_WEB
 
     def problem_statements(self):

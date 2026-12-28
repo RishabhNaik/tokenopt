@@ -1,5 +1,5 @@
 #!/bin/sh
-# TokenEconomizer command line (`te status`, `te toolprune show`, `te config`, ...).
+# TokenOpt command line (`te status`, `te toolprune show`, `te config`, ...).
 # Windows (Git Bash): see te-hook for the backslashes in $0 and the Microsoft Store alias.
 self=$0
 if [ "${OS:-}" = Windows_NT ]; then

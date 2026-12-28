@@ -18,7 +18,7 @@ How tool pruning (see the [main README](../../README.md)) decides what to drop, 
   prompt-and-session evidence above (three times as long for image/media).
 
 This package decides *what* to drop. Writing the decision into an agent's own settings file is
-the plugin's job (`tokeneconomizer/plugin/denylist.py`): by itself under `toolprune=auto` (the
+the plugin's job (`tokenopt/plugin/denylist.py`): by itself under `toolprune=auto` (the
 default), once the repository's sessions have been idle `toolprune_quiet_minutes`, or on
 `toolprune apply` under `propose`; either way it takes effect from the next session.
 

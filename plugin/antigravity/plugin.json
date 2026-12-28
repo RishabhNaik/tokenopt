@@ -1,7 +1,7 @@
 {
-  "name": "tokeneconomizer",
+  "name": "tokenopt",
   "author": {
-    "name": "TokenEconomizer authors"
+    "name": "TokenOpt authors"
   },
-  "repository": "https://github.com/microsoft/TokenEconomizer"
+  "repository": "https://github.com/microsoft/TokenOpt"
 }

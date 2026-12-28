@@ -8,9 +8,9 @@ cost nothing (`opt_tokens == 0`).
 import json
 import os
 
-from tokeneconomizer.microskills import EnvFactsDistiller, PrefixStage
-from tokeneconomizer.microskills import envfacts as ef, observe
-from tokeneconomizer.config import InjectionConfig
+from tokenopt.microskills import EnvFactsDistiller, PrefixStage
+from tokenopt.microskills import envfacts as ef, observe
+from tokenopt.config import InjectionConfig
 from fixtures import write_codex_transcript, write_claude_transcript
 
 BASE = "/opt/env/base/bin/python"
@@ -351,7 +351,7 @@ def test_the_classifier_sees_through_rtks_command_prefix():
     """An agent told to type `rtk pytest`, `rtk git status`, `rtk proxy <cmd>` must still be
     read as running the tests, fetching, querying the repository. Pinned as bare == prefixed,
     so a new wrapper spelling has to be added to trace.RTK_PREFIX_RE and nowhere else."""
-    from tokeneconomizer.trace import strip_rtk_prefix
+    from tokenopt.trace import strip_rtk_prefix
     cases = ("python -m pytest tests/ -q", "pytest -q", "bin/test sympy/x.py", "K=1 pytest -q",
              "pip install foo", "curl https://x", "git status", "rg -n foo src")
     for bare in cases:

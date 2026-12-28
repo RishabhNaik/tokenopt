@@ -89,7 +89,7 @@ SWEEP_ARMS_WEBBENCH_OUT_OF_SCOPE = ("inject-only", "untool-only", "spiral-only-w
 # commands. te_harness.webbench.WEBBENCH_SCAFFOLDS is the runner-side twin of this set.
 #
 # The other two do not:
-#   repomap -- its generator walks `*.py` (tokeneconomizer/plugin/repomap_gen.py) and a Web-Bench
+#   repomap -- its generator walks `*.py` (tokenopt/plugin/repomap_gen.py) and a Web-Bench
 #              project is TypeScript/JavaScript, so the map would come back empty. Needs a
 #              language change, not a wiring change.
 #   serena  -- an MCP navigation server for a codebase. Web-Bench hands the agent a file

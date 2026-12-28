@@ -1,13 +1,13 @@
-"""te_harness — the Layer-2 task-execution harness for TokenEconomizer.
+"""te_harness — the Layer-2 task-execution harness for TokenOpt.
 
 This is the reference implementation of `te_bench.runner.AgentRunner`: the Docker- /
 CLI- / credential-heavy machinery that sits BELOW that seam, and the one that produced every
 published row. It is the harness the results are reproducible with, not a requirement of the
 method -- the economizer above the seam never learns which harness it is talking to.
 
-It is a SIBLING package of `tokeneconomizer`, not a submodule of it, and is excluded from
+It is a SIBLING package of `tokenopt`, not a submodule of it, and is excluded from
 the distributed wheel (see pyproject.toml). That boundary is what keeps the core's
-stdlib-only guarantee structural rather than a convention: `import tokeneconomizer` cannot
+stdlib-only guarantee structural rather than a convention: `import tokenopt` cannot
 reach Docker or an agent CLI because the code that shells out to them is not under it.
 (This package happens to be stdlib-only at import time too -- the official SWE-bench grader
 is imported lazily in `swebench._import_swebench` -- so nothing here adds an install-time
@@ -28,7 +28,7 @@ agent would produce plausible rows under the wrong name. Setup: experiments/READ
 import os as _os
 import sys as _sys
 
-# The shared core, `tokeneconomizer`, lives at the repository root, one level above
+# The shared core, `tokenopt`, lives at the repository root, one level above
 # experiments/. Appended rather than prepended, so an installed core (`pip install -e .`)
 # still wins; this only covers `python -m te_harness....` run from experiments/ on a clone.
 _ROOT = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))

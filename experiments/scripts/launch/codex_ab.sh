@@ -31,7 +31,7 @@
 # Usage:
 #   ARM=codex-untool REPOS="pydata/xarray" SEEDS="0" \
 #   RUNNER=te_harness.swebench:make_runner \
-#   TOKENECONOMIZER_SWEBENCH_TASKS=/path/tasks.json TOKENECONOMIZER_RESULTS=/path/results \
+#   TOKENOPT_SWEBENCH_TASKS=/path/tasks.json TOKENOPT_RESULTS=/path/results \
 #     bash scripts/launch/codex_ab.sh
 #
 # Env:
@@ -56,7 +56,7 @@
 #   SEEDS   space-separated seeds                        (default "0 1 2")
 #   LIMIT   cap tasks per (repo,seed), 0 = all           (default 0)
 #   RUNNER  'stub' or 'module:factory'                   (default stub)
-#   TASKS_FILE  task-spec JSON (default TOKENECONOMIZER_SWEBENCH_TASKS)
+#   TASKS_FILE  task-spec JSON (default TOKENOPT_SWEBENCH_TASKS)
 #   WORKLOAD  workload manifest, or 'none'               (default workloads/swebench.json)
 #   DETACH    1 = run in the background (default), 0 = foreground
 #   SKIP_DONE 1 = skip a cell that already holds its full row count (default 1), so a lane
@@ -65,8 +65,8 @@
 #   ON_FAIL   continue | abort  (default continue: one bad cell must not take a 360-cell
 #             lane with it; the lane still exits nonzero and lists the failures)
 #   DRYRUN    1 = print the cells and exit without running anything
-#   TE_LOG    log path when detached (default $TOKENECONOMIZER_RESULTS/logs/<tag>__<ts>.log)
-#   TOKENECONOMIZER_RESULTS  results root                (default ./results)
+#   TE_LOG    log path when detached (default $TOKENOPT_RESULTS/logs/<tag>__<ts>.log)
+#   TOKENOPT_RESULTS  results root                (default ./results)
 #   TE_FLEET_CPUS  CPU budget for EVERY lane's task containers together, in cores
 #                  (default 16; 0/none = do not enforce). Written once, at launch, onto the
 #                  cgroup every rootless-docker container scope shares, so it also binds
@@ -140,13 +140,13 @@ te_check_routing "$AGENT"
 
 DOMAIN="${DOMAIN:-swebench}"
 case "$DOMAIN" in
-  swebench) DOMAIN_TASKS="${TOKENECONOMIZER_SWEBENCH_TASKS:-}" ;;
-  webbench) DOMAIN_TASKS="${TOKENECONOMIZER_WEBBENCH_TASKS:-}" ;;
+  swebench) DOMAIN_TASKS="${TOKENOPT_SWEBENCH_TASKS:-}" ;;
+  webbench) DOMAIN_TASKS="${TOKENOPT_WEBBENCH_TASKS:-}" ;;
   *) echo "!! DOMAIN must be swebench|webbench (got '$DOMAIN')" >&2; exit 2 ;;
 esac
 TASKS_FILE="${TASKS_FILE:-$DOMAIN_TASKS}"
 if [[ -z "$TASKS_FILE" ]]; then
-  echo "!! no task-spec JSON: set TASKS_FILE or TOKENECONOMIZER_${DOMAIN^^}_TASKS" >&2
+  echo "!! no task-spec JSON: set TASKS_FILE or TOKENOPT_${DOMAIN^^}_TASKS" >&2
   exit 2
 fi
 # The runner must match the domain: a swebench factory on a webbench task list would run the
@@ -174,7 +174,7 @@ if [[ -z "$REPOS" ]]; then
   REPOS="$("$PY" "$HERE/../sweep_plan.py" --domain "$DOMAIN" --workload "$WORKLOAD" --format counts | cut -f1 | tr '\n' ' ')"
 fi
 
-RESULTS_ROOT="${TOKENECONOMIZER_RESULTS:-$REPO_ROOT/results}"
+RESULTS_ROOT="${TOKENOPT_RESULTS:-$REPO_ROOT/results}"
 # codex_<domain>_<model-tag>. The MODEL is part of the cost basis, so it belongs in the
 # tree name -- otherwise two models' lanes share a tree and aggregate.py averages two bases.
 MODEL_TAG="$(te_model_tag "$MODEL")"

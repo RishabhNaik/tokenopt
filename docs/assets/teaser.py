@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The teaser: TokenEconomizer's title card, how it trims the waste of a repository's sessions, and
+"""The teaser: TokenOpt's title card, how it trims the waste of a repository's sessions, and
 the paper's headline results.
 
     python docs/assets/teaser.py --plex FONTS             # the README's: teaser.gif and teaser.png
@@ -17,8 +17,8 @@ Title    the page hero's two-tone name, the paper's subtitle, the three mechanis
          project page's SVGs, rasterized with a transparent background, as Pillow draws no SVG).
 Method   a sketch, not a measurement: six made-up sessions, alike, each a bar of the work itself
          and three kinds of waste, named beside the first bar, under a dashed line at what a
-         session costs without TokenEconomizer. Sessions, not tasks: the plugin learns from each
-         finished session, however many tasks it held. On the right, what TokenEconomizer has
+         session costs without TokenOpt. Sessions, not tasks: the plugin learns from each
+         finished session, however many tasks it held. On the right, what TokenOpt has
          learned: sessions 1-3 each fly into it and teach it one mechanism, with a plain example;
          in the next session that waste shrinks while its card lights up, and the last sessions
          start lean. No number in it comes from a run (runs stay out of the repository); the
@@ -76,7 +76,7 @@ class Look:
     s3_light: str
     work: str
     fonts: dict             # style -> font file
-    accent: str = "#285E9F"     # the page's accent, and TokenEconomizer's mark in its charts
+    accent: str = "#285E9F"     # the page's accent, and TokenOpt's mark in its charts
     accent_soft: str = "#E5EDF7"
     good: str = "#2B7149"       # the page's green, for Pass@1 that went up
     dropped_fc: str = "#EDEFF1"
@@ -110,7 +110,7 @@ L = None                    # the look being drawn; main() sets it, with the fon
 
 
 # ---- the sessions ---------------------------------------------------------------------------
-# Every session does the same work, and wastes the same three things until TokenEconomizer has
+# Every session does the same work, and wastes the same three things until TokenOpt has
 # learned how not to: cost units, the full amount and what is left once it has.
 N = 6
 WORK = 160
@@ -146,10 +146,10 @@ BAR_W = 46
 BASE_Y = 528                                # the bars' baseline
 UNIT = 1.52                                 # pixels per cost unit
 SESSION_Y = 550
-FULL_Y = BASE_Y - (WORK + sum(FULL.values())) * UNIT     # a session without TokenEconomizer
+FULL_Y = BASE_Y - (WORK + sum(FULL.values())) * UNIT     # a session without TokenOpt
 LEAN_Y = BASE_Y - (WORK + sum(LEFT.values())) * UNIT
 
-PX0, PX1, PY0, PY1 = 704, 1088, 24, 576     # TokenEconomizer's panel
+PX0, PX1, PY0, PY1 = 704, 1088, 24, 576     # TokenOpt's panel
 CARD_X0, CARD_X1 = 720, 1072
 CARD_TOP = {"facts": 112, "prune": 266, "guard": 420}
 CARD_H = 140
@@ -229,7 +229,7 @@ def rgb(color):
 
 
 def amount(m, i, f):
-    """What session i spends on waste m at frame f: all of it until TokenEconomizer has learned
+    """What session i spends on waste m at frame f: all of it until TokenOpt has learned
     from an earlier session, shrinking in the first session after, and what is left from then on."""
     after = LEARNED_AFTER[m]
     if after >= i:
@@ -375,7 +375,7 @@ def draw_static(p):
     assert CX0 + p.width(title, 22, "bold") <= CX1, "the title outgrows the chart"
     p.line([(BX0 - 8, BASE_Y), (CX1, BASE_Y)], L.faint, 1.4)
     p.rect((PX0, PY0, PX1, PY1), L.panel, L.line, 1.6, radius=14)
-    p.text((CARD_X0 + 4, 56), "TokenEconomizer", 20, L.ink, "bold")
+    p.text((CARD_X0 + 4, 56), "TokenOpt", 20, L.ink, "bold")
     p.text((CARD_X0 + 4, 82), "learns from each finished session", 15, L.muted)
     p.line([(CARD_X0, 100), (CARD_X1, 100)], L.line, 1.2)
 
@@ -433,13 +433,13 @@ def draw_names(p, segs, shown):
 
 
 def draw_without(p, f):
-    """The dashed line at a session's full cost, drawn when TokenEconomizer first trims one."""
+    """The dashed line at a session's full cost, drawn when TokenOpt first trims one."""
     if f < AT["trim", 2]:
         return
     x0 = col_x(1) + BAR_W / 2 + 6
     end = x0 + (CX1 - x0) * ease_out(progress(f, AT["trim", 2], LINE))
     p.dashed((x0, FULL_Y), (end, FULL_Y), L.muted, 1.3)
-    label = "without TokenEconomizer"
+    label = "without TokenOpt"
     p.text((CX1, FULL_Y - 13), label, 14, L.muted, "italic", anchor="rm",
            alpha=progress(f, AT["trim", 2] + LINE - 4, 8))
 
@@ -662,7 +662,7 @@ def draw_results(p, f):
                alpha=ease_out(progress(f, 46 + 4 * n, 10)))
     assert BAR_X1 + 10 + p.width("30.9%", 15, "bold") <= W - 62 - p.width("+0.0", 15, "bold") - 24
     a, _ = rise(f, 64)
-    p.text((W / 2, 582), "arXiv 2610.22732   ·   tokeneconomizer.github.io", 14, L.muted,
+    p.text((W / 2, 582), "arXiv 2610.22732   ·   tokenopt.github.io", 14, L.muted,
            anchor="mm", alpha=a)
 
 

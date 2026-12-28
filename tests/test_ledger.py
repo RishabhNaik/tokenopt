@@ -1,6 +1,6 @@
 """Ledger: overhead(), effective_exec(), and the CostLedger accumulator."""
-from tokeneconomizer import ledger
-from tokeneconomizer.ledger import CostLedger, OVERHEAD_KEYS
+from tokenopt import ledger
+from tokenopt.ledger import CostLedger, OVERHEAD_KEYS
 
 
 def test_overhead_sums_only_known_keys():

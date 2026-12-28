@@ -1,6 +1,6 @@
 """`LiveAdapter`: the DomainAdapter for a real repository in a real session.
 
-The mechanisms read their domain only through a DomainAdapter (`tokeneconomizer.domain`), so running
+The mechanisms read their domain only through a DomainAdapter (`tokenopt.domain`), so running
 `PrefixStage` and `ToolingStage` on live sessions needs no mechanism edit -- only an adapter whose
 answers fit an interactive session instead of a sealed benchmark task:
 

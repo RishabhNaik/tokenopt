@@ -2,7 +2,7 @@
 """Write the SWE-bench files the harness reads, for the 277 evaluated tasks.
 
     swebench_tasks.json     {instance_id, repo, problem_statement} per task: the driver's task
-                            list ($TOKENECONOMIZER_SWEBENCH_TASKS)
+                            list ($TOKENOPT_SWEBENCH_TASKS)
     swebench_grading.json   instance_id -> the fields the official grader needs
                             ($TE_SWEBENCH_GRADING)
     image_tags.txt          the Docker image of each task, one per line, to `docker pull`

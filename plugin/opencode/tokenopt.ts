@@ -1,5 +1,5 @@
 /**
- * TokenEconomizer for opencode (anomalyco/opencode).
+ * TokenOpt for opencode (anomalyco/opencode).
  *
  * opencode has no hook protocol -- plugins are functions that return hooks -- so this plugin
  * speaks the one the Claude Code, Codex and Pi integrations use, on opencode's behalf: every
@@ -123,7 +123,7 @@ function hookSync(payload: Record<string, unknown>) {
 }
 
 const stateRoot = () =>
-  resolve(process.env.TOKENECONOMIZER_HOME || join(homedir(), ".tokeneconomizer"));
+  resolve(process.env.TOKENOPT_HOME || join(homedir(), ".tokenopt"));
 
 /** The session so far, as the JSON the fold reads (`trace/opencode.py`), from `opencode export`.
  * A child process rather than the plugin client: `opencode run` exits as soon as its turn goes
@@ -152,7 +152,7 @@ function exportSession(sessionID: string, cwd: string): string {
   }
 }
 
-const TokenEconomizer: Plugin = async ({ client, directory }) => {
+const TokenOpt: Plugin = async ({ client, directory }) => {
   const manuals = new Map<string, string>();
   const prompts = new Map<string, number>();
   const turns = new Map<string, string>();
@@ -485,4 +485,4 @@ const setupV2 = async (ctx: any) => {
 };
 
 // One default export for both: v1 reads `server`, v2 reads `setup`.
-export default { id: "tokeneconomizer", server: TokenEconomizer, setup: setupV2 };
+export default { id: "tokenopt", server: TokenOpt, setup: setupV2 };

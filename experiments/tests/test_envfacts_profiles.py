@@ -2,10 +2,10 @@
 proposer, and the arms that carry each profile."""
 import os
 
-from tokeneconomizer.microskills import envfacts as ef, observe
-from tokeneconomizer.microskills import ComposedDistiller, PrefixStage
+from tokenopt.microskills import envfacts as ef, observe
+from tokenopt.microskills import ComposedDistiller, PrefixStage
 from te_bench import mechanism_arms as ci
-from tokeneconomizer.config import InjectionConfig, needs_optimizer
+from tokenopt.config import InjectionConfig, needs_optimizer
 from te_bench.adapters.swebench import SwebenchAdapter
 from fixtures import write_codex_transcript
 

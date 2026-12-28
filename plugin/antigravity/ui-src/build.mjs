@@ -17,7 +17,7 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>TokenEconomizer</title>
+<title>TokenOpt</title>
 <style>
   * { box-sizing: border-box; }
   body {
@@ -67,7 +67,7 @@ const html = `<!doctype html>
 </style>
 </head>
 <body>
-<div id="app"><div class="empty">Connecting to TokenEconomizer…</div></div>
+<div id="app"><div class="empty">Connecting to TokenOpt…</div></div>
 <script>${js}</script>
 </body>
 </html>

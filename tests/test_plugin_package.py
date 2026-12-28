@@ -40,7 +40,7 @@ def test_manifests_agree_on_identity():
     # Copilot reads `.github/plugin/plugin.json` in preference to `.claude-plugin/` (verified on
     # 1.0.83: only the hooks it names ran), which is how it gets a hook file of its own.
     copilot = _json(PLUGIN, ".github", "plugin", "plugin.json")
-    assert claude["name"] == codex["name"] == copilot["name"] == "tokeneconomizer"
+    assert claude["name"] == codex["name"] == copilot["name"] == "tokenopt"
     assert claude["version"] == codex["version"] == copilot["version"]
     assert codex["hooks"] == "./hooks/codex-hooks.json"
     assert copilot["hooks"] == "hooks/copilot-hooks.json"
@@ -72,7 +72,7 @@ def test_hook_files_run_the_launcher_on_every_event(name, host):
 
 def test_marketplace_lists_the_plugin_directory():
     m = _json(REPO, ".claude-plugin", "marketplace.json")
-    entry = {p["name"]: p for p in m["plugins"]}["tokeneconomizer"]
+    entry = {p["name"]: p for p in m["plugins"]}["tokenopt"]
     assert entry["source"] == "./plugin"
     assert os.path.isdir(os.path.join(REPO, entry["source"], ".claude-plugin"))
 
@@ -96,7 +96,7 @@ WINDOWS_ENV = ("OS", "SYSTEMROOT", "SYSTEMDRIVE", "WINDIR", "COMSPEC", "PATHEXT"
 
 def _hook_env(tmp_path, **extra):
     env = {k: os.environ[k] for k in WINDOWS_ENV if os.name == "nt" and k in os.environ}
-    env.update({"PATH": os.environ.get("PATH", ""), "TOKENECONOMIZER_HOME": str(tmp_path / "home"),
+    env.update({"PATH": os.environ.get("PATH", ""), "TOKENOPT_HOME": str(tmp_path / "home"),
                 "GIT_CEILING_DIRECTORIES": str(tmp_path), "TE_FOLD_SYNC": "1"})
     env.update(extra)
     return env
@@ -138,17 +138,17 @@ def test_the_bundle_runs_without_a_checkout(tmp_path):
     out = tmp_path / "market"
     subprocess.run([sys.executable, os.path.join(REPO, "scripts", "build_plugin.py"),
                     "--out", str(out)], check=True, capture_output=True)
-    bundle = out / "tokeneconomizer"
-    assert (bundle / "lib" / "tokeneconomizer" / "plugin" / "hook.py").exists()
+    bundle = out / "tokenopt"
+    assert (bundle / "lib" / "tokenopt" / "plugin" / "hook.py").exists()
     assert not (bundle / "lib" / "te_live").exists()
     assert (bundle / ".github" / "plugin" / "plugin.json").exists()
     assert (bundle / "hooks" / "copilot-hooks.json").exists()
-    assert (bundle / "lib" / "tokeneconomizer" / "__init__.py").exists()
+    assert (bundle / "lib" / "tokenopt" / "__init__.py").exists()
     assert not (bundle / "lib" / "te_harness").exists()
     assert not (bundle / "lib" / "te_bench").exists()
     assert not list(bundle.rglob("__pycache__"))
     m = json.loads((out / ".claude-plugin" / "marketplace.json").read_text())
-    assert m["plugins"][0]["source"] == "./tokeneconomizer"
+    assert m["plugins"][0]["source"] == "./tokenopt"
     work = tmp_path / "work"
     work.mkdir()
     # Run the bundled launcher with the core reachable ONLY through the bundle's lib/.
@@ -188,7 +188,7 @@ def _imports(path):
 
 
 def _core_files():
-    pkg = os.path.join(REPO, "tokeneconomizer")
+    pkg = os.path.join(REPO, "tokenopt")
     for name in CORE_MODULES + ("__init__.py",):
         yield os.path.join(pkg, name), 0
     for sub in MECHANISMS:
@@ -203,15 +203,15 @@ def test_the_mechanisms_never_import_the_plugin_runtime():
     for path, depth in _core_files():
         for mod, level in _imports(path):
             if level == 0:
-                assert not mod.startswith("tokeneconomizer.plugin"), f"{path} imports {mod}"
+                assert not mod.startswith("tokenopt.plugin"), f"{path} imports {mod}"
             else:
                 # `from ..plugin import x` inside a subpackage, `from .plugin` at the top level
                 parts = mod.split(".")
                 reaches_top = level == depth + 1
                 assert not (reaches_top and parts[0] == "plugin"), f"{path} imports .{mod}"
-    probe = ("import sys, tokeneconomizer, tokeneconomizer.domain, tokeneconomizer.stage\n"
-             + "".join(f"import tokeneconomizer.{m}\n" for m in MECHANISMS)
-             + "print(sorted(m for m in sys.modules if m.startswith('tokeneconomizer.plugin') "
+    probe = ("import sys, tokenopt, tokenopt.domain, tokenopt.stage\n"
+             + "".join(f"import tokenopt.{m}\n" for m in MECHANISMS)
+             + "print(sorted(m for m in sys.modules if m.startswith('tokenopt.plugin') "
                "or m.split('.')[0] in ('te_bench', 'te_harness', 'te_live')))")
     out = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True, cwd=REPO)
     assert out.stdout.strip() == "[]", out.stdout + out.stderr
@@ -221,7 +221,7 @@ def test_the_plugin_ships_and_loads_no_benchmark_code():
     """The benchmark adapters, the facade, the workloads, the baselines and the benchmark-only
     controllers live with the experiments (`experiments/te_bench/`). The plugin's library is the
     package alone, and running every part of the plugin loads none of them."""
-    shipped = os.path.join(REPO, "tokeneconomizer")       # what lib/ links (below)
+    shipped = os.path.join(REPO, "tokenopt")       # what lib/ links (below)
     assert sorted(n for n in os.listdir(shipped)
                   if os.path.isdir(os.path.join(shipped, n)) and n != "__pycache__") == sorted(
         MECHANISMS + ("plugin",))
@@ -232,7 +232,7 @@ def test_the_plugin_ships_and_loads_no_benchmark_code():
         assert not any(gone in files for _, _, files in os.walk(shipped)), gone
     mods = ("hook", "controller", "fold", "cli", "denylist", "toolcheck", "repomap",
             "sidecall", "judge", "probe")
-    probe = ("import sys\n" + "".join(f"import tokeneconomizer.plugin.{m}\n" for m in mods)
+    probe = ("import sys\n" + "".join(f"import tokenopt.plugin.{m}\n" for m in mods)
              + "print(sorted({m.split('.')[0] for m in sys.modules} "
                "& {'te_bench', 'te_harness', 'te_live'}))")
     out = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True, cwd=REPO)
@@ -240,7 +240,7 @@ def test_the_plugin_ships_and_loads_no_benchmark_code():
 
 
 def test_the_package_is_stdlib_only_and_never_touches_the_benchmark_harness():
-    pkg = os.path.join(REPO, "tokeneconomizer")
+    pkg = os.path.join(REPO, "tokenopt")
     for top, _, files in os.walk(pkg):
         for name in sorted(files):
             # the repository-map generator runs as a subprocess under a Python that has aider;
@@ -256,7 +256,7 @@ def test_the_package_is_stdlib_only_and_never_touches_the_benchmark_harness():
                     f"{path} imports {mod}"
                 # tomllib: standard library from 3.11, imported behind an ImportError guard
                 assert root in sys.stdlib_module_names or root in (
-                    "tokeneconomizer", "tomllib"), f"{path} imports non-stdlib {mod}"
+                    "tokenopt", "tomllib"), f"{path} imports non-stdlib {mod}"
 
 
 def test_a_resumed_pi_conversation_keeps_the_section_it_carries():
@@ -267,19 +267,19 @@ def test_a_resumed_pi_conversation_keeps_the_section_it_carries():
     node = shutil.which("node")
     if not node:
         pytest.skip("node is not installed")
-    ext = os.path.join(PLUGIN, "pi", "tokeneconomizer.ts")
+    ext = os.path.join(PLUGIN, "pi", "tokenopt.ts")
     script = """
 const { pathToFileURL } = await import("node:url");      // Windows: a path is no import URL
 const { carriedSection } = await import(pathToFileURL(process.argv[1]).href);
 const sys = (sections) => ({ type: "message", message: { role: "system", sections } });
 const compact = (sections) => ({ type: "compaction", systemMessage: { sections } });
 const user = { type: "message", message: { role: "user" } };
-const facts = sys({ tokeneconomizer: "<tokeneconomizer>\\nFacts:\\n- one\\n</tokeneconomizer>" });
+const facts = sys({ tokenopt: "<tokenopt>\\nFacts:\\n- one\\n</tokenopt>" });
 console.log(JSON.stringify([
   carriedSection([]),
   carriedSection([facts, user]),
   carriedSection([facts, sys({ cwd: "<cwd>\\n/x\\n</cwd>" })]),
-  carriedSection([facts, sys({ tokeneconomizer: null })]),
+  carriedSection([facts, sys({ tokenopt: null })]),
   carriedSection([facts, compact({ cwd: "c" })]),
   carriedSection([compact(facts.message.sections)]),
 ]));
@@ -320,24 +320,24 @@ def test_the_plugin_directory_is_also_a_pi_package():
                    ("package-lock.json", "npm-shrinkwrap.json", "bun.lock", "bun.lockb"))
 
 
-@pytest.mark.skipif(not os.path.islink(os.path.join(PLUGIN, "lib", "tokeneconomizer")),
+@pytest.mark.skipif(not os.path.islink(os.path.join(PLUGIN, "lib", "tokenopt")),
                     reason="checkout without symlinks (Windows): see the known_marketplaces test")
 def test_the_plugin_carries_the_core_as_symlinks_an_install_copy_follows(tmp_path):
     """Claude Code installs a COPY of plugin/ into its cache, even from a local checkout, so the
     core must be reachable from inside plugin/."""
     import shutil
-    assert os.listdir(os.path.join(PLUGIN, "lib")) == ["tokeneconomizer"]
-    link = os.path.join(PLUGIN, "lib", "tokeneconomizer")
+    assert os.listdir(os.path.join(PLUGIN, "lib")) == ["tokenopt"]
+    link = os.path.join(PLUGIN, "lib", "tokenopt")
     assert os.path.islink(link)
     # Windows reports the target with its own separator
-    assert os.readlink(link).replace(os.sep, "/") == "../../tokeneconomizer"
+    assert os.readlink(link).replace(os.sep, "/") == "../../tokenopt"
     assert os.path.isfile(os.path.join(link, "plugin", "hook.py"))
     # What an install does: copy the directory, following links. The copy runs on its own.
-    copy = str(tmp_path / "cache" / "tokeneconomizer" / "0.1.0")
+    copy = str(tmp_path / "cache" / "tokenopt" / "0.1.0")
     shutil.copytree(PLUGIN, copy, symlinks=False,
                     ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     out = subprocess.run(SH + [os.path.join(copy, "scripts", "te"), "doctor"], capture_output=True,
-                         text=True, env=dict(os.environ, TOKENECONOMIZER_HOME=str(tmp_path / "h")),
+                         text=True, env=dict(os.environ, TOKENOPT_HOME=str(tmp_path / "h")),
                          timeout=60)
     assert out.returncode == 0 and "python" in out.stdout, out.stderr[-500:]
 
@@ -347,18 +347,18 @@ def test_a_codex_install_copy_finds_the_core_in_the_marketplace_it_came_from(tmp
     finds the core through the marketplace's `source` in Codex's config.toml."""
     import shutil
     home = tmp_path / "codex"
-    copy = home / "plugins" / "cache" / "tokeneconomizer" / "tokeneconomizer" / "0.1.0"
+    copy = home / "plugins" / "cache" / "tokenopt" / "tokenopt" / "0.1.0"
     shutil.copytree(PLUGIN, str(copy), symlinks=True,
                     ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "lib"))
     (copy / "lib").mkdir()
 
     def te(source):
         (home / "config.toml").write_text(
-            'check_for_update_on_startup = false\n\n[marketplaces.tokeneconomizer]\n'
+            'check_for_update_on_startup = false\n\n[marketplaces.tokenopt]\n'
             f'source_type = "local"\nsource = "{source}"\n')
         return subprocess.run(SH + [str(copy / "scripts" / "te"), "doctor"], capture_output=True,
                               text=True, timeout=60, cwd=str(tmp_path),
-                              env=dict(os.environ, TOKENECONOMIZER_HOME=str(tmp_path / "h"),
+                              env=dict(os.environ, TOKENOPT_HOME=str(tmp_path / "h"),
                                        TE_CORE_PATH="", PYTHONPATH=""))
     out = te(REPO)
     assert out.returncode == 0 and "python" in out.stdout, out.stderr[-500:]
@@ -369,32 +369,32 @@ def test_a_codex_install_copy_finds_the_core_in_the_marketplace_it_came_from(tmp
     # and Codex keeps its checkout under .tmp/marketplaces (seen on 0.153.1).
     (home / ".tmp" / "marketplaces").mkdir(parents=True)
     try:
-        os.symlink(REPO, str(home / ".tmp" / "marketplaces" / "tokeneconomizer"))
+        os.symlink(REPO, str(home / ".tmp" / "marketplaces" / "tokenopt"))
     except OSError:
         pytest.skip("symlinks need privileges on Windows")
-    out = te("https://github.com/microsoft/TokenEconomizer.git")
+    out = te("https://github.com/microsoft/TokenOpt.git")
     assert out.returncode == 0 and "python" in out.stdout, out.stderr[-500:]
 
 
 def test_a_claude_install_copy_without_symlinks_finds_the_core_in_its_marketplace(tmp_path):
-    """On a checkout without symlinks (Windows), `lib/tokeneconomizer` is a file holding the
+    """On a checkout without symlinks (Windows), `lib/tokenopt` is a file holding the
     link's target, and Claude Code's install copy (`~/.claude/plugins/cache/...`) carries that
     file, not the package. The copy finds the core through the marketplace Claude Code recorded
     in `plugins/known_marketplaces.json`."""
     home = tmp_path / "claude-home"
-    copy = home / "plugins" / "cache" / "tokeneconomizer" / "tokeneconomizer" / "0.1.0"
+    copy = home / "plugins" / "cache" / "tokenopt" / "tokenopt" / "0.1.0"
     shutil.copytree(PLUGIN, str(copy), symlinks=True,
                     ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "lib"))
     (copy / "lib").mkdir()
-    (copy / "lib" / "tokeneconomizer").write_text("../../tokeneconomizer")
+    (copy / "lib" / "tokenopt").write_text("../../tokenopt")
 
     def te(path):
         (home / "plugins" / "known_marketplaces.json").write_text(json.dumps(
-            {"tokeneconomizer": {"source": {"source": "directory", "path": path},
+            {"tokenopt": {"source": {"source": "directory", "path": path},
                                  "installLocation": path}}))
         return subprocess.run(SH + [str(copy / "scripts" / "te"), "doctor"], capture_output=True,
                               text=True, timeout=60, cwd=str(tmp_path),
-                              env=dict(os.environ, TOKENECONOMIZER_HOME=str(tmp_path / "h"),
+                              env=dict(os.environ, TOKENOPT_HOME=str(tmp_path / "h"),
                                        TE_CORE_PATH="", PYTHONPATH=""))
     out = te(REPO)
     assert out.returncode == 0 and "python" in out.stdout, out.stderr[-500:]
@@ -405,10 +405,10 @@ def test_a_claude_install_copy_without_symlinks_finds_the_core_in_its_marketplac
 def test_codex_gets_its_commands_as_plugin_skills_and_no_one_else_does():
     """Codex has no plugin slash commands; its plugins carry skills. Ours live outside `skills/`,
     which Claude Code and Copilot would load beside their slash commands. Codex lists a plugin's
-    skills under the plugin's name (0.163.0), so `status` is `$tokeneconomizer:status`, as the
-    slash command is `/tokeneconomizer:status`; each description names TokenEconomizer, which is
+    skills under the plugin's name (0.163.0), so `status` is `$tokenopt:status`, as the
+    slash command is `/tokenopt:status`; each description names TokenOpt, which is
     what a request in plain words, or a Codex that lists the bare name, matches on."""
-    from tokeneconomizer.plugin import cli
+    from tokenopt.plugin import cli
     manifest = _json(PLUGIN, ".codex-plugin", "plugin.json")
     assert manifest["skills"] == "./codex-skills"
     assert not os.path.exists(os.path.join(PLUGIN, "skills"))
@@ -419,16 +419,16 @@ def test_codex_gets_its_commands_as_plugin_skills_and_no_one_else_does():
     for name in names:
         text = open(os.path.join(root, name, "SKILL.md"), encoding="utf-8").read()
         assert text.startswith(f'---\nname: "{name}"\ndescription: >\n')
-        assert "TokenEconomizer" in text.split("\n")[3]
+        assert "TokenOpt" in text.split("\n")[3]
         cmd = re.search(r'bin/te" --host codex --cwd "\$\(pwd\)" (\w+)', text)
         assert cmd and cmd.group(1) in subcommands and cmd.group(1) == name
 
 
 def test_the_commands_keep_their_earlier_names(tmp_path, monkeypatch, capsys):
-    """`te facts` / `te untool` and `/tokeneconomizer:facts` / `:untool` were the names before
+    """`te facts` / `te untool` and `/tokenopt:facts` / `:untool` were the names before
     the mechanisms were renamed; they run exactly what `microskills` / `toolprune` run."""
-    from tokeneconomizer.plugin import cli
-    monkeypatch.setenv("TOKENECONOMIZER_HOME", str(tmp_path / "home"))
+    from tokenopt.plugin import cli
+    monkeypatch.setenv("TOKENOPT_HOME", str(tmp_path / "home"))
     work = tmp_path / "work"
     work.mkdir()
     for new, old in (("microskills", "facts"), ("toolprune", "untool")):
@@ -447,9 +447,9 @@ def test_the_commands_keep_their_earlier_names(tmp_path, monkeypatch, capsys):
 def test_toolprune_note_after_refresh_catalog(tmp_path, monkeypatch, capsys):
     """Right after `refresh-catalog`, the repository has not folded a session with the catalog
     yet; the note says so instead of asking for the command just run."""
-    from tokeneconomizer.plugin import cli
+    from tokenopt.plugin import cli
     home = tmp_path / "home"
-    monkeypatch.setenv("TOKENECONOMIZER_HOME", str(home))
+    monkeypatch.setenv("TOKENOPT_HOME", str(home))
     work = tmp_path / "work"
     work.mkdir()
     assert cli.main(["--cwd", str(work), "--host", "claude", "toolprune"]) == 0
@@ -472,7 +472,7 @@ def test_codex_sees_no_claude_format_commands_folder():
 
 
 def _shipped_python():
-    for top in ("tokeneconomizer", os.path.join("plugin", "scripts"), "scripts"):
+    for top in ("tokenopt", os.path.join("plugin", "scripts"), "scripts"):
         for root, _dirs, files in os.walk(os.path.join(REPO, top)):
             for name in sorted(files):
                 if name.endswith(".py"):

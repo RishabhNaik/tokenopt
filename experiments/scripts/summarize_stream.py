@@ -29,11 +29,11 @@ the legacy full-weight `tokens_total` instead.
 """
 import argparse, glob, json, os, sys
 
-# Import the vendored pricing table + the honest ledger from the tokeneconomizer package.
+# Import the vendored pricing table + the honest ledger from the tokenopt package.
 _EXPERIMENTS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [_EXPERIMENTS, os.path.dirname(_EXPERIMENTS)]  # te_harness; the core at the root
-from tokeneconomizer import ledger
-from tokeneconomizer import pricing
+from tokenopt import ledger
+from tokenopt import pricing
 
 
 def _num(x):
@@ -112,7 +112,7 @@ def summarize(path, raw=False, exclude_init=False):
         # is the paid live trace-judge; spiral_nudge_writer_tokens is the v6.1 targeted-nudge
         # writer. All are real mechanism-internal LLM cost that must be amortized into the
         # honest task cost. The overhead-key set is the SINGLE definition in
-        # tokeneconomizer.ledger.OVERHEAD_KEYS, shared with the emit path so the two never
+        # tokenopt.ledger.OVERHEAD_KEYS, shared with the emit path so the two never
         # drift; every key above, spiral_nudge_writer_tokens included, is summed.
         # BASIS: rows tagged mech_tokens_basis=="effective" carry cache-aware effective
         # tokens (same basis as exec) — sum directly. Legacy rows (no tag) carry RAW

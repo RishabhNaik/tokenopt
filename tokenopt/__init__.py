@@ -1,4 +1,4 @@
-"""TokenEconomizer: experience-driven black-box cost control for coding agents.
+"""TokenOpt: experience-driven black-box cost control for coding agents.
 
 The agent stays as it is (Claude Code, Codex, Copilot CLI, Pi). Three mechanisms read its
 finished sessions and change what the next ones pay for:

@@ -11,10 +11,10 @@ import subprocess
 
 import pytest
 
-from tokeneconomizer import trace
-from tokeneconomizer.plugin import config as live_config
-from tokeneconomizer.plugin import hosts, paths
-from tokeneconomizer.plugin.store import Store
+from tokenopt import trace
+from tokenopt.plugin import config as live_config
+from tokenopt.plugin import hosts, paths
+from tokenopt.plugin.store import Store
 
 
 # ---- repository identity ---------------------------------------------------------------
@@ -66,7 +66,7 @@ def test_a_directory_without_git_is_keyed_by_its_path(tmp_path, monkeypatch):
 
 
 def test_state_root_honours_the_environment(tmp_path):
-    assert paths.state_root({"TOKENECONOMIZER_HOME": str(tmp_path)}) == str(tmp_path)
+    assert paths.state_root({"TOKENOPT_HOME": str(tmp_path)}) == str(tmp_path)
 
 
 # ---- store and config ----------------------------------------------------------------------
@@ -208,7 +208,7 @@ def test_codex_usage_is_converted_as_the_harness_converts_it(tmp_path):
 def test_codex_capability_evidence_includes_the_models_own_exec_calls(tmp_path):
     """In code mode every tool call is one `exec` custom tool; `tools.view_image(` inside its
     input is image use, and only the capability trace carries it."""
-    from tokeneconomizer.toolprune import codex as cu
+    from tokenopt.toolprune import codex as cu
     src = _rollout(str(tmp_path / "rollout-x.jsonl"))
     with open(src, "a") as fh:
         fh.write(json.dumps({"type": "response_item", "payload": {
@@ -261,11 +261,11 @@ def test_from_a_plain_terminal_te_is_about_the_agent_that_last_worked_here(tmp_p
                                                                           capsys):
     """Seen with every non-Claude tester: `te status` from a terminal showed the empty Claude
     Code state of a repository only Codex (or Pi) had worked in."""
-    from tokeneconomizer.plugin import cli
-    from tokeneconomizer.plugin.paths import repo_identity, repo_state_dir
+    from tokenopt.plugin import cli
+    from tokenopt.plugin.paths import repo_identity, repo_state_dir
     for k in ("TE_HOST", "CLAUDECODE", "COPILOT_CLI"):
         monkeypatch.delenv(k, raising=False)
-    monkeypatch.setenv("TOKENECONOMIZER_HOME", str(tmp_path / "te"))
+    monkeypatch.setenv("TOKENOPT_HOME", str(tmp_path / "te"))
     work = tmp_path / "work"
     work.mkdir()
     assert cli._recent_host(str(work)) is None
@@ -425,7 +425,7 @@ def test_a_pi_call_into_the_session_directory_is_the_plain_form(tmp_path):
     """Pi starts every command afresh in the session's directory, so `cd <that dir> && tox`
     is the same form as `tox`. Without a cwd per call it was learned as a second form, with the
     absolute path in the claim, and the two split one fact's evidence."""
-    from tokeneconomizer.microskills.observe import PYTHON_GIT, observe_task
+    from tokenopt.microskills.observe import PYTHON_GIT, observe_task
     src = str(tmp_path / "s.jsonl")
     _pi_session(src, cwd="/w/repo")
     lines = [json.loads(l) for l in open(src)]
@@ -544,7 +544,7 @@ def test_an_opencode_run_reply_is_read_from_its_json_events():
 
 
 def test_the_opencode_side_call_denies_tools_and_deletes_its_session(monkeypatch):
-    from tokeneconomizer.plugin import sidecall
+    from tokenopt.plugin import sidecall
     seen = []
 
     def fake_run(cmd, **kw):
@@ -567,7 +567,7 @@ def test_the_opencode_side_call_denies_tools_and_deletes_its_session(monkeypatch
 
 
 def test_the_opencode_side_call_adds_only_the_flags_its_cli_lists(monkeypatch):
-    from tokeneconomizer.plugin import sidecall
+    from tokenopt.plugin import sidecall
     monkeypatch.setattr(sidecall.subprocess, "run", lambda cmd, **kw: subprocess.CompletedProcess(
         cmd, 0, "  --format  json\n", ""))
     sidecall._OC_FLAGS.clear()
@@ -576,8 +576,8 @@ def test_the_opencode_side_call_adds_only_the_flags_its_cli_lists(monkeypatch):
 
 
 # ---- the guard sees edits made through the shell ---------------------------------------------
-from tokeneconomizer import loopguard as guard  # noqa: E402
-from tokeneconomizer.loopguard import turn  # noqa: E402
+from tokenopt import loopguard as guard  # noqa: E402
+from tokenopt.loopguard import turn  # noqa: E402
 
 
 @pytest.mark.parametrize("cmd,want", [
@@ -764,7 +764,7 @@ def test_copilot_logs_read_through_the_existing_trace_seam(tmp_path):
 def test_a_copilot_call_into_the_session_directory_is_the_plain_form(tmp_path):
     """Copilot's models type `cd <repo> && ` before every command: `cd /w/repo && python -m
     unittest` is the same form as the bare one."""
-    from tokeneconomizer.microskills.observe import PYTHON_GIT, observe_task
+    from tokenopt.microskills.observe import PYTHON_GIT, observe_task
     p = copilot_events(str(tmp_path / "s" / "events.jsonl"), [
         ("bash", {"command": "cd /w/repo && pytest -q"},
          "bash: pytest: command not found\n<shellId: 0 completed with exit code 127>", False),
@@ -805,7 +805,7 @@ def test_copilot_tools_are_grouped_by_mcp_server(tmp_path):
 def test_a_copilot_side_call_is_a_bare_completion_priced_from_its_own_log(tmp_path,
                                                                           monkeypatch):
     import subprocess
-    from tokeneconomizer.plugin import sidecall
+    from tokenopt.plugin import sidecall
     monkeypatch.setenv("COPILOT_HOME", str(tmp_path / "cp"))
     copilot_events(str(tmp_path / "cp" / "session-state" / "side1" / "events.jsonl"), [])
     seen = {}
@@ -836,8 +836,8 @@ def test_a_side_call_with_no_reply_is_noted_and_keeps_to_a_bare_completion(tmp_p
     """Under Copilot's BYOK the provider's variables do not reach the hooks, so a side call can
     run signed out and answer nothing: that is noted, and the call stays a bare completion."""
     import subprocess
-    from tokeneconomizer.plugin import sidecall
-    monkeypatch.setenv("TOKENECONOMIZER_HOME", str(tmp_path / "te"))
+    from tokenopt.plugin import sidecall
+    monkeypatch.setenv("TOKENOPT_HOME", str(tmp_path / "te"))
     home = tmp_path / "cp"
     home.mkdir()
     (home / "mcp-config.json").write_text(json.dumps({"mcpServers": {"acme-db": {}}}))
@@ -859,7 +859,7 @@ def test_a_side_call_with_no_reply_is_noted_and_keeps_to_a_bare_completion(tmp_p
 
 def test_claude_side_calls_stay_out_of_the_persons_history_where_the_cli_allows(monkeypatch):
     import subprocess
-    from tokeneconomizer.plugin import sidecall
+    from tokenopt.plugin import sidecall
     helps = {"new": "  --no-session-persistence   Disable session persistence", "old": "  -p"}
     monkeypatch.setattr(sidecall.subprocess, "run", lambda cmd, **kw: subprocess.CompletedProcess(
         cmd, 0, stdout=helps[cmd[0]], stderr=""))
@@ -901,7 +901,7 @@ def test_a_pi_reply_is_read_from_its_json_run():
 @pytest.mark.real_sidecalls
 def test_a_pi_side_call_is_a_bare_run_on_the_persons_own_pi(monkeypatch):
     import subprocess
-    from tokeneconomizer.plugin import sidecall
+    from tokenopt.plugin import sidecall
     calls = []
 
     def fake_run(cmd, **kw):
@@ -929,7 +929,7 @@ def test_a_pi_side_call_is_a_bare_run_on_the_persons_own_pi(monkeypatch):
 
 def test_a_copilot_notice_is_a_progress_line_before_the_hook_output():
     import io
-    from tokeneconomizer.plugin import hook
+    from tokenopt.plugin import hook
     out = io.StringIO()
     hook.main([], io.StringIO("{}"), out, {"TE_DISABLE": "1"})
     assert out.getvalue() == "{}\n"
@@ -945,7 +945,7 @@ def test_a_copilot_notice_is_a_progress_line_before_the_hook_output():
 
 
 def test_copilot_side_calls_name_a_model_a_byok_provider_can_serve():
-    from tokeneconomizer.plugin.sidecall import copilot_model
+    from tokenopt.plugin.sidecall import copilot_model
     byok = {"COPILOT_PROVIDER_BASE_URL": "https://api.anthropic.com",
             "COPILOT_PROVIDER_TYPE": "anthropic"}
     # `auto` is the subscription's router; a BYOK provider has none, and the call answered nothing
@@ -963,7 +963,7 @@ def test_copilot_side_calls_name_a_model_a_byok_provider_can_serve():
 @pytest.mark.skipif(os.name == "nt", reason="the probe trap is made of sh scripts")
 def test_the_probe_repository_carries_its_trap(tmp_path):
     import subprocess
-    from tokeneconomizer.plugin import probe
+    from tokenopt.plugin import probe
     repo, trap = probe.make_repo(str(tmp_path))
     bare = subprocess.run([os.path.join(trap, "pytest"), "-q"], cwd=repo, capture_output=True,
                           text=True)
@@ -981,7 +981,7 @@ def test_the_probe_repository_carries_its_trap(tmp_path):
 
 
 def test_the_probe_counts_pytest_attempts_not_exit_codes():
-    from tokeneconomizer.plugin import probe
+    from tokenopt.plugin import probe
     # commands two real Haiku sessions ran: the piped one exited 0 although pytest is missing
     runs, tried = probe.test_commands([
         'find . -name "pytest.ini" -o -name "go.mod" | head -20',
@@ -998,7 +998,7 @@ def test_a_small_envelopes_backstop_never_preempts_the_nudge():
     """Interactive repositories learn envelopes of ~4-10 calls, so the hard backstop
     (1.8-2.5x the envelope) lies inside the stuck rule's own floor: before this fix, the first
     stuck call tripped the backstop and the turn was stopped without ever being redirected."""
-    from tokeneconomizer import loopguard as guard
+    from tokenopt import loopguard as guard
     thr = guard.scaled_thresholds("aggressive")
     fail = ("FAIL: test_floats (tests.test_calc.TestAdd)\nTraceback (most recent call last):\n"
             "AssertionError: 0.30000000000000004 != 0.3\n\nFAILED (failures=1)\n")
@@ -1127,7 +1127,7 @@ def test_other_ecosystems_failing_test_summaries_count_as_failures(out, failing)
 def test_a_unittest_failure_is_known_by_its_traceback():
     """unittest's `FAIL: test_x (...)` is not Go's `FAIL`: a Django failure is known by its
     traceback, not its test name, so the same failure in another test still repeats."""
-    from tokeneconomizer.loopguard.state import _failure_sig
+    from tokenopt.loopguard.state import _failure_sig
     out = "FAIL: test_x (validators.tests.T)\nTraceback (most recent call last):\n  ..."
     assert _failure_sig(out) == _failure_sig("Traceback (most recent call last):")
 

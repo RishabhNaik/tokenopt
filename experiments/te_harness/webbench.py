@@ -1,4 +1,4 @@
-"""Web-Bench task executor for TokenEconomizer: real Claude Code, real Playwright grade.
+"""Web-Bench task executor for TokenOpt: real Claude Code, real Playwright grade.
 
 Web-Bench inverts SWE-bench's control flow. Its own Node evaluator owns the task loop --
 copy the previous task's workspace forward, collect the current file set, ask the agent for
@@ -47,7 +47,7 @@ Environment (all optional except the key; see the repo's .env / .env.example):
   TE_CLAUDE_BIN          host claude binary     (default: resolved from `which claude`)
   TE_EFFORT_LEVEL        reasoning effort: low|medium|high|xhigh|max      (default high)
   TE_WEBBENCH_REPO       Web-Bench checkout supplying the evaluator + projects
-                         (default: the parent of $TOKENECONOMIZER_WEBBENCH_PROJECTS)
+                         (default: the parent of $TOKENOPT_WEBBENCH_PROJECTS)
   TE_NODE_BIN            node binary to run the evaluator with  (default `which node`)
   TE_WEBBENCH_RETRY      attempts per task, the evaluator's `retry`        (default 2)
                          Rows carry resolved_p1 (first attempt) AND resolved_p2 (any
@@ -80,7 +80,7 @@ from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from te_bench import baselines as scaffolds_pkg
-from tokeneconomizer import pricing
+from tokenopt import pricing
 from te_bench.nudge_guard import NudgeGuard
 
 from . import copilot
@@ -102,7 +102,7 @@ from .swebench import (EFFORT_LEVELS, PROTECTED_TOOLS, _ANTHROPIC_DIRECT, _log,
 #   rtk     -- YES. A static binary plus a PreToolUse hook; it rewrites `ls`/`find`/`grep`
 #              and compresses their output before it reaches context, which needs neither a
 #              container nor a language. The agent does issue those commands here.
-#   repomap -- NO. Its generator walks `*.py` (tokeneconomizer/plugin/repomap_gen.py) and a Web-Bench
+#   repomap -- NO. Its generator walks `*.py` (tokenopt/plugin/repomap_gen.py) and a Web-Bench
 #              project is TypeScript/JavaScript, so the map would come back empty.
 #   serena  -- NO. An MCP navigation server over a codebase; Web-Bench hands the agent a
 #              file set with no installed project, and the projects are 1-140 files.
@@ -206,12 +206,12 @@ def webbench_repo():
     explicit = os.environ.get("TE_WEBBENCH_REPO")
     if explicit:
         return os.path.realpath(explicit)
-    projects = os.environ.get("TOKENECONOMIZER_WEBBENCH_PROJECTS")
+    projects = os.environ.get("TOKENOPT_WEBBENCH_PROJECTS")
     if projects:
         return os.path.realpath(os.path.dirname(projects.rstrip("/")))
     raise RuntimeError(
         "no Web-Bench checkout: set TE_WEBBENCH_REPO or "
-        "TOKENECONOMIZER_WEBBENCH_PROJECTS (see the repo's .env.example)")
+        "TOKENOPT_WEBBENCH_PROJECTS (see the repo's .env.example)")
 
 
 def node_bin():
@@ -343,7 +343,7 @@ def webbench_undici_env(env=None, repo=None):
     prev = env.get("NODE_OPTIONS", "")
     return {"NODE_OPTIONS": (prev + " " + opt).strip() if prev else opt,
             "TE_WEBBENCH_UNDICI_ABORT_MS": str(abort * 1000),
-            "TE_WEBBENCH_REPO": str(repo or env.get("TOKENECONOMIZER_WEBBENCH_REPO", ""))}
+            "TE_WEBBENCH_REPO": str(repo or env.get("TOKENOPT_WEBBENCH_REPO", ""))}
 
 
 def _shq(s):
@@ -1019,7 +1019,7 @@ class WebBenchRunner:
     # ---- one streamed agent segment ---------------------------------------------------
     def _segment(self, workspace, prompt, transcript_fh, exclude_tools, max_turns, guard):
         """Run `claude -p` once in `workspace`, streaming stream-json. Every raw line is
-        appended to the transcript (the schema `tokeneconomizer.trace` re-reads) and, when
+        appended to the transcript (the schema `tokenopt.trace` re-reads) and, when
         the spiral guard is active, folded into it live; a guard stop kills the agent,
         leaving its edits in the workspace for the next segment."""
         cmd = [self.claude, "-p", "--output-format", "stream-json", "--verbose",

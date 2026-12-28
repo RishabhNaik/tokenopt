@@ -12,8 +12,8 @@ import os
 
 import pytest
 
-from tokeneconomizer.plugin import cli, denylist, fold, hook, paths, repos
-from tokeneconomizer.plugin.store import Store
+from tokenopt.plugin import cli, denylist, fold, hook, paths, repos
+from tokenopt.plugin.store import Store
 
 
 def git_repo(root, remote=None):
@@ -43,7 +43,7 @@ def worktree(main, path, name="feature"):
 def env(tmp_path):
     home = tmp_path / "home"
     home.mkdir()
-    return {"TOKENECONOMIZER_HOME": str(tmp_path / "te"), "TE_FOLD_SYNC": "1",
+    return {"TOKENOPT_HOME": str(tmp_path / "te"), "TE_FOLD_SYNC": "1",
             # A deny list is written at the fold here; the wait before it has its own tests.
             "TE_TOOLPRUNE_QUIET_MINUTES": "0",
             # Facts are learned here without a model call. Micro-skills is off by default, and
@@ -65,7 +65,7 @@ def call(env, payload, host):
 
 
 def state(env, key, host="claude"):
-    return Store(os.path.join(env["TOKENECONOMIZER_HOME"], "repos", key, host))
+    return Store(os.path.join(env["TOKENOPT_HOME"], "repos", key, host))
 
 
 # ---- what counts as a checkout -----------------------------------------------------------------
@@ -98,11 +98,11 @@ def test_a_versioned_home_directory_keeps_only_its_own_sessions(tmp_path, env):
 
 
 def test_clones_and_worktrees_share_one_key_whatever_their_folder_names(tmp_path, env):
-    a = git_repo(str(tmp_path / "TE_MSR"), "git@github.com:Microsoft/TokenEconomizer.git")
-    b = git_repo(str(tmp_path / "TokenEconomizer"), "https://github.com/microsoft/TokenEconomizer")
+    a = git_repo(str(tmp_path / "TE_MSR"), "git@github.com:Microsoft/TokenOpt.git")
+    b = git_repo(str(tmp_path / "TokenOpt"), "https://github.com/microsoft/TokenOpt")
     wt = worktree(a, str(tmp_path / "wt" / "agent-af30"))
     keys = {paths.repo_identity(d, env).key for d in (a, b, wt)}
-    assert keys == {f"tokeneconomizer-{paths.digest('github.com/microsoft/tokeneconomizer')}"}
+    assert keys == {f"tokenopt-{paths.digest('github.com/microsoft/tokenopt')}"}
     # A repository with no remote is keyed by its main checkout, and so is its worktree.
     local = git_repo(str(tmp_path / "local"))
     lwt = worktree(local, str(tmp_path / "local-wt"))
@@ -140,7 +140,7 @@ def test_a_session_that_moves_into_another_repository_stays_with_its_own(tmp_pat
     st = state(env, ka, host)
     rec = st.read(os.path.join("sessions", "s1.json"))
     assert rec["cwd"] == a and len(rec["turns"]) == 1
-    assert not os.path.exists(os.path.join(env["TOKENECONOMIZER_HOME"], "repos", kb))
+    assert not os.path.exists(os.path.join(env["TOKENOPT_HOME"], "repos", kb))
 
 
 def test_te_fold_for_a_session_uses_its_pin(tmp_path, env, monkeypatch):
@@ -153,7 +153,7 @@ def test_te_fold_for_a_session_uses_its_pin(tmp_path, env, monkeypatch):
     ka = paths.repo_identity(a, env).key
     assert "s1" in (state(env, ka).read("folded.json") or {})
     assert cli.main(["--host", "claude", "--cwd", b, "fold", "--session", "s1"]) == 0
-    assert not os.path.exists(os.path.join(env["TOKENECONOMIZER_HOME"], "repos",
+    assert not os.path.exists(os.path.join(env["TOKENOPT_HOME"], "repos",
                                            paths.repo_identity(b, env).key, "claude",
                                            "folded.json"))
 
@@ -209,7 +209,7 @@ def test_a_clone_under_another_folder_name_is_carried_over_whole(tmp_path, env):
     legacy_session(st, "s1", transcript(tmp_path / "s1.jsonl", clone))
     learned(st, "acme/widget")
     st.write("envelope.json", {"resolved_turns": [5, 6]})
-    root = env["TOKENECONOMIZER_HOME"]
+    root = env["TOKENOPT_HOME"]
     repo = paths.repo_identity(clone, env)
     repos.adopt(root, repo, env)
     new = state(env, repo.key)
@@ -223,14 +223,14 @@ def test_a_clone_under_another_folder_name_is_carried_over_whole(tmp_path, env):
 
 
 def test_an_old_remote_carries_its_learned_state_under_the_new_name(tmp_path, env):
-    """`aaron-jx-li/tokeneconomizer` moved to `microsoft/tokeneconomizer`: the micro-skill state
+    """`aaron-jx-li/tokenopt` moved to `microsoft/tokenopt`: the micro-skill state
     is filed by repository name, so it is renamed with the move."""
-    clone = git_repo(str(tmp_path / "tokeneconomizer"), "https://github.com/microsoft/te")
-    old = f"tokeneconomizer-{paths.digest('github.com/aaron-jx-li/te')}"
+    clone = git_repo(str(tmp_path / "tokenopt"), "https://github.com/microsoft/te")
+    old = f"tokenopt-{paths.digest('github.com/aaron-jx-li/te')}"
     st = state(env, old)
     legacy_session(st, "s1", transcript(tmp_path / "s1.jsonl", clone))
     learned(st, "aaron-jx-li/te")
-    root = env["TOKENECONOMIZER_HOME"]
+    root = env["TOKENOPT_HOME"]
     assert repos.needs_migration(root)
     repos.run_migration(root, env)
     new = state(env, paths.repo_identity(clone, env).key)
@@ -252,7 +252,7 @@ def test_sessions_of_other_directories_leave_the_home_directory(tmp_path, env):
     legacy_session(st, "mine", transcript(tmp_path / "mine.jsonl", home), cwd=home)
     legacy_session(st, "theirs", transcript(tmp_path / "theirs.jsonl", proj), cwd=proj)
     learned(st, "home")
-    root = env["TOKENECONOMIZER_HOME"]
+    root = env["TOKENOPT_HOME"]
     repos.migrate_all(root, env)
     assert set(st.read("folded.json")) == {"mine"}
     assert [r["session_id"] for r in st.read_lines("ledger.jsonl")] == ["mine"]
@@ -278,7 +278,7 @@ def test_a_session_split_over_two_keys_counts_once(tmp_path, env):
     legacy_session(b, "s", tp, cwd=None, tokens=50.0, folded_at=2.0)
     learned(a, "home")
     learned(b, "bench")
-    root = env["TOKENECONOMIZER_HOME"]
+    root = env["TOKENOPT_HOME"]
     repos.migrate_all(root, env)
     assert not os.path.isdir(os.path.dirname(b.base))
     led = a.read_lines("ledger.jsonl")
@@ -294,7 +294,7 @@ def test_where_a_compaction_found_the_agent_does_not_move_its_session(tmp_path, 
     os.makedirs(later)
     st = state(env, repos.legacy_key(home, env))
     legacy_session(st, "s", transcript(tmp_path / "s.jsonl", home), cwd=later)
-    repos.migrate_all(env["TOKENECONOMIZER_HOME"], env)
+    repos.migrate_all(env["TOKENOPT_HOME"], env)
     assert set(st.read("folded.json")) == {"s"}
     assert not os.path.isdir(os.path.dirname(state(env, paths.repo_identity(later, env).key).base))
 
@@ -308,11 +308,11 @@ def test_a_repositorys_own_state_is_not_merged_away_by_a_visiting_session(tmp_pa
     st = state(env, repo.key)
     legacy_session(st, "visit", transcript(tmp_path / "v.jsonl", home), cwd=repo_dir)
     learned(st, "acme/widget")
-    repos.adopt(env["TOKENECONOMIZER_HOME"], repo, env)
+    repos.adopt(env["TOKENOPT_HOME"], repo, env)
     assert st.read("injection.json") and not os.path.exists(st.path("sessions", "visit.json"))
     at_home = state(env, paths.repo_identity(home, env).key)
     assert at_home.read(os.path.join("sessions", "visit.json"))["folded"] is False
-    assert not os.path.isdir(os.path.join(env["TOKENECONOMIZER_HOME"], "merged"))
+    assert not os.path.isdir(os.path.join(env["TOKENOPT_HOME"], "merged"))
 
 
 def test_a_checkout_only_ever_visited_keeps_its_state_directory(tmp_path, env):
@@ -324,9 +324,9 @@ def test_a_checkout_only_ever_visited_keeps_its_state_directory(tmp_path, env):
     st = state(env, key)
     legacy_session(st, "v", transcript(tmp_path / "v.jsonl", home), cwd=repo_dir)
     learned(st, "acme/bench")
-    repos.migrate_all(env["TOKENECONOMIZER_HOME"], env)
+    repos.migrate_all(env["TOKENOPT_HOME"], env)
     assert st.read("injection.json") and "v" not in (st.read("folded.json") or {})
-    assert not os.path.isdir(os.path.join(env["TOKENECONOMIZER_HOME"], "merged"))
+    assert not os.path.isdir(os.path.join(env["TOKENOPT_HOME"], "merged"))
 
 
 def test_learned_state_moves_into_an_empty_mechanisms_directory(tmp_path, env):
@@ -337,12 +337,12 @@ def test_learned_state_moves_into_an_empty_mechanisms_directory(tmp_path, env):
     repo = paths.repo_identity(clone, env)
     new = state(env, repo.key)
     new.ensure("mechanisms")                       # what `ctx.mech_dir` leaves behind
-    repos.adopt(env["TOKENECONOMIZER_HOME"], repo, env)
+    repos.adopt(env["TOKENOPT_HOME"], repo, env)
     assert os.listdir(new.path("mechanisms")) == ["envfacts_state"]
 
 
 def test_a_pinned_session_follows_its_repository_into_a_merge(tmp_path, env):
-    root = env["TOKENECONOMIZER_HOME"]
+    root = env["TOKENOPT_HOME"]
     gone = git_repo(str(tmp_path / "x"), "https://github.com/o/x")
     repo = paths.repo_identity(gone, env)
     repos.pin(root, "claude", "s1", repo, gone)
@@ -400,8 +400,8 @@ def test_a_deny_list_record_from_0_1_0_is_still_read(tmp_path):
 
 
 def test_pending_sessions_fold_oldest_first(tmp_path, env):
-    from tokeneconomizer.plugin import hosts
-    from tokeneconomizer.plugin.context import LiveContext
+    from tokenopt.plugin import hosts
+    from tokenopt.plugin.context import LiveContext
     a = git_repo(str(tmp_path / "a"), "https://github.com/o/a")
     ctx = LiveContext.build(hosts.ClaudeCode(), a, env)
     for sid, started in (("z", 1.0), ("a", 3.0), ("m", 2.0)):
@@ -417,7 +417,7 @@ def test_a_session_start_says_once_what_carrying_state_over_moved(tmp_path, env)
     start = {"hook_event_name": "SessionStart", "cwd": clone, "source": "startup"}
     out = call(env, dict(start, session_id="a"), "claude")
     assert "now filed by repository (1 session(s) moved, 1 directory(ies) merged" in \
-        out["systemMessage"] and "/tokeneconomizer:repos" in out["systemMessage"]
+        out["systemMessage"] and "/tokenopt:repos" in out["systemMessage"]
     assert "systemMessage" not in call(env, dict(start, session_id="b"), "claude")
     assert "progress" not in call(env, dict(start, session_id="c"), "copilot")
 
@@ -505,7 +505,7 @@ def injected(out, host):
 def as_0_1_0(env, key, old_key):
     """Make a state root look as 0.1.0 left it: `key`'s state under `old_key`, no index, no
     pins, no identity file, and session records that name no directory (only the logs do)."""
-    root = env["TOKENECONOMIZER_HOME"]
+    root = env["TOKENOPT_HOME"]
     os.replace(os.path.join(root, "repos", key), os.path.join(root, "repos", old_key))
     for p in (os.path.join(root, "index.json"), os.path.join(root, "repos", old_key, "repo.json")):
         if os.path.exists(p):
@@ -538,7 +538,7 @@ def test_each_agents_learned_state_follows_its_repository_out_of_a_folder_named_
     moved = state(env, key, host)
     assert {f"s{i}" for i in range(4)} <= set(moved.read("folded.json"))
     assert len(moved.read_lines("ledger.jsonl")) == 4
-    merged = os.listdir(os.path.join(env["TOKENECONOMIZER_HOME"], "merged"))
+    merged = os.listdir(os.path.join(env["TOKENOPT_HOME"], "merged"))
     assert [m.split(".")[0] for m in merged] == [legacy]
 
 
@@ -569,7 +569,7 @@ def test_each_agents_session_from_a_project_leaves_the_home_directory(
     import shutil
     shutil.rmtree(os.path.dirname(src.base))
     as_0_1_0(env, hk, hk)
-    repos.run_migration(env["TOKENECONOMIZER_HOME"], env)
+    repos.run_migration(env["TOKENOPT_HOME"], env)
     assert set(dst_old.read("folded.json")) == {"own"}
     back = state(env, pk, host)
     assert set(back.read("folded.json")) == {"theirs"}       # folded again, where it ran
@@ -620,7 +620,7 @@ def test_an_end_with_no_start_and_no_log_records_nothing(tmp_path, env, host):
                            "directories")
 def test_a_change_where_the_state_is_read_only_is_refused_whole(tmp_path, env, monkeypatch,
                                                                  capsys):
-    """Codex's default sandbox makes ~/.tokeneconomizer read-only. A change must be refused
+    """Codex's default sandbox makes ~/.tokenopt read-only. A change must be refused
     before it starts, never half made: a deny list in the repository's settings with no record
     of it, which `restore` would then not know to take back."""
     for k, v in env.items():
@@ -639,7 +639,7 @@ def test_a_change_where_the_state_is_read_only_is_refused_whole(tmp_path, env, m
         for d in (st.base, os.path.dirname(st.base)):
             os.chmod(d, 0o700)
     out = capsys.readouterr().out
-    assert out.count("not changed: TokenEconomizer cannot write its state") == 2
+    assert out.count("not changed: TokenOpt cannot write its state") == 2
     assert "Traceback" not in out
     assert not os.path.exists(denylist.settings_path(repo_dir, "claude"))
     assert not os.path.exists(os.path.join(os.path.dirname(st.base), "config.json"))

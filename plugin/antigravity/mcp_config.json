@@ -2,7 +2,7 @@
   "mcpServers": {
     "dashboard": {
       "command": "python3",
-      "args": ["${PLUGIN_ROOT}/lib/tokeneconomizer/plugin/antigravity_mcp.py"]
+      "args": ["${PLUGIN_ROOT}/lib/tokenopt/plugin/antigravity_mcp.py"]
     }
   }
 }

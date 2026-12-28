@@ -1,4 +1,4 @@
-"""SWE-bench task executor for TokenEconomizer: real Claude Code, real Docker, real grade.
+"""SWE-bench task executor for TokenOpt: real Claude Code, real Docker, real grade.
 
 This is the concrete `AgentRunner` the repo's driver expects behind
 ``--runner te_harness.swebench:make_runner``. One task =
@@ -38,7 +38,7 @@ resolving to whichever machine happened to write this file):
                          into an unparseable answer, which reads downstream as "no verdict"
                          while still billing for every token spent thinking)
   TE_OPTIMIZER_LOG       where to record between-task optimizer calls
-                         (default $TOKENECONOMIZER_RESULTS/logs/optimizer_calls.jsonl;
+                         (default $TOKENOPT_RESULTS/logs/optimizer_calls.jsonl;
                          unset and with no results root, they are not recorded)
   TE_SWEBENCH_MAX_CPUS   CPU cap for the task container, cores      (default 16; 0 = no
                          cap). Also sets the matching
@@ -63,8 +63,8 @@ import urllib.request
 
 # The economizer package supplies the vendored spiral controller + pricing weights. It is
 # stdlib-only, so importing it here pulls in nothing heavy.
-from tokeneconomizer import trace
-from tokeneconomizer import pricing
+from tokenopt import trace
+from tokenopt import pricing
 from te_bench.nudge_guard import NudgeGuard
 
 from te_bench import baselines as scaffolds_pkg
@@ -267,7 +267,7 @@ def optimizer_log_path():
     explicit = os.environ.get("TE_OPTIMIZER_LOG")
     if explicit:
         return explicit
-    root = os.environ.get("TOKENECONOMIZER_RESULTS")
+    root = os.environ.get("TOKENOPT_RESULTS")
     return os.path.join(root, "logs", "optimizer_calls.jsonl") if root else None
 
 

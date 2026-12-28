@@ -20,7 +20,7 @@ changed-file answer, the rows the driver writes, and the driver's stream hooks.
 What it does not prove: anything about the agent.
 
     python3 scripts/run_experiment.py --arm baseline --agent claude --repo calculator \\
-      --adapter webbench --tasks-file "$TOKENECONOMIZER_WEBBENCH_TASKS" \\
+      --adapter webbench --tasks-file "$TOKENOPT_WEBBENCH_TASKS" \\
       --workload workloads/webbench.json --limit 3 \\
       --results-root /tmp/wb_smoke --runner te_harness.webbench_smoke:make_runner --fresh
 
@@ -63,7 +63,7 @@ class ReferenceWebBenchRunner(WebBenchRunner):
 
     def _segment(self, workspace, prompt, transcript_fh, exclude_tools, max_turns, guard):
         """Copy the reference solution into the workspace, then write a transcript in the
-        CLI's stream-json schema so `tokeneconomizer.trace` has something real to read."""
+        CLI's stream-json schema so `tokenopt.trace` has something real to read."""
         project = self._session_project
         src = os.path.join(self.repo, "projects", project, "src")
         copied = _copy_tree(src, workspace)

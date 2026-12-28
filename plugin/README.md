@@ -1,6 +1,6 @@
-# TokenEconomizer plugin
+# TokenOpt plugin
 
-How to install and use TokenEconomizer in Claude Code, Codex, the GitHub Copilot CLI, Pi and
+How to install and use TokenOpt in Claude Code, Codex, the GitHub Copilot CLI, Pi and
 (experimental) opencode. What the plugin does and why is in the [main README](../README.md); its
 design and the verified behaviour of each agent are in [`docs/PLUGIN.md`](../docs/PLUGIN.md).
 
@@ -29,8 +29,8 @@ git clone https://github.com/microsoft/TokenEconomizer.git
 
 Keep the clone where it is: the installed plugin runs from it.
 
-> **Where commands go.** Lines starting with `/` or `$` (`/plugin …`, `/tokeneconomizer:…`,
-> `$tokeneconomizer:…`, `/te …`) are typed into **the agent's prompt**, not your shell. Shell
+> **Where commands go.** Lines starting with `/` or `$` (`/plugin …`, `/tokenopt:…`,
+> `$tokenopt:…`, `/te …`) are typed into **the agent's prompt**, not your shell. Shell
 > commands are in `bash` blocks.
 
 ## Claude Code
@@ -38,27 +38,27 @@ Keep the clone where it is: the installed plugin runs from it.
 **1. Install.**
 
 ```bash
-claude plugin marketplace add /path/to/TokenEconomizer
-claude plugin install tokeneconomizer@tokeneconomizer
-claude plugin list        # should show tokeneconomizer@tokeneconomizer ... enabled
+claude plugin marketplace add /path/to/TokenOpt
+claude plugin install tokenopt@tokenopt
+claude plugin list        # should show tokenopt@tokenopt ... enabled
 ```
 
 (Inside Claude Code the same thing is `/plugin marketplace add …` and `/plugin install …`.)
 
 On Windows, the hooks run under Git for Windows' `sh`, which Claude Code uses for its shell.
-Give the marketplace as an absolute path with forward slashes (`C:/path/to/TokenEconomizer`)
+Give the marketplace as an absolute path with forward slashes (`C:/path/to/TokenOpt`)
 and keep the clone in place: a checkout without symlinks has no package in the install copy,
 which finds it in that clone. Python is taken as `python3`, `python`, then `py -3`; the
 Microsoft Store alias is skipped when it runs nothing.
 
 **2. Check it.** Start Claude Code in any project (`cd my-project && claude`) and type
-`/tokeneconomizer:status`. It should print a short status block, not an error. Claude Code may ask
+`/tokenopt:status`. It should print a short status block, not an error. Claude Code may ask
 permission to run the plugin's script; allow it always.
 
 **3. Record the tool list, once.**
 
 ```text
-/tokeneconomizer:toolprune refresh-catalog
+/tokenopt:toolprune refresh-catalog
 ```
 
 This records which tools a Claude Code session loads, with no model call. Do it once on this
@@ -69,17 +69,17 @@ only the few tools Claude Code defers, not the ones every session loads.
 when), the next session start says so once. To see or undo it:
 
 ```text
-/tokeneconomizer:toolprune            # the tools it left out, and the evidence
-/tokeneconomizer:toolprune restore    # give them back, from your next session; they stay back
+/tokenopt:toolprune            # the tools it left out, and the evidence
+/tokenopt:toolprune restore    # give them back, from your next session; they stay back
 ```
 
 The deny rules go into this repository's `.claude/settings.local.json`, which the plugin keeps
 out of git; deny rules you wrote are never touched. To approve each deny list yourself instead:
-`/tokeneconomizer:config set toolprune=propose`, then `/tokeneconomizer:toolprune apply`.
+`/tokenopt:config set toolprune=propose`, then `/tokenopt:toolprune apply`.
 
 **Where its messages appear.** Claude Code shows the plugin's one-line messages (facts added,
 tools left out) only in its detailed transcript: press **Ctrl+O**, where they read
-`<event> says: TokenEconomizer: …`. The exception is a turn that still looks stuck: the plugin
+`<event> says: TokenOpt: …`. The exception is a turn that still looks stuck: the plugin
 also asks Claude to repeat that line word for word, so it shows in Claude's reply (under
 `claude -p`, in the final reply). Claude may word it differently or leave it out; the detailed
 transcript always has it. Press **Esc** to stop the turn; under `claude -p`, Ctrl+C ends the
@@ -87,20 +87,20 @@ run. With `--output-format stream-json --verbose`, every message also arrives as
 `hook_response` event.
 
 Each slash command costs one model turn; the same commands are free from a terminal, as
-`~/.tokeneconomizer/bin/te --host claude <command>` run inside the repository
+`~/.tokenopt/bin/te --host claude <command>` run inside the repository
 ([Commands](#commands)). To try the plugin for one session without installing it:
-`claude --plugin-dir /path/to/TokenEconomizer/plugin`.
+`claude --plugin-dir /path/to/TokenOpt/plugin`.
 
 **Update.** `git pull` in the clone, then start a new session (or `/reload-plugins`): Claude Code
-runs the plugin straight from the clone. If `/tokeneconomizer:status` still shows the old
-behaviour, run `claude plugin update tokeneconomizer@tokeneconomizer`.
+runs the plugin straight from the clone. If `/tokenopt:status` still shows the old
+behaviour, run `claude plugin update tokenopt@tokenopt`.
 
 **Uninstall.**
 
-1. In each repository where the plugin left tools out: `/tokeneconomizer:toolprune restore`.
-2. `claude plugin uninstall tokeneconomizer@tokeneconomizer`, then
-   `claude plugin marketplace remove tokeneconomizer`.
-3. Optional: `rm -rf ~/.tokeneconomizer` to delete what it learned. (A line the plugin added to a
+1. In each repository where the plugin left tools out: `/tokenopt:toolprune restore`.
+2. `claude plugin uninstall tokenopt@tokenopt`, then
+   `claude plugin marketplace remove tokenopt`.
+3. Optional: `rm -rf ~/.tokenopt` to delete what it learned. (A line the plugin added to a
    repository's `.git/info/exclude` stays; it is harmless.)
 
 ## Codex
@@ -108,8 +108,8 @@ behaviour, run `claude plugin update tokeneconomizer@tokeneconomizer`.
 **1. Install.**
 
 ```bash
-codex plugin marketplace add /path/to/TokenEconomizer
-codex plugin add tokeneconomizer@tokeneconomizer
+codex plugin marketplace add /path/to/TokenOpt
+codex plugin add tokenopt@tokenopt
 ```
 
 **2. Approve its hooks.** Start `codex` in a repository. Codex asks whether to trust the folder
@@ -117,16 +117,16 @@ codex plugin add tokeneconomizer@tokeneconomizer
 Hooks run from the next session on (the session in which you approve gets no session-start
 injection), so quit with `/exit` and start `codex` again. To approve later: `/hooks`.
 
-**3. Check it.** Type `$tokeneconomizer:status`. Codex has no plugin slash commands, so the
+**3. Check it.** Type `$tokenopt:status`. Codex has no plugin slash commands, so the
 plugin's commands are Codex skills with the same names as on the other agents:
-`$tokeneconomizer:status`, `:microskills`, `:toolprune`, `:config` and `:repos`, each followed by
-its arguments (`$tokeneconomizer:config set loopguard=off`); type `$tokeneconomizer` to pick one.
-Name the skill rather than asking in plain words: a question such as *"what has TokenEconomizer
+`$tokenopt:status`, `:microskills`, `:toolprune`, `:config` and `:repos`, each followed by
+its arguments (`$tokenopt:config set loopguard=off`); type `$tokenopt` to pick one.
+Name the skill rather than asking in plain words: a question such as *"what has TokenOpt
 learned here?"* may be answered from the plugin's files without running its command. Commands
 that change something (`config set` or `unset`, `toolprune apply` or `restore`, `repos migrate`
-or `merge`) write to `~/.tokeneconomizer`, which Codex's sandbox keeps read-only, so Codex asks
+or `merge`) write to `~/.tokenopt`, which Codex's sandbox keeps read-only, so Codex asks
 first: choose **Yes, proceed**. From a terminal, inside the repository:
-`~/.tokeneconomizer/bin/te --host codex <command>` (the launcher appears after the first
+`~/.tokenopt/bin/te --host codex <command>` (the launcher appears after the first
 session).
 
 **4. Work normally.** See [What to expect](#what-to-expect). On Codex the deny list can turn off
@@ -136,12 +136,12 @@ asking you questions and the bundled skills are never turned off. The list is wr
 project's `.codex/config.toml`, which Codex reads **only in a trusted project** (otherwise the
 session start that announces it says so), and never into a `config.toml` your repository
 commits: that stays a proposal, and the session start says why.
-`$tokeneconomizer:toolprune restore` gives the packages back, and `toolprune measure` shows the
+`$tokenopt:toolprune restore` gives the packages back, and `toolprune measure` shows the
 difference with no model call.
 
 **Messages.** Under `codex exec`, Codex prints no hook messages, so the plugin's notices are not
 shown, though a loop guard redirect still reaches the model. In the terminal UI, a turn still
-stuck after its redirect shows "↳ Hook · TokenEconomizer: … Press Esc to interrupt it, then /stop
+stuck after its redirect shows "↳ Hook · TokenOpt: … Press Esc to interrupt it, then /stop
 to end a command it left running": Esc interrupts the turn, but a command it started keeps
 running in the background until `/stop`. Under `codex exec`, Ctrl+C ends the run and its command.
 
@@ -150,48 +150,48 @@ for `codex resume` and sends no session end, so the plugin learns from it at a l
 start, once it has been quiet for ten minutes. `codex exec` sessions are learned from as they
 end.
 
-**Update.** `git pull` in the clone, then `codex plugin add tokeneconomizer@tokeneconomizer`
+**Update.** `git pull` in the clone, then `codex plugin add tokenopt@tokenopt`
 again to refresh Codex's installed copy (your hook approval is kept).
 
 **Uninstall.**
 
 1. In each repository where the plugin turned packages off:
-   `~/.tokeneconomizer/bin/te --host codex toolprune restore` (it leaves an empty `.codex/`).
-2. `codex plugin remove tokeneconomizer@tokeneconomizer`, then
-   `codex plugin marketplace remove tokeneconomizer`.
-3. Optional: `rm -rf ~/.tokeneconomizer`.
+   `~/.tokenopt/bin/te --host codex toolprune restore` (it leaves an empty `.codex/`).
+2. `codex plugin remove tokenopt@tokenopt`, then
+   `codex plugin marketplace remove tokenopt`.
+3. Optional: `rm -rf ~/.tokenopt`.
 
 **A self-contained install.** Codex copies an installed plugin, and the copy uses the package in
 your clone. To install a copy that carries the package itself, so the clone can move or go:
 
 ```bash
-python3 /path/to/TokenEconomizer/scripts/build_plugin.py --out ~/te-marketplace
+python3 /path/to/TokenOpt/scripts/build_plugin.py --out ~/te-marketplace
 codex plugin marketplace add ~/te-marketplace
-codex plugin add tokeneconomizer@tokeneconomizer
+codex plugin add tokenopt@tokenopt
 ```
 
-To update it, rebuild the bundle and run `codex plugin add tokeneconomizer@tokeneconomizer` again.
+To update it, rebuild the bundle and run `codex plugin add tokenopt@tokenopt` again.
 
 ## Copilot CLI
 
 **1. Install.**
 
 ```bash
-copilot plugin marketplace add /path/to/TokenEconomizer
-copilot plugin install tokeneconomizer@tokeneconomizer
-copilot plugin list       # tokeneconomizer@tokeneconomizer ... (enabled)
+copilot plugin marketplace add /path/to/TokenOpt
+copilot plugin install tokenopt@tokenopt
+copilot plugin list       # tokenopt@tokenopt ... (enabled)
 ```
 
 Copilot loads the plugin from the clone directly, without copying it.
 
-**2. Check it.** In Copilot's interactive mode, type `/tokeneconomizer:status`. Each slash command
+**2. Check it.** In Copilot's interactive mode, type `/tokenopt:status`. Each slash command
 is a model turn, and Copilot asks before running the plugin's script; choose **Yes**. Slash
 commands work only in interactive mode; the plugin's notices also appear under `copilot -p`.
 
 **3. Record the tool list, once.**
 
 ```text
-/tokeneconomizer:toolprune refresh-catalog
+/tokenopt:toolprune refresh-catalog
 ```
 
 With no model call. Do it once on this machine, and again after Copilot updates.
@@ -201,22 +201,22 @@ built-in tool, only turn off a whole MCP server, so the deny list turns off a se
 **all** of its tools have gone unused long enough: one of yours from
 `~/.copilot/mcp-config.json`, or the built-in `github-mcp-server`, which loads only when you are
 signed in to GitHub. It is written to `.github/copilot/settings.local.json`, and the next session
-start says so. `/tokeneconomizer:toolprune restore` turns the server back on, and
+start says so. `/tokenopt:toolprune restore` turns the server back on, and
 `toolprune measure` shows the difference with no model call.
 
-From a terminal, inside the repository: `~/.tokeneconomizer/bin/te --host copilot <command>` (the
+From a terminal, inside the repository: `~/.tokenopt/bin/te --host copilot <command>` (the
 launcher appears after the first session). A turn that is still stuck after the loop guard's
-redirect shows "● TokenEconomizer: …" in the conversation (and on stdout under `copilot -p`); press
+redirect shows "● TokenOpt: …" in the conversation (and on stdout under `copilot -p`); press
 **Esc** twice to interrupt it, or Ctrl+C to end a `copilot -p` run.
 
 **Update.** `git pull` in the clone; Copilot loads the plugin from it, so nothing else is needed.
 
 **Uninstall.**
 
-1. In each repository where the plugin turned a server off: `/tokeneconomizer:toolprune restore`.
-2. `copilot plugin uninstall tokeneconomizer@tokeneconomizer`, then
-   `copilot plugin marketplace remove tokeneconomizer`.
-3. Optional: `rm -rf ~/.tokeneconomizer`.
+1. In each repository where the plugin turned a server off: `/tokenopt:toolprune restore`.
+2. `copilot plugin uninstall tokenopt@tokenopt`, then
+   `copilot plugin marketplace remove tokenopt`.
+3. Optional: `rm -rf ~/.tokenopt`.
 
 **With your own model key (BYOK).** If Copilot answers *"Access denied by policy settings"*, your
 organization's policy refuses its models, and Copilot can use your own provider instead. The
@@ -244,15 +244,15 @@ export COPILOT_PROVIDER_WIRE_MODEL=anthropic/claude-haiku-4.5   # the id OpenRou
 Copilot does not pass these variables to the plugin's hooks, so under BYOK its model calls
 (micro-skills' proposer, the loop guard's judge) cannot reach your
 provider: `copilot -p` asks to sign in instead. The first such answer leaves a line in
-`~/.tokeneconomizer/errors.log` and pauses those calls, and the next session start says so once;
+`~/.tokenopt/errors.log` and pauses those calls, and the next session start says so once;
 the facts that need no model call are still learned (`microskills=envfacts` keeps only those).
 Everything else, including `refresh-catalog` and `measure`, needs no provider.
-`~/.tokeneconomizer/bin/te --host copilot doctor` shows the route it sees, and a pause.
+`~/.tokenopt/bin/te --host copilot doctor` shows the route it sees, and a pause.
 
 To check the whole plugin on your own setup:
 
 ```bash
-~/.tokeneconomizer/bin/te --host copilot probe      # 7 short real sessions, in a temp repo
+~/.tokenopt/bin/te --host copilot probe      # 7 short real sessions, in a temp repo
 ```
 
 It builds a throwaway repository that is set up for pytest, without pytest installed, and whose
@@ -272,13 +272,13 @@ pi install git:github.com/microsoft/TokenEconomizer
 ```
 
 (Over SSH: `pi install git:git@github.com:microsoft/TokenEconomizer`. From a clone:
-`pi install /path/to/TokenEconomizer`.) On Pi 0.99.x, install nothing: clone the repository and
-start each session with `pi --extension /path/to/TokenEconomizer/plugin/pi/tokeneconomizer.ts`,
+`pi install /path/to/TokenOpt`.) On Pi 0.99.x, install nothing: clone the repository and
+start each session with `pi --extension /path/to/TokenOpt/plugin/pi/tokenopt.ts`,
 using your clone's full path; `git pull` in the clone updates it.
 
 **2. Check it.** Start a new Pi session and type `/te status`. The commands are `/te status`,
 `/te microskills`, `/te config …` and `/te repos`; from a terminal, inside the repository,
-`~/.tokeneconomizer/bin/te --host pi <command>`. Tool pruning does not apply: Pi loads four
+`~/.tokenopt/bin/te --host pi <command>`. Tool pruning does not apply: Pi loads four
 tools. In print and JSON modes the plugin's notices go to stderr. A turn that is still stuck
 after the loop guard's redirect gets a notice: press **Esc** to abort it, or Ctrl+C to end a
 `pi -p` run (a command Pi started then runs on until it finishes).
@@ -288,7 +288,7 @@ after the loop guard's redirect gets a notice: press **Esc** to abort it, or Ctr
 **Update.** `pi update --extensions` (plain `pi update` does not update extensions).
 
 **Uninstall.** `pi remove git:github.com/microsoft/TokenEconomizer` (the source you installed
-from); `pi config` turns it off without removing it. Optional: `rm -rf ~/.tokeneconomizer`.
+from); `pi config` turns it off without removing it. Optional: `rm -rf ~/.tokenopt`.
 
 ## opencode
 
@@ -297,12 +297,12 @@ entry). Link it where opencode looks for plugins, keeping it next to `scripts/` 
 
 ```bash
 mkdir -p ~/.config/opencode/plugins
-ln -s /path/to/TokenEconomizer/plugin/opencode/tokeneconomizer.ts ~/.config/opencode/plugins/tokeneconomizer.ts
+ln -s /path/to/TokenOpt/plugin/opencode/tokenopt.ts ~/.config/opencode/plugins/tokenopt.ts
 ```
 
 (Per repository: `.opencode/plugins/`.) Python 3.10+ must be on `PATH`, or named by `TE_PYTHON`.
 
-**2. Check it.** Run a session, then `~/.tokeneconomizer/bin/te --host opencode status` in the
+**2. Check it.** Run a session, then `~/.tokenopt/bin/te --host opencode status` in the
 repository. opencode has no plugin slash commands, so every command runs from a terminal. Tool
 pruning does not apply. Micro-skills is off by default: `te --host opencode config set
 microskills=on` (or `envfacts`, without model calls).
@@ -407,11 +407,11 @@ How to run them:
 
 | Agent | Inside the agent | From a terminal, in the repository |
 |---|---|---|
-| Claude Code | `/tokeneconomizer:<command>` | `~/.tokeneconomizer/bin/te --host claude <command>` |
-| Codex | `$tokeneconomizer:<command>` (`status`, `microskills`, `toolprune`, `config`, `repos`) | `~/.tokeneconomizer/bin/te --host codex <command>` |
-| Copilot CLI | `/tokeneconomizer:<command>` (interactive mode) | `~/.tokeneconomizer/bin/te --host copilot <command>` |
-| Pi | `/te <command>` | `~/.tokeneconomizer/bin/te --host pi <command>` |
-| opencode | none (run from a terminal) | `~/.tokeneconomizer/bin/te --host opencode <command>` |
+| Claude Code | `/tokenopt:<command>` | `~/.tokenopt/bin/te --host claude <command>` |
+| Codex | `$tokenopt:<command>` (`status`, `microskills`, `toolprune`, `config`, `repos`) | `~/.tokenopt/bin/te --host codex <command>` |
+| Copilot CLI | `/tokenopt:<command>` (interactive mode) | `~/.tokenopt/bin/te --host copilot <command>` |
+| Pi | `/te <command>` | `~/.tokenopt/bin/te --host pi <command>` |
+| opencode | none (run from a terminal) | `~/.tokenopt/bin/te --host opencode <command>` |
 
 `doctor` and `repomap` run from a terminal (or as `/te …` on Pi); there is no slash command or
 Codex skill for them.
@@ -421,8 +421,8 @@ before a command that changes something (`config set`, `toolprune restore`, ...)
 writes outside Codex's sandbox: choose **Yes, proceed**. The Copilot CLI runs these commands in
 its interactive mode only and asks before each: choose **Yes**.
 
-The launcher in `~/.tokeneconomizer/bin` is written by the first session; before that, use
-`/path/to/TokenEconomizer/plugin/scripts/te`. From a plain terminal, `--host` defaults to the
+The launcher in `~/.tokenopt/bin` is written by the first session; before that, use
+`/path/to/TokenOpt/plugin/scripts/te`. From a plain terminal, `--host` defaults to the
 agent that last worked in the repository.
 
 ## Settings
@@ -434,19 +434,19 @@ and are shared by every agent working in it. The examples use Claude Code's form
 
 | Agent | Set one value in this repository |
 |---|---|
-| Claude Code | `/tokeneconomizer:config set loopguard=off` |
-| Codex | `$tokeneconomizer:config set loopguard=off` |
-| Copilot CLI | `/tokeneconomizer:config set loopguard=off` (interactive mode) |
+| Claude Code | `/tokenopt:config set loopguard=off` |
+| Codex | `$tokenopt:config set loopguard=off` |
+| Copilot CLI | `/tokenopt:config set loopguard=off` (interactive mode) |
 | Pi | `/te config set loopguard=off` |
-| any agent, from a terminal | `~/.tokeneconomizer/bin/te config set loopguard=off` |
+| any agent, from a terminal | `~/.tokenopt/bin/te config set loopguard=off` |
 
 **Turn a mechanism on or off:**
 
 ```text
-/tokeneconomizer:config set microskills=on               # micro-skills, in this repository
-/tokeneconomizer:config set toolprune=off loopguard=off
-/tokeneconomizer:config set microskills=on --global       # in every repository
-/tokeneconomizer:config                                # what is on, and every value in effect
+/tokenopt:config set microskills=on               # micro-skills, in this repository
+/tokenopt:config set toolprune=off loopguard=off
+/tokenopt:config set microskills=on --global       # in every repository
+/tokenopt:config                                # what is on, and every value in effect
 ```
 
 | Mechanism | Key | `on` means | Other values |
@@ -458,10 +458,10 @@ and are shared by every agent working in it. The examples use Claude Code's form
 **Tune a mechanism:**
 
 ```text
-/tokeneconomizer:config set microskills_max_facts=2            # inject at most two facts
-/tokeneconomizer:config set toolprune_evidence=20              # wait for twenty unused prompts
-/tokeneconomizer:config set loopguard_nudges=2 loopguard.min_turns=30
-/tokeneconomizer:config unset loopguard.min_turns              # back to the default
+/tokenopt:config set microskills_max_facts=2            # inject at most two facts
+/tokenopt:config set toolprune_evidence=20              # wait for twenty unused prompts
+/tokenopt:config set loopguard_nudges=2 loopguard.min_turns=30
+/tokenopt:config unset loopguard.min_turns              # back to the default
 ```
 
 | Key | Default | What it sets |
@@ -529,7 +529,7 @@ with settings such as `inject_max_facts`, `untool_evidence`, `spiral_nudges`, `s
 variables `TE_INJECT`, `TE_UNTOOL`, `TE_SPIRAL`, ...; all of them are still read (`spiral=guard`
 as `loopguard=stop`, which works as `nudge`), and a new name set alongside its old one wins.
 `config set` writes the new name. The earlier commands `te facts` and `te untool`, and
-`/tokeneconomizer:facts` and `/tokeneconomizer:untool`, still work.
+`/tokenopt:facts` and `/tokenopt:untool`, still work.
 
 ## Repository map
 
@@ -539,7 +539,7 @@ agent knows where things are before it starts reading files. Turn it on per repo
 
 ```bash
 pip install aider-chat                      # or: pipx install aider-chat / uv tool install aider-chat
-~/.tokeneconomizer/bin/te config set repomap=on      # settings are shared by every agent
+~/.tokenopt/bin/te config set repomap=on      # settings are shared by every agent
 ```
 
 - **What goes in.** At most `repomap_tokens` tokens (default 2048), once per session. On Claude
@@ -586,7 +586,7 @@ sessions already use (a Claude subscription or Anthropic API key, your Codex log
 Copilot's subscription, or the provider and login Pi is set up with), are billed there, and are
 shown in `status`. Copilot with BYOK is the exception; see [Copilot CLI](#copilot-cli).
 
-A call that gets no reply leaves a line in `~/.tokeneconomizer/errors.log`. If the CLI answers
+A call that gets no reply leaves a line in `~/.tokenopt/errors.log`. If the CLI answers
 that it is not signed in, that agent's calls are also paused (the loop guard then redirects only
 at its backstop), the next session start says so once, and `config set microskills=on` (or
 `loopguard=on`) tries again. `toolprune measure` on Claude Code makes its two calls the same way,
@@ -596,10 +596,10 @@ and only when you run it.
 
 | Symptom | Fix |
 |---|---|
-| a command prints an import error, or the hooks seem to do nothing | run `~/.tokeneconomizer/bin/te doctor` (or `plugin/scripts/te doctor` in the clone) and read its errors.log lines |
+| a command prints an import error, or the hooks seem to do nothing | run `~/.tokenopt/bin/te doctor` (or `plugin/scripts/te doctor` in the clone) and read its errors.log lines |
 | errors.log says the package "was not found for the plugin" | the clone the plugin was installed from moved or is gone: add it again, or use the [self-contained install](#codex) |
-| `TokenEconomizer needs Python >= 3.10 (this is 3.x)` | install Python 3.10+ or set `TE_PYTHON` to one |
+| `TokenOpt needs Python >= 3.10 (this is 3.x)` | install Python 3.10+ or set `TE_PYTHON` to one |
 | the deny list leaves nothing out after many sessions | run `toolprune refresh-catalog` (Claude Code, Copilot) |
-| a Codex deny list was applied but nothing changed | trust the project in Codex; `~/.tokeneconomizer/bin/te --host codex doctor` says whether it is trusted |
+| a Codex deny list was applied but nothing changed | trust the project in Codex; `~/.tokenopt/bin/te --host codex doctor` says whether it is trusted |
 | errors.log has `sidecall copilot: no reply`, and a session start says the plugin's model calls are paused | they cannot use a Copilot BYOK provider ([Copilot CLI](#copilot-cli)): micro-skills keeps its facts that need no model call (`microskills=envfacts` stops trying the proposer), and the loop guard redirects only at its backstop. Once Copilot is signed in, `config set microskills=on` (or `loopguard=on`) tries again |
 | `te` shows another agent's state | add `--host claude`, `codex`, `copilot` or `pi` |

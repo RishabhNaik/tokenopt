@@ -454,10 +454,10 @@ def filter_tasks(tasks, domain, group=None):
     """Subset a driver task list to the canonical workload, preserving its order.
 
     `tasks` is the list of ``{instance_id, problem_statement, repo}`` dicts the driver
-    loads from ``TOKENECONOMIZER_<DOMAIN>_TASKS``. Use this to pin a run to exactly the
+    loads from ``TOKENOPT_<DOMAIN>_TASKS``. Use this to pin a run to exactly the
     evaluated instances instead of whatever the task file happens to contain::
 
-        tasks = json.load(open(os.environ['TOKENECONOMIZER_SWEBENCH_TASKS']))
+        tasks = json.load(open(os.environ['TOKENOPT_SWEBENCH_TASKS']))
         tasks = workloads.filter_tasks(tasks, 'swebench', 'pydata/xarray')
 
     Unlike the driver's ``--repo`` prefix match, an empty result is returned as empty

@@ -255,13 +255,13 @@ class OrchAcceptanceTests(unittest.TestCase):
         rdata = orch.read_json(self.root / ".orch" / "routines.json", {})
         self.assertIn("flaky", rdata.get("disabled", []))
 
-    def test_tokeneconomizer_per_project_injection_and_cli(self) -> None:
-        from tokeneconomizer.plugin import cli as te_cli
-        from tokeneconomizer.plugin import controller, hosts, context as te_ctx
+    def test_tokenopt_per_project_injection_and_cli(self) -> None:
+        from tokenopt.plugin import cli as te_cli
+        from tokenopt.plugin import controller, hosts, context as te_ctx
 
         with tempfile.TemporaryDirectory() as proj_tmp:
             proj = Path(proj_tmp)
-            env = {**os.environ, "TOKENECONOMIZER_HOME": str(proj / ".te_state"), "TE_HOST": "antigravity", "TE_REPOMAP": "off"}
+            env = {**os.environ, "TOKENOPT_HOME": str(proj / ".te_state"), "TE_HOST": "antigravity", "TE_REPOMAP": "off"}
             ctx = te_ctx.LiveContext.build(hosts.Antigravity(), str(proj), env, session_id="sess-orch-1")
             ctrl = controller.LiveController(
                 ctx, {"hook_event_name": "SessionStart", "session_id": "sess-orch-1", "source": "startup", "cwd": str(proj)}

@@ -67,8 +67,8 @@ def _fold_microskills(ctx, adapter, run_dir, session_id, injected=None):
     profile = ctx.config.microskills
     if profile == "off":
         return None
-    from tokeneconomizer.config import InjectionConfig
-    from tokeneconomizer.microskills import PrefixStage
+    from tokenopt.config import InjectionConfig
+    from tokenopt.microskills import PrefixStage
     icfg = InjectionConfig(enabled=True, profile=profile,
                            propose_every=ctx.config.microskills_propose_every,
                            max_facts=ctx.config.microskills_max_facts,
@@ -117,8 +117,8 @@ def _fold_toolprune(ctx, adapter, run_dir, session_id, transcript=None, workdir=
     if ctx.host.name == "codex":
         return _fold_toolprune_codex(ctx, adapter, session_id, transcript, workdir, prompts)
     host = ctx.host.name
-    from tokeneconomizer.config import ToolingConfig
-    from tokeneconomizer.toolprune import ToolingStage
+    from tokenopt.config import ToolingConfig
+    from tokenopt.toolprune import ToolingStage
     st = ctx.store.read("untool.json") or {}
     # The stage proposes never-used tools unused for the session floor; `enough_evidence`
     # decides among them.
@@ -223,8 +223,8 @@ def _fold_toolprune_codex(ctx, adapter, session_id, transcript, workdir, prompts
         with no use ever -- the profile alone demotes collaboration after one unused task, which
         was right for a sealed benchmark stream and is too quick for a person's sessions. The
         profile counts sessions; the prompts are counted here (`loaded_prompts`)."""
-    from tokeneconomizer.config import ToolingConfig
-    from tokeneconomizer.toolprune import ToolingStage
+    from tokenopt.config import ToolingConfig
+    from tokenopt.toolprune import ToolingStage
     if not transcript or not workdir:
         return None
     cap_dir = os.path.join(workdir, "capabilities")

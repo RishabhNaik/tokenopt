@@ -23,7 +23,7 @@ import pytest
 from te_harness import codex
 from te_harness.guards import net_guard
 from te_bench import spiral_stage as spiral_mech
-from tokeneconomizer.toolprune import codex as codex_untool, stage as tooling
+from tokenopt.toolprune import codex as codex_untool, stage as tooling
 
 _REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 

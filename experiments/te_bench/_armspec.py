@@ -20,7 +20,7 @@ An `Arm` is (mode, config-factory, env-overlay, scaffold):
                   container. **A name, not an object**: the string is resolved lazily by
                   the harness through ``te_bench.baselines.get()``. That is what lets
                   an arm table mention `rtk` without importing the baselines package, which
-                  in turn is what keeps `import tokeneconomizer` free of their dependencies.
+                  in turn is what keeps `import tokenopt` free of their dependencies.
 
 A scaffold deliberately does not appear in `EconomizerConfig`: the economizer must not be
 able to see or reach one. The arm tables are where a mechanism config and a scaffold name
@@ -28,7 +28,7 @@ meet, and the only place an arm name maps to either.
 """
 import collections
 
-from tokeneconomizer.config import EconomizerConfig, InjectionConfig, ToolingConfig, SpiralConfig
+from tokenopt.config import EconomizerConfig, InjectionConfig, ToolingConfig, SpiralConfig
 
 __all__ = ["Arm", "cfg", "arm"]
 

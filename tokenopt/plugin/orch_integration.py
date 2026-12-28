@@ -76,7 +76,7 @@ def build_session_context(repo_root: str) -> Tuple[Optional[str], Optional[str]]
     notice = None
     if created:
         notice = (
-            f"TokenEconomizer: initialized `.orch/` and `.orch/orch.py` in `{root}` "
+            f"TokenOpt: initialized `.orch/` and `.orch/orch.py` in `{root}` "
             f"(see `.orch/PLANNER.md`, run with `te orch run`)."
         )
     return "\n\n".join(parts), notice

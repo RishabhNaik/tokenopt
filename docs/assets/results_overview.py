@@ -6,11 +6,11 @@ are also the README teaser's closing numbers (teaser.py); the README no longer s
 
 Left panel    mean cost per task, % lower than default execution, with +/- one standard
               deviation. One series, so one hue and no legend; the value sits at the bar's tip.
-Right panel   Pass@1, default and TokenEconomizer, as a dumbbell per combination, with the
+Right panel   Pass@1, default and TokenOpt, as a dumbbell per combination, with the
               change in points beside it. A different measure on a different scale, so a
               second panel rather than a second axis.
 
-The numbers are the paper's (arXiv 2610.22732, Table 1, the TokenEconomizer row against
+The numbers are the paper's (arXiv 2610.22732, Table 1, the TokenOpt row against
 default), as the project page shows them; nothing here is computed from runs in this
 repository.
 """
@@ -27,7 +27,7 @@ from matplotlib.patches import FancyBboxPatch
 OUT_DIR = Path(__file__).resolve().parent
 PNG_DPI = 300
 
-# (agent, model, cost change %, its s.d., Pass@1 default, Pass@1 TokenEconomizer)
+# (agent, model, cost change %, its s.d., Pass@1 default, Pass@1 TokenOpt)
 ROWS = [
     ("Claude Code", "Sonnet 5", -23.6, 1.8, 74.7, 76.0),
     ("Claude Code", "Opus 4.8", -30.9, 2.1, 74.0, 73.0),
@@ -36,7 +36,7 @@ ROWS = [
     ("Copilot CLI", "Sonnet 5", -18.4, 1.5, 75.0, 77.6),
 ]
 
-# The project page's colors: TokenEconomizer's mark, a gray for default that still clears
+# The project page's colors: TokenOpt's mark, a gray for default that still clears
 # 3:1 on white, and text, rules and grid one step off the surface.
 TE = "#285E9F"
 DEFAULT = "#8A939C"
@@ -109,7 +109,7 @@ def main():
     left.set_title("Mean cost per task, lower than default", loc="left", fontsize=FS_TITLE,
                    color=INK, fontweight="bold", pad=8)
 
-    # Pass@1: default and TokenEconomizer.
+    # Pass@1: default and TokenOpt.
     style_axis(right)
     right.set_xlim(71.5, 83.5)
     right.set_xticks([72, 76, 80], ["72", "76", "80"])
@@ -129,7 +129,7 @@ def main():
                     fontweight="bold", pad=8)
     handles = [Line2D([], [], marker="o", linestyle="none", markersize=DOT, color=c,
                       markeredgecolor=SURFACE, markeredgewidth=RING, label=lab)
-               for c, lab in ((DEFAULT, "default"), (TE, "TokenEconomizer"))]
+               for c, lab in ((DEFAULT, "default"), (TE, "TokenOpt"))]
     fig.legend(handles=handles, loc="center left", bbox_to_anchor=(0.655, 0.09), ncol=2,
                frameon=False, fontsize=FS_TICK, labelcolor=INK, handletextpad=0.2,
                columnspacing=1.0, borderaxespad=0)

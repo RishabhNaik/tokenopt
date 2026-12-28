@@ -3,7 +3,7 @@
 Every reading method delegates to the core's `trace` reader and tool sets, so
 this adapter carries the canonical SWE-bench behavior with no dependency on the Docker/CLI
 harness. The only domain-specific I/O is `problem_statements()`, which loads the task-spec
-JSON (issue text per instance) named by the `TOKENECONOMIZER_SWEBENCH_TASKS` env var. That
+JSON (issue text per instance) named by the `TOKENOPT_SWEBENCH_TASKS` env var. That
 path is a PLACEHOLDER: point it at your SWE-bench_Verified instances JSON
 (a list of objects with `instance_id` + `problem_statement`).
 """
@@ -11,12 +11,12 @@ import json
 import os
 import re
 
-from tokeneconomizer import trace
-from tokeneconomizer.toolprune.tools import INAPPLICABLE_TOOLS, PROTECTED_TOOLS
+from tokenopt import trace
+from tokenopt.toolprune.tools import INAPPLICABLE_TOOLS, PROTECTED_TOOLS
 
 # Task-spec source for the per-task tool judge. PLACEHOLDER: set this env var to the path
 # of your SWE-bench instances JSON (list of {instance_id, problem_statement, ...}).
-SWEBENCH_TASKS_ENV = "TOKENECONOMIZER_SWEBENCH_TASKS"
+SWEBENCH_TASKS_ENV = "TOKENOPT_SWEBENCH_TASKS"
 
 # Strip direct links to the gold solution (the repo's own PR/issue/commit/blob URLs) from a
 # problem statement so the prompt can't hand the agent the answer's location. Bare ticket
@@ -56,7 +56,7 @@ class SwebenchAdapter:
 
     def __init__(self, tasks_path=None):
         """`tasks_path` locates the SWE-bench instances JSON; defaults to the
-        TOKENECONOMIZER_SWEBENCH_TASKS env var (a placeholder you set for your dataset)."""
+        TOKENOPT_SWEBENCH_TASKS env var (a placeholder you set for your dataset)."""
         self.tasks_path = tasks_path or os.environ.get(SWEBENCH_TASKS_ENV)
 
     # ---- trajectory reading ----
@@ -84,14 +84,14 @@ class SwebenchAdapter:
 
     # ---- spiral envelope ----
     def spiral_snapshot(self, path):
-        from tokeneconomizer.loopguard import state_from_trajectory
+        from tokenopt.loopguard import state_from_trajectory
         return state_from_trajectory(path).snapshot()
 
     # ---- per-task judge inputs ----
     def problem_statements(self):
         """{instance_id: redacted_problem_statement} loaded from the task-spec JSON.
 
-        Raises if no task path is configured (set TOKENECONOMIZER_SWEBENCH_TASKS or pass
+        Raises if no task path is configured (set TOKENOPT_SWEBENCH_TASKS or pass
         tasks_path=) -- the per-task tool judge cannot run without the issue text."""
         if not self.tasks_path:
             raise RuntimeError(
@@ -107,7 +107,7 @@ class SwebenchAdapter:
 
     def env_vocabulary(self):
         """SWE-bench repositories are Python projects in git checkouts."""
-        from tokeneconomizer.microskills import PYTHON_GIT
+        from tokenopt.microskills import PYTHON_GIT
         return PYTHON_GIT
 
     def classify_domain(self):

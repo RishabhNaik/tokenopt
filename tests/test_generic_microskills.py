@@ -3,10 +3,10 @@ well as tests, every edited file -- while the experiments keep the paper's readi
 import hashlib
 import json
 
-from tokeneconomizer.microskills import GENERIC, NODE_WEB, PYTHON_GIT, observe
-from tokeneconomizer.microskills import distiller as dist
-from tokeneconomizer.microskills import envfacts as ef
-from tokeneconomizer.plugin.adapter import detect_vocabulary
+from tokenopt.microskills import GENERIC, NODE_WEB, PYTHON_GIT, observe
+from tokenopt.microskills import distiller as dist
+from tokenopt.microskills import envfacts as ef
+from tokenopt.plugin.adapter import detect_vocabulary
 from fixtures import write_claude_transcript
 
 

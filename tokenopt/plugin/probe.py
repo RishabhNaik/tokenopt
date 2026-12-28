@@ -110,7 +110,7 @@ def _session_env(state, trap):
     # sessions must only propose one, as `toolprune=auto` would apply it for all the rest.
     # Micro-skills is off by default; the probe checks that a learned fact reaches the context,
     # and the trap's fact is one the free layer learns without a model call.
-    env.update(TOKENECONOMIZER_HOME=state, PATH=trap + os.pathsep + env.get("PATH", ""),
+    env.update(TOKENOPT_HOME=state, PATH=trap + os.pathsep + env.get("PATH", ""),
                TE_TOOLPRUNE="propose", TE_MICROSKILLS="envfacts")
     return env
 
@@ -189,7 +189,7 @@ def run(sessions=6, model=None, keep=False, cli="copilot", out=print):
         env = _session_env(state, trap)
         route = ("BYOK " + (os.environ.get("COPILOT_PROVIDER_TYPE") or "openai")
                  if os.environ.get("COPILOT_PROVIDER_BASE_URL") else "Copilot subscription")
-        out(f"TokenEconomizer probe -- Copilot ({route}), model {model or '(Copilot default)'}, "
+        out(f"TokenOpt probe -- Copilot ({route}), model {model or '(Copilot default)'}, "
             f"plugin {plugin}")
         if not base:
             out("  note: Copilot trusts no folder here, so the deny list cannot take effect "

@@ -17,11 +17,11 @@ runner is threaded) and calls each mechanism's post-task hook in a fixed order
 SwebenchAdapter). `runner` may be an AgentRunner or a bare ``(prompt, model) ->
 (text, eff_tokens)`` optimizer callable; it is adapted for the mechanisms automatically.
 """
-from tokeneconomizer.config import EconomizerConfig
+from tokenopt.config import EconomizerConfig
 from .runner import as_optimizer_callable
 from .adapters.swebench import SwebenchAdapter
-from tokeneconomizer.microskills import PrefixStage
-from tokeneconomizer.toolprune import ToolingStage
+from tokenopt.microskills import PrefixStage
+from tokenopt.toolprune import ToolingStage
 from .spiral_stage import SpiralStage
 
 

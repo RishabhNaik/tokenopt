@@ -5,7 +5,7 @@ description: Use `.orch/` Planner/Worker Orchestrator (v2) to plan tasks into `.
 
 # Planner / Worker Orchestrator (`.orch/`)
 
-TokenEconomizer automatically initializes `.orch/` and `.orch/orch.py` for every project you open.
+TokenOpt automatically initializes `.orch/` and `.orch/orch.py` for every project you open.
 
 ## Roles
 - **Planner (this IDE agent)**: Updates `.orch/project.md`, writes self-contained task files in `.orch/plan/NN-name.md`, reviews `.orch/progress.md` / `.orch/outbox/*` / `.orch/stale.md`, and approves routines. **Never implements.**

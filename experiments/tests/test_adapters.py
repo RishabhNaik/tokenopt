@@ -33,7 +33,7 @@ def test_swebench_reading_methods_delegate():
 def test_no_hardcoded_dataset_roots():
     # Constructing without env vars must not bake in a host path; the error only fires
     # when the task spec is actually requested.
-    for env in ("TOKENECONOMIZER_CREDDATA_ROOT", "TOKENECONOMIZER_REPOSVUL_ROOT"):
+    for env in ("TOKENOPT_CREDDATA_ROOT", "TOKENOPT_REPOSVUL_ROOT"):
         os.environ.pop(env, None)
     with pytest.raises(RuntimeError):
         CredDataAdapter().repo_ids()
@@ -42,7 +42,7 @@ def test_no_hardcoded_dataset_roots():
 
 
 def test_swebench_problem_statements_requires_config():
-    os.environ.pop("TOKENECONOMIZER_SWEBENCH_TASKS", None)
+    os.environ.pop("TOKENOPT_SWEBENCH_TASKS", None)
     with pytest.raises(RuntimeError):
         SwebenchAdapter().problem_statements()
 

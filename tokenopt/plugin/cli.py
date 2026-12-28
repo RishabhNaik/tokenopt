@@ -1,5 +1,5 @@
 # Modified in tokenopt (2026): added Antigravity host and Planner/Worker Orchestrator support.
-"""`te` -- inspect and steer what TokenEconomizer does in your sessions.
+"""`te` -- inspect and steer what TokenOpt does in your sessions.
 
     te status                         what it has learned for this repository, and what it did
     te microskills                    the facts it injects, and the ones still forming
@@ -74,10 +74,10 @@ def _refuse_unwritable(path):
     why = _unwritable(path)
     if why is None:
         return 0
-    print(f"not changed: TokenEconomizer cannot write its state in {path} ({why}). Inside a "
+    print(f"not changed: TokenOpt cannot write its state in {path} ({why}). Inside a "
           f"sandboxed agent, run this command with permission to write outside the workspace "
           f"(Codex asks you to approve it), or run it from a terminal as "
-          f"`~/.tokeneconomizer/bin/te {' '.join(sys.argv[1:]) or '...'}`.")
+          f"`~/.tokenopt/bin/te {' '.join(sys.argv[1:]) or '...'}`.")
     return 1
 
 
@@ -138,7 +138,7 @@ def cmd_status(args):
     if args.json:
         print(json.dumps(out, indent=2, default=str))
         return 0
-    print(f"TokenEconomizer -- {out['repo']} ({ctx.host.name})")
+    print(f"TokenOpt -- {out['repo']} ({ctx.host.name})")
     print(f"  repository   {ctx.repo.root}, {repos.describe(ctx.repo)}")
     print(f"  state        {out['state']}")
     print(f"  config       microskills={cfg.microskills} toolprune={cfg.toolprune} "
@@ -770,7 +770,7 @@ def cmd_flows(args):
         for c in created:
             print(f"  + {c['script']}  ({c['flow']})")
     if saved:
-        print("\nActive project automations (.tokeneconomizer/automations/):")
+        print("\nActive project automations (.tokenopt/automations/):")
         for rec in saved.values():
             print(f"  - {rec['script']}  ({rec['count']}x across {rec['sessions']} sess)")
     if not det:
@@ -843,7 +843,7 @@ def cmd_doctor(args):
             pkgs = json.load(open(settings, encoding="utf-8")).get("packages") or []
         except (OSError, ValueError, AttributeError):
             pkgs = []
-        mine = [p for p in pkgs if "tokeneconomizer" in json.dumps(p).lower()]
+        mine = [p for p in pkgs if "tokenopt" in json.dumps(p).lower()]
         print(f"pi          package {'installed: ' + str(mine[0]) if mine else 'not in ' + settings}")
     ctx = _ctx(args)
     print(f"repository  {ctx.repo.root}: {repos.describe(ctx.repo)}; state {ctx.repo.key}")

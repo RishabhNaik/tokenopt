@@ -13,8 +13,8 @@ driver
 remains the entry point the docs point at and every existing import keeps working.
 
 **Importing this module does not pull a baseline's dependencies.** The arm tables name a
-scaffold with a string and the harness resolves it lazily, so `import tokeneconomizer` and
-`import te_bench.arms` both stay light -- and `tokeneconomizer/__init__.py`
+scaffold with a string and the harness resolves it lazily, so `import tokenopt` and
+`import te_bench.arms` both stay light -- and `tokenopt/__init__.py`
 deliberately does not import this module, so the zero-dependency core import is unchanged.
 """
 from ._armspec import Arm, arm, cfg

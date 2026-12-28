@@ -1,30 +1,30 @@
-"""TokenEconomizer MCP App server for Antigravity Desktop (side pane & global sidebar).
+"""TokenOpt MCP App server for Antigravity Desktop (side pane & global sidebar).
 
 Speaks MCP stdio JSON-RPC 2.0 (newline-delimited JSON) with stdlib only:
-  - Resource: `ui://tokeneconomizer/app.html` (text/html;profile=mcp-app)
-  - Tool `open_dashboard`: opens the TokenEconomizer UI in the side pane / sidebar
+  - Resource: `ui://tokenopt/app.html` (text/html;profile=mcp-app)
+  - Tool `open_dashboard`: opens the TokenOpt UI in the side pane / sidebar
   - App-only tools (`visibility: ["app"]`):
       * `app_get_dashboard`: returns repos, sessions, usage, config, microskills, and
         per-step context/cache/compaction timeline for the selected repo & session
-      * `app_set_config`: updates TokenEconomizer settings from the UI
+      * `app_set_config`: updates TokenOpt settings from the UI
 """
 import glob
 import json
 import os
 import sys
 
-# Ensure `tokeneconomizer` is importable when launched from the plugin directory.
+# Ensure `tokenopt` is importable when launched from the plugin directory.
 _HERE = os.path.dirname(os.path.realpath(__file__))
 _REPO_ROOT = os.path.dirname(os.path.dirname(_HERE))
-if os.path.isfile(os.path.join(_REPO_ROOT, "tokeneconomizer", "__init__.py")):
+if os.path.isfile(os.path.join(_REPO_ROOT, "tokenopt", "__init__.py")):
     sys.path.insert(0, _REPO_ROOT)
 
-from tokeneconomizer import loopguard, trace  # noqa: E402
-from tokeneconomizer.plugin import accounting, changes, config as te_config, hosts, repomap, repos  # noqa: E402
-from tokeneconomizer.plugin.context import LiveContext  # noqa: E402
-from tokeneconomizer.plugin.paths import state_root  # noqa: E402
+from tokenopt import loopguard, trace  # noqa: E402
+from tokenopt.plugin import accounting, changes, config as te_config, hosts, repomap, repos  # noqa: E402
+from tokenopt.plugin.context import LiveContext  # noqa: E402
+from tokenopt.plugin.paths import state_root  # noqa: E402
 
-APP_URI = "ui://tokeneconomizer/app.html"
+APP_URI = "ui://tokenopt/app.html"
 PROTOCOL_VERSION = "2024-11-05"
 
 
@@ -35,7 +35,7 @@ def _app_html_path():
     for cand in (
         os.path.join(_REPO_ROOT, "plugin", "antigravity", "app.html"),
         os.path.join(os.path.dirname(_HERE), "app.html"),
-        os.path.expanduser("~/.gemini/config/plugins/tokeneconomizer/app.html"),
+        os.path.expanduser("~/.gemini/config/plugins/tokenopt/app.html"),
     ):
         if os.path.exists(cand):
             return cand
@@ -45,7 +45,7 @@ def _app_html_path():
 def _read_app_html():
     p = _app_html_path()
     if not p:
-        return "<html><body><h3>TokenEconomizer app.html not found</h3></body></html>"
+        return "<html><body><h3>TokenOpt app.html not found</h3></body></html>"
     with open(p, encoding="utf-8") as fh:
         return fh.read()
 
@@ -277,8 +277,8 @@ def _build_dashboard(cwd="", session_id="", transcript=""):
 TOOLS = [
     {
         "name": "open_dashboard",
-        "title": "TokenEconomizer",
-        "description": "Open the TokenEconomizer metrics dashboard showing token usage, prompt cache hit/miss rates, compaction events, and efficiency controls.",
+        "title": "TokenOpt",
+        "description": "Open the TokenOpt metrics dashboard showing token usage, prompt cache hit/miss rates, compaction events, and efficiency controls.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -289,8 +289,8 @@ TOOLS = [
             "ui": {"resourceUri": APP_URI},
             "com.google.antigravity/ui": {
                 "entrypoints": [
-                    {"type": "aux_pane", "title": "TokenEconomizer"},
-                    {"type": "global", "title": "TokenEconomizer"},
+                    {"type": "aux_pane", "title": "TokenOpt"},
+                    {"type": "global", "title": "TokenOpt"},
                 ]
             },
         },
@@ -298,7 +298,7 @@ TOOLS = [
     {
         "name": "app_get_dashboard",
         "title": "Get Dashboard Data",
-        "description": "Fetch live TokenEconomizer metrics and context timeline for the UI.",
+        "description": "Fetch live TokenOpt metrics and context timeline for the UI.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -311,8 +311,8 @@ TOOLS = [
     },
     {
         "name": "app_set_config",
-        "title": "Update TokenEconomizer Config",
-        "description": "Update a TokenEconomizer setting from the UI.",
+        "title": "Update TokenOpt Config",
+        "description": "Update a TokenOpt setting from the UI.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -343,7 +343,7 @@ def _handle_request(req):
                     "tools": {"listChanged": False},
                     "resources": {"subscribe": False, "listChanged": False},
                 },
-                "serverInfo": {"name": "tokeneconomizer", "version": "0.1.0"},
+                "serverInfo": {"name": "tokenopt", "version": "0.1.0"},
             },
         }
     if method == "ping":
@@ -358,7 +358,7 @@ def _handle_request(req):
                 "resources": [
                     {
                         "uri": APP_URI,
-                        "name": "TokenEconomizer Dashboard",
+                        "name": "TokenOpt Dashboard",
                         "mimeType": "text/html;profile=mcp-app",
                         "_meta": {"ui": {"prefersBorder": False}},
                     }
@@ -395,7 +395,7 @@ def _handle_request(req):
             u = data["usage"]
             sm = data["timeline"].get("summary") or {}
             summary = (
-                f"TokenEconomizer ({data['repo']['label']}): "
+                f"TokenOpt ({data['repo']['label']}): "
                 f"{accounting.fmt_tokens(u['effective_tokens'])} effective tokens across "
                 f"{u['total_sessions']} session(s); current trace cache hit "
                 f"{sm.get('overall_hit_frac', 0):.1%}, peak ctx "

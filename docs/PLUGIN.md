@@ -3,7 +3,7 @@
 How the plugin runs the three mechanisms inside your own Claude Code, Codex, Copilot CLI and Pi
 sessions, through the hooks (on Pi, the extension events) each agent exposes: what it does at
 each hook, what differs from the experiments and why, the agent behaviour each choice rests on,
-where its state lives, and its known limitations. The code is `tokeneconomizer/plugin/` (what
+where its state lives, and its known limitations. The code is `tokenopt/plugin/` (what
 the hooks run) and `plugin/` (the packaging for each agent). To install and use it, see
 [`plugin/README.md`](../plugin/README.md).
 
@@ -45,7 +45,7 @@ re-tuned. Three things it adds:
   the redirect already written. Each job's spend is charged to the ledger when it is spent.
 
 Every hook fails open: any error becomes an empty output (no change) and a traceback in
-`~/.tokeneconomizer/errors.log`. The hooks are stdlib only, and none waits on a model call.
+`~/.tokenopt/errors.log`. The hooks are stdlib only, and none waits on a model call.
 
 ## 2. What changes relative to the experimental setting
 
@@ -112,7 +112,7 @@ isolated `CODEX_HOME`, `--dangerously-bypass-hook-trust`; 2026-09-30):
   with `tool_response` a plain string and no exit code. Issue #38850 (PostToolUse not firing in
   Code Mode) did not reproduce on this build and model.
 * The plugin installs through Codex's own commands: `codex plugin marketplace add <dir>` reads
-  `.claude-plugin/marketplace.json`, and `codex plugin add tokeneconomizer@tokeneconomizer`
+  `.claude-plugin/marketplace.json`, and `codex plugin add tokenopt@tokenopt`
   **copies** the plugin into `$CODEX_HOME/plugins/cache/…` and enables it, dropping the `lib`
   symlink to the package; the bootstrap then finds the package in the checkout `config.toml`
   records as the marketplace's `source` (verified 2026-10-14). `"${PLUGIN_ROOT:-…}"` in the hook
@@ -130,14 +130,14 @@ isolated `CODEX_HOME`, `--dangerously-bypass-hook-trust`; 2026-09-30):
   …), which listed every command twice in its skill picker beside `codex-skills/`. The slash
   commands therefore live in `slash-commands/`, which the Claude Code and Copilot manifests name
   and Codex does not read (verified 2026-10-17).
-* Codex lists a plugin's skills under the plugin's name, `tokeneconomizer:<skill>` (every release
+* Codex lists a plugin's skills under the plugin's name, `tokenopt:<skill>` (every release
   from 0.131.0, the first with `codex plugin add`, to 0.163.0), and in `codex exec` a `$` mention
-  matches only that full name: `$tokeneconomizer-status`, the name these guides once gave, reached
-  no skill. The skills are therefore named after the commands, so `$tokeneconomizer:status` reads
-  as `/tokeneconomizer:status` does on the other agents (verified 2026-10-21, with arguments:
-  `$tokeneconomizer:config set loopguard=off --global`). Releases before 0.141.0 install the
+  matches only that full name: `$tokenopt-status`, the name these guides once gave, reached
+  no skill. The skills are therefore named after the commands, so `$tokenopt:status` reads
+  as `/tokenopt:status` does on the other agents (verified 2026-10-21, with arguments:
+  `$tokenopt:config set loopguard=off --global`). Releases before 0.141.0 install the
   plugin but never run its hooks (tried: 0.131.0, 0.135.0, 0.140.0).
-  A question in plain words is a weaker route: on `gpt-5.4-mini`, *"what has TokenEconomizer
+  A question in plain words is a weaker route: on `gpt-5.4-mini`, *"what has TokenOpt
   learned here?"* ran the skill's command in none of six `codex exec` runs, under either naming
   (the model read the plugin's state files instead), so the guides name the skill.
 
@@ -165,7 +165,7 @@ feature flags):
   not show, so `toolprune measure` understates them, and its output says so.
 * `[[skills.config]] enabled = false` hides the bundled skills listing from the user-level
   config only. A per-repository decision does not belong there, so `skills` is not offered.
-* The plugin writes each toggle as a line marked `# tokeneconomizer:<capability>` into the
+* The plugin writes each toggle as a line marked `# tokenopt:<capability>` into the
   file. It never overrides a key you already set, and `restore` removes exactly its own lines.
 * Code mode routes every call through one `exec` tool (`tools.view_image(…)`,
   `tools.web__run(…)`), recorded as `response_item` `custom_tool_call` records, not as rollout
@@ -238,8 +238,8 @@ itself, with no model and no quota:
   them. Copilot substitutes only `$ARGUMENTS` in a command's text: `${CLAUDE_PLUGIN_ROOT}`,
   `${PLUGIN_ROOT}`, `${COPILOT_PLUGIN_ROOT}` and `{{plugin_root}}` arrive literally, and its shell
   exports none of them. So every session start now keeps a launcher at
-  `~/.tokeneconomizer/bin/te`, and the commands fall back to it when the substituted path is not
-  there. Through it, `/tokeneconomizer:status` printed Copilot's status in Copilot, and Claude
+  `~/.tokenopt/bin/te`, and the commands fall back to it when the substituted path is not
+  there. Through it, `/tokenopt:status` printed Copilot's status in Copilot, and Claude
   Code's still printed Claude's.
 * A side effect to know when scripting Copilot's TUI: under an editor's terminal (`TERM_PROGRAM`
   set), its first run offers to add a shift+enter binding and writes that editor's
@@ -258,12 +258,12 @@ itself, with no model and no quota:
 extension loaded with `--extension`, gpt-5.6-sol through an `openai-responses` provider in an
 isolated `PI_CODING_AGENT_DIR`):
 
-* Pi has no hook protocol; `plugin/pi/tokeneconomizer.ts` speaks the dispatcher's on Pi's
+* Pi has no hook protocol; `plugin/pi/tokenopt.ts` speaks the dispatcher's on Pi's
   behalf — `session_start`, `before_agent_start`, `tool_result`, `agent_end` and
   `session_shutdown` each become one `te-hook --host pi` call — and applies the answers with
   Pi's own levers: a system-prompt section, a steering message, a UI notice.
 * End to end: four synthetic Pi session files taught it that bare `pytest` is missing; in a real
-  session the `<tokeneconomizer>` section appeared in the session's recorded system prompt, the
+  session the `<tokenopt>` section appeared in the session's recorded system prompt, the
   model answered "Tests should be run with `python -m pytest …` because the `pytest` command is
   unavailable here", the guard folded its `bash` call, and the detached fold priced the session
   from Pi's own session file.
@@ -326,7 +326,7 @@ ended and was folded and priced. What the run showed:
   auto mode then ran the plugin's script with no prompt.
 * Codex asks for the folder (**Trust and continue**), then **Hooks need review**: **Review
   hooks**, **Trust all and continue**, or continue without them. Its default sandbox keeps
-  `~/.tokeneconomizer` read-only, and `$tokeneconomizer:config set …` failed with a traceback
+  `~/.tokenopt` read-only, and `$tokenopt:config set …` failed with a traceback
   until the skills that change state asked to leave the sandbox (`sandbox_permissions:
   require_escalated`); Codex now asks the user, and `te` refuses a change it could only half
   make. `/exit` keeps a session open to `codex resume` and sends no `SessionEnd`, so such a
@@ -483,7 +483,7 @@ within seconds of its exit; three proposer runs gave three distinct facts, in Pi
 system prompt from the fifth session on; a resumed conversation (`pi -c`) carried the same
 section, and its requests read the cache. The judge ran in the background as a bare `pi
 --print`, found a turn of identical failures stuck, and its redirect reached the agent as a
-steering message (a `custom_message` of type `tokeneconomizer`), after which it stopped
+steering message (a `custom_message` of type `tokenopt`), after which it stopped
 re-running the test and found the missing fixture. With every run piped (`npm test 2>&1 | tail
 -n 8`), each counted as failing and the judge found the turn stuck (0.90).
 
@@ -504,7 +504,7 @@ authored again under a new id; the experiments' prompt names the ids alone, as t
 
 ## 4. State and privacy
 
-All state is local, under `$TOKENECONOMIZER_HOME` (default `~/.tokeneconomizer`), one directory
+All state is local, under `$TOKENOPT_HOME` (default `~/.tokenopt`), one directory
 per repository and host: the mechanisms' own state, `ledger.jsonl` (one priced record per
 session), `events.jsonl` (every injection, redirect and still-stuck notice), and per-session guard state.
 Uninstalling the plugin leaves this directory; delete it to forget. `te repos` lists what it

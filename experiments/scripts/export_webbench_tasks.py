@@ -4,9 +4,9 @@
 Web-Bench needs three registries to agree, and this writes the one that is neither committed
 nor derivable at run time:
 
-  A  driver task list   this file            $TOKENECONOMIZER_WEBBENCH_TASKS   (JSON list of
+  A  driver task list   this file            $TOKENOPT_WEBBENCH_TASKS   (JSON list of
                                              {instance_id, problem_statement, repo})
-  B  projects tree      the Web-Bench checkout, $TOKENECONOMIZER_WEBBENCH_PROJECTS
+  B  projects tree      the Web-Bench checkout, $TOKENOPT_WEBBENCH_PROJECTS
   C  workload record    workloads/webbench.json, via scripts/export_workloads.py
 
 `experiments/te_bench/workloads.py` is the authority for WHICH projects and tasks are in the
@@ -21,7 +21,7 @@ Leaving A stale does not fail loudly -- the driver simply streams the OLD projec
 into the new project's evaluator session, and the harness raises
 `session is running 'X' but the task belongs to 'Y'` partway in.
 
-    python scripts/export_webbench_tasks.py             # write to $TOKENECONOMIZER_WEBBENCH_TASKS
+    python scripts/export_webbench_tasks.py             # write to $TOKENOPT_WEBBENCH_TASKS
     python scripts/export_webbench_tasks.py --check     # verify only, exit 1 if stale
 """
 import argparse
@@ -34,8 +34,8 @@ sys.path[:0] = [_EXPERIMENTS, os.path.dirname(_EXPERIMENTS)]  # te_harness; the 
 
 from te_bench import workloads  # noqa: E402
 
-PROJECTS_ENV = "TOKENECONOMIZER_WEBBENCH_PROJECTS"
-TASKS_ENV = "TOKENECONOMIZER_WEBBENCH_TASKS"
+PROJECTS_ENV = "TOKENOPT_WEBBENCH_PROJECTS"
+TASKS_ENV = "TOKENOPT_WEBBENCH_TASKS"
 
 
 def build(projects_root):

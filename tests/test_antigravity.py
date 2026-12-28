@@ -3,8 +3,8 @@ import os
 import tempfile
 import unittest
 
-from tokeneconomizer import trace
-from tokeneconomizer.plugin import hook, hosts
+from tokenopt import trace
+from tokenopt.plugin import hook, hosts
 
 
 class AntigravityTraceTests(unittest.TestCase):
@@ -95,8 +95,8 @@ class AntigravityTraceTests(unittest.TestCase):
             self.assertIn("compaction", tl["steps"][3]["events"])
 
     def test_frequent_changes_and_variable_candidates(self):
-        from tokeneconomizer.plugin import changes
-        from tokeneconomizer.plugin.store import Store
+        from tokenopt.plugin import changes
+        from tokenopt.plugin.store import Store
 
         with tempfile.TemporaryDirectory() as td:
             st = Store(td)
@@ -125,7 +125,7 @@ class AntigravityHookTests(unittest.TestCase):
             repo = os.path.join(td, "repo")
             os.makedirs(repo)
             te_home = os.path.join(td, "te_home")
-            env = dict(os.environ, TOKENECONOMIZER_HOME=te_home)
+            env = dict(os.environ, TOKENOPT_HOME=te_home)
 
             start_payload = {
                 "conversationId": "conv-123",
@@ -186,7 +186,7 @@ class AntigravityHookTests(unittest.TestCase):
                 ]) + "\n",
                 encoding="utf-8",
             )
-            env = {**os.environ, "TOKENECONOMIZER_HOME": str(Path(tmp) / "state"),
+            env = {**os.environ, "TOKENOPT_HOME": str(Path(tmp) / "state"),
                    "TE_SHADOW": "0", "TE_CONTEXT_WARN_TOKENS": "100000",
                    "TE_CONTEXT_SPIKE_TOKENS": "20000"}
             pre = {
@@ -217,8 +217,8 @@ class AntigravityHookTests(unittest.TestCase):
             self.assertEqual(out4, {})
 
     def test_redundant_flows_detected(self):
-        from tokeneconomizer.plugin import changes
-        from tokeneconomizer.plugin.store import Store
+        from tokenopt.plugin import changes
+        from tokenopt.plugin.store import Store
 
         with tempfile.TemporaryDirectory() as tmp:
             st = Store(tmp)
@@ -240,7 +240,7 @@ class AntigravityHookTests(unittest.TestCase):
             script_path = os.path.join(repo_dir, created[0]["script"])
             self.assertTrue(os.path.exists(script_path))
             self.assertTrue(os.access(script_path, os.X_OK))
-            self.assertTrue(os.path.exists(os.path.join(repo_dir, ".tokeneconomizer", "automations", "README.md")))
+            self.assertTrue(os.path.exists(os.path.join(repo_dir, ".tokenopt", "automations", "README.md")))
             # Second call is idempotent
             self.assertEqual(changes.auto_materialize(st, repo_dir, min_repeats=3, min_sessions=2), [])
 

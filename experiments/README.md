@@ -33,7 +33,7 @@ curl -fsSL https://gh.io/copilot-install | VERSION=1.0.84-7 bash     # Copilot C
 **1. Install and check the code.** Every command after `cd experiments` runs from this directory.
 
 ```bash
-git clone https://github.com/microsoft/TokenEconomizer.git && cd TokenEconomizer
+git clone https://github.com/microsoft/TokenEconomizer.git && cd TokenOpt
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e '.[test,baselines]'        # baselines: aider, for the RepoMap arms
 cd experiments
@@ -63,8 +63,8 @@ git clone https://github.com/bytedance/web-bench.git "$DATA/web-bench"
   && rush build --to @web-bench/eval --to @web-bench/calculator --to @web-bench/expressjs \
                 --to @web-bench/react --to @web-bench/zustand --to @web-bench/table \
   && cd projects/calculator && npx playwright install chromium chromium-headless-shell )
-export TOKENECONOMIZER_WEBBENCH_PROJECTS="$DATA/web-bench/projects"
-export TOKENECONOMIZER_WEBBENCH_TASKS="$DATA/webbench_tasks.json"
+export TOKENOPT_WEBBENCH_PROJECTS="$DATA/web-bench/projects"
+export TOKENOPT_WEBBENCH_TASKS="$DATA/webbench_tasks.json"
 python scripts/webbench_tasks_from_yaml.py --all    # zustand ships only tasks.yml
 python scripts/export_webbench_tasks.py
 ```
@@ -77,10 +77,10 @@ does not expand variables):
 | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` | your keys |
 | `COPILOT_PROVIDER_API_KEY` | your Anthropic key again: the Copilot CLI bills Anthropic through its own provider settings, already set in the file |
 | `DATA` | the data directory |
-| `TOKENECONOMIZER_RESULTS` | where results go, e.g. `$DATA/results` |
-| `TOKENECONOMIZER_SWEBENCH_TASKS` | `$DATA/swebench/swebench_tasks.json` |
+| `TOKENOPT_RESULTS` | where results go, e.g. `$DATA/results` |
+| `TOKENOPT_SWEBENCH_TASKS` | `$DATA/swebench/swebench_tasks.json` |
 | `TE_SWEBENCH_REPO` | `$DATA/SWE-bench` |
-| `TOKENECONOMIZER_WEBBENCH_PROJECTS`, `TOKENECONOMIZER_WEBBENCH_TASKS` | as exported in step 3 |
+| `TOKENOPT_WEBBENCH_PROJECTS`, `TOKENOPT_WEBBENCH_TASKS` | as exported in step 3 |
 
 **5. One paid task.** Before a full run, check that one task produces a graded row:
 
@@ -89,7 +89,7 @@ AGENT=claude MODEL=claude-sonnet-5 DOMAIN=swebench ARMS=baseline REPOS=sympy/sym
   LIMIT=1 DETACH=0 RUNNER=te_harness.swebench:make_runner bash scripts/launch/main_sweep.sh
 ```
 
-Its `row.json`, under `$TOKENECONOMIZER_RESULTS/claude_swebench_sonnet5/baseline/sympy_s0/`,
+Its `row.json`, under `$TOKENOPT_RESULTS/claude_swebench_sonnet5/baseline/sympy_s0/`,
 should show `num_turns` above zero, token counts, and a `resolved` value.
 
 ## Running the paper's experiments
@@ -107,10 +107,10 @@ The arms, by the names the paper uses:
 |---|---|
 | `baseline`, `baseline-medium`, `baseline-low` | default execution at high, medium and low effort |
 | `rtk`, `repomap` | the fixed strategies RTK and RepoMap |
-| `trimech` (`codex-trimech` on Codex) | TokenEconomizer |
-| `trimech-rtk`, `trimech-repomap` (`codex-trimech-…`) | TokenEconomizer+RTK, TokenEconomizer+RepoMap |
+| `trimech` (`codex-trimech` on Codex) | TokenOpt |
+| `trimech-rtk`, `trimech-repomap` (`codex-trimech-…`) | TokenOpt+RTK, TokenOpt+RepoMap |
 | `inject-only`, `untool-only`, `spiral-only` | micro-skills, tool pruning and the failure-loop guard alone |
-| `trimech-web` | TokenEconomizer on Web-Bench, whose streams are short |
+| `trimech-web` | TokenOpt on Web-Bench, whose streams are short |
 
 **SWE-Bench: Table 1, Figures 1(b) and 5, and the ablation in Table 2(a).**
 
@@ -153,7 +153,7 @@ public answers on GitHub. The rtk binary is downloaded into `$DATA/scaffolds`.
 
 ## Results
 
-Each lane writes one results tree, `$TOKENECONOMIZER_RESULTS/<agent>_<benchmark>_<model>/`
+Each lane writes one results tree, `$TOKENOPT_RESULTS/<agent>_<benchmark>_<model>/`
 (for example `claude_swebench_sonnet5`), with one directory per arm and cell
 (`<arm>/<repository>_s<seed>/`) and a run directory per task holding `row.json`,
 `transcript.jsonl` and `run_config.json`. At the end of a lane, `aggregate.py` writes

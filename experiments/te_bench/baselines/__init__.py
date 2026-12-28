@@ -1,6 +1,6 @@
 """External tool scaffolds — the baselines the mechanisms are compared against.
 
-These are NOT mechanisms. A mechanism is TokenEconomizer's own controller acting through
+These are NOT mechanisms. A mechanism is TokenOpt's own controller acting through
 the harness's existing seams; a scaffold here is somebody else's off-the-shelf tool
 (`rtk`, Serena, aider's repo map) installed into the sealed agent's container so its cost
 and resolve can be measured on the same honest basis.
@@ -14,7 +14,7 @@ invariants are kept structurally rather than by convention:
     invokes it, or imports `te_harness` -- so any harness that can implement those four can
     run these baselines, and `tests/test_baselines.py` asserts the import surface.
   * **The core never imports this package.** It lives with the experiments, outside
-    `tokeneconomizer`, so the economizer -- and the plugin built on it -- cannot see a
+    `tokenopt`, so the economizer -- and the plugin built on it -- cannot see a
     baseline even by accident. The one non-stdlib import the repo-map arm needs is in the
     core's `repomap_gen.py`, a subprocess entry point that nothing imports.
 
@@ -38,7 +38,7 @@ What a scaffold may NOT do:
   * change the cost basis. Setup runs before the agent starts and its tokens are the
     agent's own; the scaffold's install traffic is not billed to the model because it is
     not model traffic. An LLM-calling scaffold would have to charge itself through
-    `tokeneconomizer.ledger` like a mechanism does, and none of these do.
+    `tokenopt.ledger` like a mechanism does, and none of these do.
   * exclude a native tool. Serena wants the agent to stop using Read/Grep/Glob, and the
     original study achieved that with an INSTRUCTION, not `--disallowed-tools`. That is
     kept deliberately: Read is in PROTECTED_TOOLS, so an exclusion would be filtered out

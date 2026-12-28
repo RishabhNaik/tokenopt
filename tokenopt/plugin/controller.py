@@ -65,11 +65,11 @@ class LiveController:
     def _cmd(self, name):
         """How a person runs one of the plugin's commands on this host."""
         if self.host.name in ("claude", "copilot"):    # Copilot's TUI runs plugin commands too
-            return f"/tokeneconomizer:{name}"
+            return f"/tokenopt:{name}"
         if self.host.name == "pi":
             return f"/te {name}"                 # registered by the Pi extension
         if self.host.name == "codex":
-            return f"$tokeneconomizer:{name}"    # the plugin's Codex skills
+            return f"$tokenopt:{name}"    # the plugin's Codex skills
         if self.host.name == "antigravity":
             return f"te --host antigravity {name}"
         return f"te --host {self.host.name} {name}"
@@ -131,7 +131,7 @@ class LiveController:
                     digest = hashlib.sha1(text.encode("utf-8")).hexdigest()
                     if seen.get("injection") != digest:
                         outputs.append(self.host.notice(
-                            f"TokenEconomizer: added {n_facts} learned fact(s) about "
+                            f"TokenOpt: added {n_facts} learned fact(s) about "
                             f"{self.ctx.repo.label} to this session's context "
                             f"(review with `{self._cmd('microskills')}`)."))
                         seen["injection"] = digest
@@ -147,7 +147,7 @@ class LiveController:
             byok = (" (with your own model key, Copilot does not pass it to the plugin's hooks)"
                     if self.host.name == "copilot" else "")
             outputs.append(self.host.notice(
-                f"TokenEconomizer: the plugin's own model calls go through `{self.host.name} -p`, "
+                f"TokenOpt: the plugin's own model calls go through `{self.host.name} -p`, "
                 f"which answered that it is not signed in{byok}, so they are paused; facts that "
                 f"need no model call are still learned, and the loop guard redirects only at its "
                 f"backstop. `{self._cmd('config')} set microskills=on` (or `loopguard=on`) tries "
@@ -186,7 +186,7 @@ class LiveController:
                           scripts=[c["script"] for c in created_auto])
             for c in created_auto:
                 outputs.append(self.host.notice(
-                    f"TokenEconomizer automated repeated workflow '{c['flow']}' into "
+                    f"TokenOpt automated repeated workflow '{c['flow']}' into "
                     f"`{c['script']}` ({c['count']}x across {c['sessions']} chats)."))
         det_flows = changes.deterministic_candidates(self.store)
         seen_flows = list(seen.get("flow_candidates") or [])
@@ -221,7 +221,7 @@ class LiveController:
                            denylist.copilot_folder_trusted(root) if self.host.name == "copilot"
                            else None)
                 out.append(self.host.notice(
-                    f"TokenEconomizer removed {len(mine)} {unit}(s) this repository's sessions "
+                    f"TokenOpt removed {len(mine)} {unit}(s) this repository's sessions "
                     f"never used ({few(mine)}), from this session on. Review with `{cmd}`; "
                     f"`{cmd} restore` gives them back."
                     + (" (The agent reads that setting only in a trusted folder: trust this "
@@ -238,7 +238,7 @@ class LiveController:
             prop = []
         if prop and seen.get("untool") != ",".join(prop):
             out.append(self.host.notice(
-                f"TokenEconomizer: {len(prop)} {unit}(s) went unused in this repository's recent "
+                f"TokenOpt: {len(prop)} {unit}(s) went unused in this repository's recent "
                 f"sessions ({few(prop)}). Review with `{cmd}`; "
                 + (f"they could not be applied ({refused}), and `{cmd} apply` tries again."
                    if refused else f"nothing changes until you run `{cmd} apply`.")))
@@ -254,7 +254,7 @@ class LiveController:
         out = [self.host.context(event, block)]
         if not seen.get("repomap"):
             out.append(self.host.notice(
-                f"TokenEconomizer: added a map of {self.ctx.repo.label}'s key files and symbols "
+                f"TokenOpt: added a map of {self.ctx.repo.label}'s key files and symbols "
                 f"to this session's context (~{len(block) // 4} tokens; `repomap=off` to stop)."))
             seen["repomap"] = True
         return out
@@ -354,7 +354,7 @@ class LiveController:
             if tier > int(s.get("warned_ctx_tier") or 0):
                 s["warned_ctx_tier"] = tier
                 self._log("context_warn", reason="high_context", ctx=ctx, threshold=warn_tok)
-                msg = (f"TokenEconomizer: this chat's context is now ~{ctx // 1000}k tokens "
+                msg = (f"TokenOpt: this chat's context is now ~{ctx // 1000}k tokens "
                        f"(high cost per turn). Consider compacting (/compact) or starting a "
                        f"fresh conversation before consuming more.")
         elif spike_tok > 0 and len(steps) > 1 and delta >= spike_tok:
@@ -362,7 +362,7 @@ class LiveController:
                 s["warned_spike_step"] = step_idx
                 self._log("context_warn", reason="spike", ctx=ctx, delta_ctx=delta,
                           threshold=spike_tok)
-                msg = (f"TokenEconomizer: the last step spiked context by +{delta // 1000}k "
+                msg = (f"TokenOpt: the last step spiked context by +{delta // 1000}k "
                        f"tokens (now ~{ctx // 1000}k). Consider compacting or narrowing scope "
                        f"before consuming more.")
         if not msg or self.cfg.shadow:
@@ -469,7 +469,7 @@ class LiveController:
                 if not self.cfg.shadow:
                     out = merge_outputs(
                         self.host.context(event, body),
-                        self.host.notice(f"TokenEconomizer nudged this turn ({short}): the "
+                        self.host.notice(f"TokenOpt nudged this turn ({short}): the "
                                          f"same failure kept recurring."))
             elif action == "abort" and not g.abort_delivered:
                 # Still stuck after the redirect. The plugin never stops a turn itself -- the
@@ -481,7 +481,7 @@ class LiveController:
                           delivered="notice")
                 if not self.cfg.shadow:
                     headless = self.ctx.is_headless(self.host.transcript(self.p))
-                    text = (f"TokenEconomizer: this turn still looks stuck after a redirect "
+                    text = (f"TokenOpt: this turn still looks stuck after a redirect "
                             f"({short}, {g.cum_turns} tool calls). {self.host.stop_hint(headless)}")
                     out = self.host.notice(text)
                     if self.host.relays_notices:

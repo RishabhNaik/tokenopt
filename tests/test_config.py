@@ -1,8 +1,8 @@
 """Config: from_args maps the kept flags onto the three mechanism switches."""
 from types import SimpleNamespace
 
-from tokeneconomizer import EconomizerConfig
-from tokeneconomizer.config import InjectionConfig, ToolingConfig, SpiralConfig
+from tokenopt import EconomizerConfig
+from tokenopt.config import InjectionConfig, ToolingConfig, SpiralConfig
 
 
 def test_defaults_all_off():

@@ -197,14 +197,14 @@ def test_webbench_streams_are_contiguous():
 
 # ---- the two Web-Bench registries that live OUTSIDE the repo -----------------------------
 # `workloads/*.json` is committed, so the test above can diff it. The driver task list (A)
-# and the projects tree (B) are not: A is written to $TOKENECONOMIZER_WEBBENCH_TASKS and B is
+# and the projects tree (B) are not: A is written to $TOKENOPT_WEBBENCH_TASKS and B is
 # the Web-Bench checkout. Both are projections of WEBBENCH_TASKS and both fail LATE and
 # confusingly when stale -- a desynced A surfaces mid-run as `session is running 'X' but the
 # task belongs to 'Y'`. These skip when the env is not configured, so the suite stays
 # offline-clean, and bite on any machine that can actually launch a run.
 
 def _projects_root():
-    return os.environ.get("TOKENECONOMIZER_WEBBENCH_PROJECTS")
+    return os.environ.get("TOKENOPT_WEBBENCH_PROJECTS")
 
 
 def test_every_swept_webbench_project_has_a_tasks_jsonl():
@@ -228,8 +228,8 @@ def test_every_swept_webbench_project_has_a_tasks_jsonl():
 
 
 def test_driver_task_list_is_not_stale():
-    """(A) $TOKENECONOMIZER_WEBBENCH_TASKS must match what WEBBENCH_TASKS projects to."""
-    root, out = _projects_root(), os.environ.get("TOKENECONOMIZER_WEBBENCH_TASKS")
+    """(A) $TOKENOPT_WEBBENCH_TASKS must match what WEBBENCH_TASKS projects to."""
+    root, out = _projects_root(), os.environ.get("TOKENOPT_WEBBENCH_TASKS")
     if not (root and os.path.isdir(root) and out and os.path.isfile(out)):
         return
     spec = importlib.util.spec_from_file_location(

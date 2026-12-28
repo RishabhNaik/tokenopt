@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest import mock
 
 import orch
-from tokeneconomizer.plugin import cli, domain, hook
+from tokenopt.plugin import cli, domain, hook
 
 
 class DomainKnowledgeTests(unittest.TestCase):
@@ -20,7 +20,7 @@ class DomainKnowledgeTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name).resolve()
         self.state_home = self.root / "_te_home"
-        self.env_patch = mock.patch.dict(os.environ, {"TOKENECONOMIZER_HOME": str(self.state_home)})
+        self.env_patch = mock.patch.dict(os.environ, {"TOKENOPT_HOME": str(self.state_home)})
         self.env_patch.start()
         orch.init_orch(self.root)
 

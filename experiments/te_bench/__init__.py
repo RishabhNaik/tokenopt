@@ -1,6 +1,6 @@
-"""The benchmark side of TokenEconomizer: what the experiments run the core with.
+"""The benchmark side of TokenOpt: what the experiments run the core with.
 
-The core (`tokeneconomizer`, at the repository root) is what the plugin ships: the three
+The core (`tokenopt`, at the repository root) is what the plugin ships: the three
 mechanisms, the trace seam, the ledger and their configuration. Everything here exists only to
 run those mechanisms over benchmark streams, and nothing in the core or the plugin imports it:
 

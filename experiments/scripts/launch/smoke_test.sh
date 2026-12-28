@@ -58,7 +58,7 @@ TE_SMOKE_B="two words"
 TE_SMOKE_EMPTY=
 TE_SMOKE_SHELL_WINS=from_file
 ENV
-SCRIPTS_DIR="$REPO_ROOT/scripts" TOKENECONOMIZER_ENV_FILE="$ENVF" \
+SCRIPTS_DIR="$REPO_ROOT/scripts" TOKENOPT_ENV_FILE="$ENVF" \
   TE_SMOKE_SHELL_WINS=from_shell "$PY" - <<'PY' || fail ".env python loader"
 import os, sys
 sys.path.insert(0, os.environ["SCRIPTS_DIR"])
@@ -70,7 +70,7 @@ assert "TE_SMOKE_EMPTY" not in os.environ, "empty value should not be set"
 assert os.environ["TE_SMOKE_SHELL_WINS"] == "from_shell", "shell export must win"
 print("  ok  python loader: quotes, comments, empty-skip, shell-precedence")
 PY
-( REPO_ROOT="$REPO_ROOT"; TOKENECONOMIZER_ENV_FILE="$ENVF"; TE_SMOKE_SHELL_WINS=from_shell
+( REPO_ROOT="$REPO_ROOT"; TOKENOPT_ENV_FILE="$ENVF"; TE_SMOKE_SHELL_WINS=from_shell
   . "$HERE/_env.sh"; te_load_env
   [[ "$TE_SMOKE_A" == "alpha" ]] || exit 1
   [[ "$TE_SMOKE_B" == "two words" ]] || exit 1
@@ -120,7 +120,7 @@ cat > "$WB_WORKLOAD" <<'JSON'
 {"groups": {"alpha": ["init", "task-1", "task-2"],
             "beta":  ["init", "task-1", "task-2"]}}
 JSON
-TOKENECONOMIZER_WEBBENCH_PROJECTS="$WB_ROOT" "$PY" "$HERE/../run_experiment.py" \
+TOKENOPT_WEBBENCH_PROJECTS="$WB_ROOT" "$PY" "$HERE/../run_experiment.py" \
   --arm baseline --agent claude --repo alpha --seed 0 \
   --adapter webbench --tasks-file "$WB_TASKS" --workload "$WB_WORKLOAD" \
   --results-root "$WORK/wb" --runner stub --fresh >/dev/null 2>&1 \
@@ -265,11 +265,11 @@ echo "[smoke] main_sweep plans its cells without touching Docker, data or a key"
 # The sweep is five figures of task-runs; DRYRUN is where that gets noticed. It must work
 # on a fresh clone with nothing configured, so it is checked with the placeholders unset.
 (
-  unset TOKENECONOMIZER_SWEBENCH_TASKS TOKENECONOMIZER_WEBBENCH_TASKS
+  unset TOKENOPT_SWEBENCH_TASKS TOKENOPT_WEBBENCH_TASKS
   # "nothing configured" has to mean the REPO'S .env too, not just these two placeholders:
   # te_load_env only lets a NON-EMPTY shell export beat the file, so an operator's RUNNER or
   # task paths would change what this plans. Point the loader at a path that does not exist.
-  export TOKENECONOMIZER_ENV_FILE="$WORK/no-such.env"
+  export TOKENOPT_ENV_FILE="$WORK/no-such.env"
   out="$(DRYRUN=1 ARMS="baseline trimech" REPOS="django/django" SEEDS="0 1" \
          AGENT=claude MODEL=claude-opus-4-8 DOMAIN=swebench \
          bash "$HERE/main_sweep.sh" 2>&1)" || fail "main_sweep DRYRUN exited nonzero"
@@ -296,8 +296,8 @@ echo "[smoke] scaffold arms plan, and the stub refuses to pretend it installed o
 # stub installs nothing, so it must SAY so -- a synthetic row under a scaffold's name is
 # indistinguishable from a real one once it is sitting in results/.
 (
-  unset TOKENECONOMIZER_SWEBENCH_TASKS
-  export TOKENECONOMIZER_ENV_FILE="$WORK/no-such.env"      # as above: not the repo's .env
+  unset TOKENOPT_SWEBENCH_TASKS
+  export TOKENOPT_ENV_FILE="$WORK/no-such.env"      # as above: not the repo's .env
   out="$(DRYRUN=1 ARMS="rtk serena repomap trimech-rtk trimech-repomap" \
          REPOS="django/django" SEEDS="0" AGENT=claude MODEL=claude-opus-4-8 \
          DOMAIN=swebench bash "$HERE/main_sweep.sh" 2>&1)" \

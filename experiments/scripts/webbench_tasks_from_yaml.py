@@ -31,7 +31,7 @@ try:
 except ImportError:                                          # pragma: no cover
     sys.exit("PyYAML is required: pip install pyyaml")
 
-PROJECTS_ROOT_ENV = "TOKENECONOMIZER_WEBBENCH_PROJECTS"
+PROJECTS_ROOT_ENV = "TOKENOPT_WEBBENCH_PROJECTS"
 # The keys the readers use. `id` and `description` are load-bearing (the driver keys tasks by
 # id; the untool judge reads the description); `date` and `level` are carried so the derived
 # file is a faithful mirror rather than a lossy projection.

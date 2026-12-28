@@ -25,10 +25,10 @@ _REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def env_path(path=None):
-    """The env file to read: explicit arg, else $TOKENECONOMIZER_ENV_FILE, else
+    """The env file to read: explicit arg, else $TOKENOPT_ENV_FILE, else
     experiments/.env, else the repository root's .env (where it lived before experiments/
     moved under the plugin repository; an existing one keeps working)."""
-    explicit = path or os.environ.get("TOKENECONOMIZER_ENV_FILE")
+    explicit = path or os.environ.get("TOKENOPT_ENV_FILE")
     if explicit:
         return explicit
     local = os.path.join(_REPO_ROOT, ".env")

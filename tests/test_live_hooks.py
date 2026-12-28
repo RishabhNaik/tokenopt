@@ -17,16 +17,16 @@ import time
 
 import pytest
 
-from tokeneconomizer.plugin import denylist, fold, hook, hosts, toolcheck
-from tokeneconomizer.plugin.context import LiveContext
-from tokeneconomizer.plugin.controller import LiveController
-from tokeneconomizer.plugin.paths import repo_identity, repo_state_dir
-from tokeneconomizer.plugin.store import Store
+from tokenopt.plugin import denylist, fold, hook, hosts, toolcheck
+from tokenopt.plugin.context import LiveContext
+from tokenopt.plugin.controller import LiveController
+from tokenopt.plugin.paths import repo_identity, repo_state_dir
+from tokenopt.plugin.store import Store
 
 
 @pytest.fixture
 def env(tmp_path):
-    return {"TOKENECONOMIZER_HOME": str(tmp_path / "home"), "TE_FOLD_SYNC": "1",
+    return {"TOKENOPT_HOME": str(tmp_path / "home"), "TE_FOLD_SYNC": "1",
             # A deny list is written at the fold here; the wait before it has its own tests.
             "TE_TOOLPRUNE_QUIET_MINUTES": "0",
             # Facts are learned here without a model call. Micro-skills is off by default, and
@@ -144,7 +144,7 @@ def test_a_learned_fact_reaches_the_next_session_and_is_announced_once(env, repo
 def test_micro_skills_is_off_by_default_and_learns_nothing(env, repo, tmp_path, monkeypatch,
                                                            capsys):
     """The sessions that teach the fact above leave nothing behind unless it is turned on."""
-    from tokeneconomizer.plugin import cli
+    from tokenopt.plugin import cli
     default = {k: v for k, v in env.items() if k != "TE_MICROSKILLS"}
     starts = [run_session(default, repo, f"s{i}",
                           trap_session(str(tmp_path / f"s{i}.jsonl"), repo, i))
@@ -163,7 +163,7 @@ def test_micro_skills_on_runs_the_proposer_without_paid_and_charges_it(
     """`on` is the experiments' micro-skills: the free facts plus the proposer, here every
     third session (after the 2nd, 5th, ...), as a session carries more work than a benchmark
     task. Turning it on is what allows the proposer's model call; `paid` is the loop guard's."""
-    from tokeneconomizer.plugin import sidecall
+    from tokenopt.plugin import sidecall
     models = []
 
     def fake_call(prompt, model="haiku", **kw):
@@ -363,7 +363,7 @@ def test_the_guard_redirects_then_tells_the_person_how_to_stop_on_every_agent(
 
 
 def _fake_judges(monkeypatch, seen, stuck=True):
-    from tokeneconomizer.loopguard import judge as reflect
+    from tokenopt.loopguard import judge as reflect
 
     def judge(digest, runner, model="agent"):
         seen.append(digest)
@@ -378,7 +378,7 @@ def _fake_judges(monkeypatch, seen, stuck=True):
 def test_the_judge_answers_from_a_job_and_its_spend_is_charged_as_it_happens(
         env, repo, monkeypatch):
     """The job runs inline here (see conftest); in the plugin it is a detached process."""
-    from tokeneconomizer.plugin import accounting
+    from tokenopt.plugin import accounting
     seen = []
     _fake_judges(monkeypatch, seen)
     paid = env
@@ -402,7 +402,7 @@ def test_the_judge_answers_from_a_job_and_its_spend_is_charged_as_it_happens(
 
 
 def test_a_hook_only_starts_the_judge_and_never_waits_for_it(env, repo, monkeypatch):
-    from tokeneconomizer.plugin import judge as live_judge
+    from tokenopt.plugin import judge as live_judge
     seen, spawned = [], []
     _fake_judges(monkeypatch, seen)
     monkeypatch.setattr(live_judge, "spawn_job", lambda ctx, sid, job: spawned.append(job))
@@ -456,7 +456,7 @@ def test_a_long_turn_with_no_sign_of_trouble_never_wakes_the_judge(env, repo, mo
 
 
 def test_while_model_calls_are_paused_only_the_backstop_redirects(env, repo, monkeypatch):
-    from tokeneconomizer.plugin import sidecall
+    from tokenopt.plugin import sidecall
     _warm(env, repo)
     seen = []
     _fake_judges(monkeypatch, seen)
@@ -489,7 +489,7 @@ def test_subagent_tool_calls_do_not_reach_the_guard(env, repo):
 
 # ---- untooling -----------------------------------------------------------------------------
 def _catalog(env, tools):
-    d = os.path.join(env["TOKENECONOMIZER_HOME"], "hosts", "claude")
+    d = os.path.join(env["TOKENOPT_HOME"], "hosts", "claude")
     os.makedirs(d, exist_ok=True)
     json.dump({"tools": tools}, open(os.path.join(d, "catalog.json"), "w"))
 
@@ -513,8 +513,8 @@ def test_with_propose_unused_tools_are_proposed_but_nothing_changes_until_applie
     open(t, "w").close()
     notice = call(env, {"hook_event_name": "SessionStart", "session_id": "n", "source": "startup",
                         "transcript_path": t, "cwd": repo})["systemMessage"]
-    assert "3 tool(s) went unused" in notice and "/tokeneconomizer:toolprune" in notice
-    assert "nothing changes until you run `/tokeneconomizer:toolprune apply`" in notice
+    assert "3 tool(s) went unused" in notice and "/tokenopt:toolprune" in notice
+    assert "nothing changes until you run `/tokenopt:toolprune apply`" in notice
 
 
 def test_by_default_unused_tools_are_removed_from_the_next_session_and_it_says_so(
@@ -540,14 +540,14 @@ def test_by_default_unused_tools_are_removed_from_the_next_session_and_it_says_s
                           "source": "startup", "transcript_path": t, "cwd": repo})
     notice = start("n1")["systemMessage"]
     assert "removed 3 tool(s) this repository's sessions never used" in notice
-    assert "`/tokeneconomizer:toolprune restore` gives them back" in notice
+    assert "`/tokenopt:toolprune restore` gives them back" in notice
     assert "systemMessage" not in start("n2")                   # said once
 
 
 def test_tools_given_back_stay_back_until_named_again(env, repo, tmp_path, monkeypatch, capsys):
     """Under the default `auto`, `restore` must stick: the evidence still says the tools go
     unused, and the next fold would otherwise take them away again."""
-    from tokeneconomizer.plugin import cli
+    from tokenopt.plugin import cli
     for k, v in env.items():
         monkeypatch.setenv(k, v)
     _catalog(env, ["Bash", "Read", "Workflow", "CronCreate"])
@@ -685,7 +685,7 @@ def test_by_default_a_deny_list_waits_until_the_repositorys_sessions_have_been_i
     """A conversation resumed after its tools changed re-writes its whole history to the prompt
     cache (Claude Code 2.1.307), so `auto` writes a new list only once every session has been
     idle longer than a cache lives -- silently until then, and announced once written."""
-    from tokeneconomizer.plugin import cli
+    from tokenopt.plugin import cli
     env, ctx = _pending_repo(env, repo, tmp_path)
     assert _deny(repo) == []
     pend = ctx.store.read("untool.json")["auto_pending"]
@@ -751,7 +751,7 @@ def test_a_pending_deny_list_is_dropped_once_toolprune_is_no_longer_auto(env, re
 
 def test_the_fold_leaves_one_detached_waiter_and_a_second_one_leaves(
         env, repo, tmp_path, monkeypatch):
-    from tokeneconomizer.plugin import cli
+    from tokenopt.plugin import cli
     env, ctx = _pending_repo(env, repo, tmp_path)
     spawned = []
     monkeypatch.setattr(LiveContext, "spawn", lambda self, argv, log: spawned.append(argv))
@@ -836,9 +836,9 @@ def test_a_fold_that_cannot_take_the_lock_skips_and_the_session_is_still_folded_
         env, repo, tmp_path, monkeypatch):
     """A paid fold holds the lock through its side call; a second fold of the same session that
     cannot take it skips, leaving the session for the holder or a later start: it is folded once."""
-    from tokeneconomizer.plugin import fold, hosts
-    from tokeneconomizer.plugin.store import _try_lock, _unlock
-    from tokeneconomizer.plugin.context import LiveContext
+    from tokenopt.plugin import fold, hosts
+    from tokenopt.plugin.store import _try_lock, _unlock
+    from tokenopt.plugin.context import LiveContext
     t = trap_session(str(tmp_path / "s.jsonl"), repo, 0)
     base = {"session_id": "s", "transcript_path": t, "cwd": repo}
     call(env, dict(base, hook_event_name="SessionStart", source="startup"))
@@ -883,7 +883,7 @@ def test_garbage_input_and_internal_errors_answer_no_change(env, repo, monkeypat
         raise RuntimeError("bug")
     monkeypatch.setattr(LiveController, "handle", boom)
     assert call(env, {"hook_event_name": "Stop", "session_id": "s", "cwd": repo}) == {}
-    log = open(os.path.join(env["TOKENECONOMIZER_HOME"], "errors.log")).read()
+    log = open(os.path.join(env["TOKENOPT_HOME"], "errors.log")).read()
     assert "RuntimeError: bug" in log
 
 
@@ -899,7 +899,7 @@ def test_a_non_ascii_checkout_is_found_whatever_the_locale(env, tmp_path):
     stdin = io.TextIOWrapper(io.BytesIO(raw.encode("utf-8")), encoding="cp1251")
     hook.main([], stdin, io.StringIO(), env)
     assert store_for(env, str(repo)).read("sessions/s1.json")
-    assert not os.path.exists(os.path.join(env["TOKENECONOMIZER_HOME"], "errors.log"))
+    assert not os.path.exists(os.path.join(env["TOKENOPT_HOME"], "errors.log"))
 
 
 def test_side_calls_a_disabled_plugin_and_a_payload_without_a_session_do_nothing(env, repo):
@@ -907,7 +907,7 @@ def test_side_calls_a_disabled_plugin_and_a_payload_without_a_session_do_nothing
         assert call(dict(env, **{flag: "1"}), {"hook_event_name": "SessionStart",
                                                 "session_id": "s", "cwd": repo}) == {}
     assert call(env, {"hook_event_name": "SessionStart", "cwd": repo}) == {}
-    assert not os.path.exists(env["TOKENECONOMIZER_HOME"])
+    assert not os.path.exists(env["TOKENOPT_HOME"])
 
 
 def test_mechanism_prints_cannot_corrupt_the_hook_output(env, repo, tmp_path, capsys):
@@ -1020,7 +1020,7 @@ def test_copilot_learns_from_its_own_logs_and_injects_at_top_level(env, repo, tm
     # Copilot never shows systemMessage; its TUI shows a progress line printed first
     assert "systemMessage" not in starts[4]
     (notice,) = starts[4]["progress"]
-    assert "learned fact" in notice and "/tokeneconomizer:microskills" in notice
+    assert "learned fact" in notice and "/tokenopt:microskills" in notice
     st = store_for(env, repo, "copilot")
     rec = st.read_lines("ledger.jsonl")[0]
     assert rec["host"] == "copilot" and rec["requests"] == 4 and rec["priced_by"] == "model"
@@ -1042,7 +1042,7 @@ def test_a_signed_out_copilot_pauses_the_model_calls_and_says_so_once(env, repo,
     once, the facts that need no model call still form, and `config set microskills=on` tries
     again."""
     import subprocess
-    from tokeneconomizer.plugin import cli, sidecall
+    from tokenopt.plugin import cli, sidecall
     for k, v in env.items():
         monkeypatch.setenv(k, v)                  # `_no_reply` writes under the state root
     tried = []
@@ -1066,8 +1066,8 @@ def test_a_signed_out_copilot_pauses_the_model_calls_and_says_so_once(env, repo,
 
 def test_only_a_signed_out_answer_pauses_the_model_calls(env, monkeypatch):
     import subprocess
-    from tokeneconomizer.plugin import sidecall
-    monkeypatch.setenv("TOKENECONOMIZER_HOME", env["TOKENECONOMIZER_HOME"])
+    from tokenopt.plugin import sidecall
+    monkeypatch.setenv("TOKENOPT_HOME", env["TOKENOPT_HOME"])
     sidecall._no_reply("pi", subprocess.CompletedProcess([], 1, "", "429 rate limited"))
     assert sidecall.paused("pi") is None
     sidecall._no_reply("claude", subprocess.CompletedProcess([], 1, "Invalid API key · Please "
@@ -1085,7 +1085,7 @@ def test_a_failed_copilot_tool_reaches_the_guard(env, repo, tmp_path, monkeypatc
 
 
 def _copilot_catalog(env, tools):
-    d = os.path.join(env["TOKENECONOMIZER_HOME"], "hosts", "copilot")
+    d = os.path.join(env["TOKENOPT_HOME"], "hosts", "copilot")
     os.makedirs(d, exist_ok=True)
     json.dump({"tools": tools}, open(os.path.join(d, "catalog.json"), "w"))
 
@@ -1106,7 +1106,7 @@ def test_copilot_proposes_only_whole_unused_mcp_servers(env, repo, tmp_path, mon
                                                    "unused_sessions": 5, "unused_prompts": 10}
     assert not os.path.exists(denylist.settings_path(repo, "copilot"))
     (notice,) = copilot_session(env, repo, tmp_path, "n", [], monkeypatch)["progress"]
-    assert "1 MCP server(s) went unused" in notice and "/tokeneconomizer:toolprune" in notice
+    assert "1 MCP server(s) went unused" in notice and "/tokenopt:toolprune" in notice
 
 
 def test_two_copilot_sessions_of_five_prompts_are_enough_to_propose_a_server(
@@ -1247,12 +1247,12 @@ def test_codex_apply_writes_marked_lines_and_restore_leaves_the_users_config(rep
     # top-level key above the first table; feature keys inside the user's [features];
     # [agents] appended as a new table after the array of tables
     assert lines.index("include_collaboration_mode_instructions = false  "
-                       "# tokeneconomizer:collaboration") < lines.index("[features]")
+                       "# tokenopt:collaboration") < lines.index("[features]")
     feats = lines[lines.index("[features]") + 1:lines.index("hooks = true")]
-    assert "goals = false  # tokeneconomizer:goals" in feats
-    assert "view_image = false  # tokeneconomizer:image_media" in feats
-    assert lines[-2:] == ["[agents]  # tokeneconomizer:collaboration",
-                          "enabled = false  # tokeneconomizer:collaboration"]
+    assert "goals = false  # tokenopt:goals" in feats
+    assert "view_image = false  # tokenopt:image_media" in feats
+    assert lines[-2:] == ["[agents]  # tokenopt:collaboration",
+                          "enabled = false  # tokenopt:collaboration"]
     assert denylist.restore(repo, st, ["goals"], host="codex") == ["goals"]
     assert "goals = false" not in open(path).read()
     assert denylist.restore(repo, st, host="codex") == ["collaboration", "image_media"]
@@ -1386,7 +1386,7 @@ CLAUDE_FAILURE = {"hook_event_name": "PostToolUseFailure", "tool_name": "Bash",
 
 
 def test_claude_code_failure_payloads_parse_with_their_exit_code():
-    from tokeneconomizer.plugin.hosts import HOSTS
+    from tokenopt.plugin.hosts import HOSTS
     name, args, text, code = HOSTS["claude"]().tool_call(CLAUDE_FAILURE)
     assert (name, args["command"], code) == ("Bash", "ls /nonexistent_dir_xyz", 2)
     assert "cannot access" in text
