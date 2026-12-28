@@ -1,0 +1,37 @@
+{
+  "tokeneconomizer": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "./scripts/te-hook --host antigravity",
+        "timeout": 15
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "./scripts/te-hook --host antigravity",
+        "timeout": 20
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./scripts/te-hook --host antigravity",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "./scripts/te-hook --host antigravity",
+        "timeout": 10
+      }
+    ]
+  }
+}
