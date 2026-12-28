@@ -85,7 +85,9 @@ class LiveController:
             return {}
         self.ctx.settle()
         self.cfg = self.ctx.config
-        event = self.p.get("hook_event_name") or self.p.get("hookEventName") or ""
+        event = (self.host.event(self.p) if hasattr(self.host, "event") else "") or (
+            self.p.get("hook_event_name") or self.p.get("hookEventName") or ""
+        )
         # PostToolUseFailure: Copilot reports a failed tool there, not in PostToolUse.
         handler = {"SessionStart": self.session_start, "UserPromptSubmit": self.user_prompt,
                    "PreInvocation": self.pre_invocation,

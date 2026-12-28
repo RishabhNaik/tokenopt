@@ -554,8 +554,65 @@ class Antigravity(Host):
         return trace.antigravity_tool_usage(trace_path)
 
 
+class Cursor(Host):
+    """Cursor IDE & Cursor CLI (`cursor-agent`), via `.cursor/hooks.json`."""
+    name = "cursor"
+    prompt_context = True
+    post_tool_can_inject = False
+    interrupt = "Press Esc or click Stop to interrupt it."
+    end_run = "Press Ctrl+C to end the run."
+
+    _EVENT_MAP = {
+        "sessionStart": "SessionStart",
+        "userPromptSubmit": "UserPromptSubmit",
+        "beforeSubmitPrompt": "UserPromptSubmit",
+        "preToolUse": "PreInvocation",
+        "postToolUse": "PostToolUse",
+        "stop": "Stop",
+        "sessionEnd": "SessionEnd",
+    }
+
+    def event(self, p):
+        raw = str((p or {}).get("hook_event_name") or (p or {}).get("hookEventName") or "")
+        return self._EVENT_MAP.get(raw, raw)
+
+    def session_id(self, p):
+        return str((p or {}).get("conversation_id") or (p or {}).get("session_id") or "")
+
+    def cwd(self, p, env):
+        roots = (p or {}).get("workspace_roots")
+        if isinstance(roots, list) and roots and isinstance(roots[0], str) and roots[0]:
+            return roots[0]
+        return (p or {}).get("cwd") or env.get("CURSOR_PROJECT_DIR") or os.getcwd()
+
+    def context(self, event, text):
+        out = {"hookSpecificOutput": {"hookEventName": event, "additionalContext": text},
+               "additional_context": text}
+        if event == "UserPromptSubmit":
+            out["continue"] = True
+        return out
+
+    def notice(self, text):
+        return {"systemMessage": text, "user_message": text}
+
+    def deny(self, reason):
+        return {"permission": "deny", "user_message": reason}
+
+
+class Grok(Host):
+    """Grok Build CLI (`grok`), via Claude-compatible hooks and `-p` headless mode."""
+    name = "grok"
+    prompt_context = True
+    post_tool_can_inject = False
+    interrupt = "Press Ctrl+C to interrupt it."
+    end_run = "Press Ctrl+C to end the run."
+
+    def headless(self, env, transcript=None):
+        return any(_PROMPT_FLAG.search(a) for a in _ancestor_args() if "grok" in a.split(" ", 1)[0])
+
+
 HOSTS = {"antigravity": Antigravity, "claude": ClaudeCode, "codex": Codex, "copilot": Copilot,
-         "opencode": OpenCode, "pi": Pi}
+         "cursor": Cursor, "grok": Grok, "opencode": OpenCode, "pi": Pi}
 
 
 def default_host(env=None, recent=None):
@@ -572,6 +629,10 @@ def default_host(env=None, recent=None):
         return "copilot"
     if env.get("ANTIGRAVITY_CLI") == "1" or env.get("AGY_SESSION_ID"):
         return "antigravity"
+    if env.get("CURSOR_AGENT") == "1" or env.get("CURSOR_TRACE_ID"):
+        return "cursor"
+    if env.get("GROK_CLI") == "1" or env.get("GROK_SESSION_ID"):
+        return "grok"
     return recent if recent in HOSTS else "claude"
 
 
@@ -579,9 +640,14 @@ def detect(payload, env=None, hint=None):
     """The adapter for this hook call: an explicit `hint`, else inferred from the payload."""
     if hint in HOSTS:
         return HOSTS[hint]()
-    if "conversationId" in (payload or {}) or "hookEventName" in (payload or {}):
+    p = payload or {}
+    if "conversationId" in p or "hookEventName" in p:
         return Antigravity()
-    if "turn_id" in (payload or {}):
+    if "cursor_version" in p or "workspace_roots" in p or p.get("hook_event_name") in Cursor._EVENT_MAP:
+        return Cursor()
+    if (env or {}).get("GROK_CLI") == "1" or "grok_session_id" in p:
+        return Grok()
+    if "turn_id" in p:
         return Codex()
     tp = str((payload or {}).get("transcript_path") or "")
     sp = tp.replace("\\", "/")              # a Windows path, with either separator

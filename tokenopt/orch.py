@@ -67,6 +67,25 @@ AGENT_PRESETS: Dict[str, Dict[str, Any]] = {
         "prompt_mode": "arg",
         "models": {"low": "gpt-5.4-mini", "medium": "claude-sonnet-4-6"},
     },
+    "grok": {
+        "worker_cmd": [
+            "grok",
+            "--model",
+            "{model}",
+            "--output-format",
+            "json",
+            "--always-approve",
+            "-p",
+            "{prompt}",
+        ],
+        "prompt_mode": "arg",
+        "models": {"low": "grok-code-fast", "medium": "grok-build"},
+    },
+    "cursor": {
+        "worker_cmd": ["cursor-agent", "--model", "{model}", "--output-format", "json", "-p", "{prompt}"],
+        "prompt_mode": "arg",
+        "models": {"low": "auto", "medium": "sonnet-4.6"},
+    },
 }
 
 DEFAULT_CONFIG: Dict[str, Any] = {

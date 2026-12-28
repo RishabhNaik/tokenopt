@@ -170,6 +170,8 @@ class DomainKnowledgeTests(unittest.TestCase):
         for agent, expected_bin in (
             ("claude", "claude"),
             ("codex", "codex"),
+            ("cursor", "cursor-agent"),
+            ("grok", "grok"),
             ("copilot", "copilot"),
             ("pi", "pi"),
             ("opencode", "opencode"),
@@ -180,7 +182,7 @@ class DomainKnowledgeTests(unittest.TestCase):
             cfg = orch.load_config(self.root)
             self.assertEqual(cfg["worker_cmd"][0], expected_bin)
 
-        # Domain knowledge also injects on Claude Code SessionStart
+        # Domain knowledge also injects on Claude Code, Cursor, and Grok Build
         domain.add_entry(
             self.root, "preference", "Style", "Use dataclasses everywhere.", priority=2
         )
@@ -191,6 +193,22 @@ class DomainKnowledgeTests(unittest.TestCase):
             "source": "startup",
         }, os.environ, host_hint="claude")
         self.assertIn("Use dataclasses everywhere.", json.dumps(out_claude))
+
+        out_cursor = hook.run({
+            "hook_event_name": "sessionStart",
+            "conversation_id": "cursor-dom-1",
+            "workspace_roots": [str(self.root)],
+            "cursor_version": "0.50",
+        }, os.environ)
+        self.assertIn("Use dataclasses everywhere.", json.dumps(out_cursor))
+
+        out_grok = hook.run({
+            "hook_event_name": "SessionStart",
+            "session_id": "grok-dom-1",
+            "cwd": str(self.root),
+            "source": "startup",
+        }, os.environ, host_hint="grok")
+        self.assertIn("Use dataclasses everywhere.", json.dumps(out_grok))
 
 
 if __name__ == "__main__":
