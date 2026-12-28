@@ -1,3 +1,4 @@
+# Modified in tokenopt (2026): added Antigravity host and Planner/Worker Orchestrator support.
 """Reading agent session logs: the one place that knows each agent's file format.
 
 Every mechanism reads a finished session through this package, so the format knowledge lives

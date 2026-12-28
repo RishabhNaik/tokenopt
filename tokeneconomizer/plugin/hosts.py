@@ -1,3 +1,4 @@
+# Modified in tokenopt (2026): added Antigravity host and Planner/Worker Orchestrator support.
 """Host adapters: one per coding agent whose hooks the live controller runs under.
 
 Claude Code and Codex speak the same hook contract -- JSON on stdin with `session_id`,

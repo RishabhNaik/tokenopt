@@ -1,0 +1,22 @@
+tokenopt
+Copyright 2026 Rishabh Naik
+
+This product includes software developed as part of TokenEconomizer
+(https://github.com/microsoft/TokenEconomizer), licensed under the
+Apache License, Version 2.0.
+
+Original TokenEconomizer authors:
+Aaron J. Li, Weijia Xu, Chandan Singh, Zixiao Chen, Jeevana Priya Inala,
+Charlotte Siska, Acar Tamersoy, Bin Yu, Ion Stoica, Michel Galley, and Jianfeng Gao
+(UC Berkeley, Microsoft Research, Microsoft Security).
+
+Modifications in tokenopt (2026):
+- Added Antigravity IDE / CLI host adapter, session trace parser, MCP dashboard
+  server, and installable Antigravity plugin (`plugin/antigravity/`).
+- Added live context, cache-hit, compaction, and context-jump telemetry.
+- Added frequent-change detection (`changes.py`) to surface repeated hardcoded
+  edits as variable/config candidates.
+- Added the Planner/Worker Orchestrator (`orch.py`, `tokeneconomizer/orch.py`,
+  and `tokeneconomizer/plugin/orch_integration.py`) with per-project `.orch/`
+  auto-initialization, pre-flight checks, anti-loop guards, terminal spawning,
+  token budgets, and zero-token routine automation.

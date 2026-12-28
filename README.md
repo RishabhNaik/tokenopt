@@ -1,4 +1,41 @@
-# TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents
+# tokenopt: Experience-Driven Cost Control & Orchestration for Coding Agents
+
+> **Built on [TokenEconomizer](https://github.com/microsoft/TokenEconomizer)** (Apache 2.0) — extended with full **Antigravity IDE / CLI** support, a **Live Context & Cache Dashboard**, **Frequent-Change Variable Detection**, and a **Planner/Worker Orchestrator (`orch.py` / `te orch`)**.
+
+---
+
+## What `tokenopt` Adds
+
+In addition to all upstream TokenEconomizer mechanisms (micro-skills, tool pruning, and failure-loop intervention for Claude Code, Codex, Copilot CLI, Pi, and opencode), `tokenopt` adds:
+
+1. **Antigravity IDE & CLI Integration (`plugin/antigravity/`, `tokeneconomizer/trace/antigravity.py`)**
+   - Full hook lifecycle (`SessionStart`, `PreToolUse`, `PostToolUse`, `SessionEnd`), transcript parsing, exact/estimated token accounting, and context-budget / spike warnings for Antigravity.
+2. **Live Context & Cache Dashboard (`tokeneconomizer/plugin/antigravity_mcp.py`, `plugin/antigravity/app.html`)**
+   - Real-time MCP dashboard showing Project Effective Tokens, Trace Cache Hit %, Cache Misses & Compactions, Context & Cache Timeline, Largest Context Jumps, and Efficiency Controls.
+3. **Frequent-Change Variable Detection (`tokeneconomizer/plugin/changes.py`)**
+   - Tracks repeated edits to the same files/patterns and surfaces candidates to extract into variables or config instead of hardcoding changes repeatedly.
+4. **Planner/Worker Orchestrator (`orch.py`, `te orch`)**
+   - **Per-project `.orch/` auto-initialization & injection**: automatically creates `.orch/` in active git repos and injects bounded `project.md` / `stale.md` context at `SessionStart`.
+   - **Dependency & file-lock scheduling**: runs non-overlapping tasks in parallel (`--watch`, `--dry-run`, `--terminal` / `--no-terminal` for OS terminal spawning with `agy`).
+   - **Pre-flight & anti-loop guards**: validates tasks before burning tokens and stops identical repeated failures.
+   - **Token budgets & zero-token routines**: records per-task/model/day usage in `.orch/usage.jsonl` and promotes repeated work into zero-token scripts in `.orch/routines/`.
+
+### Quick Start (`tokenopt` / Antigravity / Orchestrator)
+
+```bash
+# Check status in the current repo
+te --host antigravity status
+
+# Open / inspect the Planner/Worker Orchestrator in any project
+te orch init
+te orch run --dry-run
+te orch run
+te orch usage
+```
+
+---
+
+## Upstream Foundation: TokenEconomizer
 
 <p align="center">
   Aaron J. Li<sup>1</sup>,
@@ -349,9 +386,10 @@ agent's own limits; afterwards, `te status` counts the redirects and "still stuc
 | [`tokeneconomizer/microskills`](tokeneconomizer/microskills/) | Micro-skill synthesis and injection: facts learned from finished sessions |
 | [`tokeneconomizer/toolprune`](tokeneconomizer/toolprune/) | Tool pruning: unused tools and Codex capability packages |
 | [`tokeneconomizer/loopguard`](tokeneconomizer/loopguard/) | Failure-loop intervention: the per-call guard and its per-repository envelope |
-| [`tokeneconomizer/trace`](tokeneconomizer/trace/) | Each agent's session log, read into one shape |
-| [`tokeneconomizer/plugin`](tokeneconomizer/plugin/) | The runtime the hooks and the `te` command run |
-| [`plugin`](plugin/) | The installable plugin: manifests, hook files, launchers, slash commands, the Pi extension, the opencode plugin |
+| [`tokeneconomizer/trace`](tokeneconomizer/trace/) | Each agent's session log (including Antigravity), read into one shape |
+| [`tokeneconomizer/plugin`](tokeneconomizer/plugin/) | The runtime the hooks, Antigravity MCP dashboard, `orch` integration, and `te` command run |
+| [`orch.py`](orch.py) | Standalone stdlib-only Planner/Worker Orchestrator (v2), also bundled at `tokeneconomizer/orch.py` |
+| [`plugin`](plugin/) | The installable plugins: Antigravity (`plugin/antigravity/`), Claude Code, Codex, Copilot CLI, Pi, opencode |
 | [`experiments`](experiments/) | The harness, launchers and task sets behind the paper's results |
 | [`docs`](docs/) | `PLUGIN.md` (design, verified agent behavior) and `ARCHITECTURE.md` (how the package fits together) |
 | [`tests`](tests/) | Offline tests for the package and the plugin |
@@ -383,6 +421,8 @@ result. It is not part of the installed plugin; the two share only `tokeneconomi
 }
 ```
 
-## License
+## License & Attribution
 
-Apache 2.0; see [`LICENSE`](LICENSE).
+Apache 2.0; see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+
+`tokenopt` is a derivative work based on [microsoft/TokenEconomizer](https://github.com/microsoft/TokenEconomizer) (Apache License 2.0).

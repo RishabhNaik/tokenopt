@@ -1,3 +1,4 @@
+# Modified in tokenopt (2026): added Antigravity host and Planner/Worker Orchestrator support.
 """`te` -- inspect and steer what TokenEconomizer does in your sessions.
 
     te status                         what it has learned for this repository, and what it did

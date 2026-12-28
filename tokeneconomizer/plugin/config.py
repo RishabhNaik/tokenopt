@@ -1,3 +1,4 @@
+# Modified in tokenopt (2026): added Antigravity host and Planner/Worker Orchestrator support.
 """The plugin's settings: which mechanisms act in real sessions, and how far each may go.
 
 The defaults:

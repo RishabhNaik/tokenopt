@@ -1,3 +1,4 @@
+# Modified in tokenopt (2026): added Antigravity host and Planner/Worker Orchestrator support.
 """Side calls -- the proposer, the stuck judge, the nudge writer -- on the user's own agent.
 
 The mechanisms call an optimizer as `runner(prompt, model) -> (text, effective_tokens)`

@@ -1,3 +1,4 @@
+# Modified in tokenopt (2026): added Antigravity host and Planner/Worker Orchestrator support.
 """`LiveController`: what the plugin does at each hook.
 
     SessionStart      inject the repository's micro-skills (cached by the last fold), and

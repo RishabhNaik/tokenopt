@@ -1,3 +1,4 @@
+# Modified in tokenopt (2026): added Antigravity host and Planner/Worker Orchestrator support.
 """The session ledger: what each session cost, on the experiments' basis, and what the plugin
 itself spent.
 
